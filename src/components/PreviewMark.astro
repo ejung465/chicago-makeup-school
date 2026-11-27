@@ -1,0 +1,41 @@
+---
+// Design preview by JPX Software Development Co. (c) 2026. Not for reuse.
+// Visible protection: a top strip on every page and a faint tiled watermark over the viewport.
+---
+<div class="preview-strip" role="note">
+  <span>Design preview by <strong>JPX Software Development Co.</strong> © 2026 · not for reuse</span>
+  <span class="hide-sm">Facts marked <span class="tbc">to be confirmed</span> await the school</span>
+</div>
+<div class="watermark" aria-hidden="true" transition:persist></div>
+
+<style>
+  .preview-strip {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem var(--gutter);
+    background: var(--oxblood);
+    color: #f6e9e4;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+  .preview-strip strong { font-weight: 500; }
+  .preview-strip .tbc { margin: 0 0.2em; font-size: 0.58rem; }
+  .hide-sm { display: none; }
+  @media (min-width: 48rem) { .hide-sm { display: inline; } }
+
+  .watermark {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='260'%3E%3Ctext x='0' y='150' transform='rotate(-24 230 130)' font-family='monospace' font-size='15' letter-spacing='2' fill='%2316110f'%3EJPX DESIGN PREVIEW %C2%B7 %C2%A9 2026 %C2%B7 NOT FOR REUSE%3C/text%3E%3C/svg%3E");
+    background-size: 460px 260px;
+  }
+  @media print {
+    .watermark { opacity: 0.12; }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+// Typeset wordmark (not the client's logo file).
+interface Props { inverse?: boolean; size?: 'sm' | 'lg' }
+const { inverse = false, size = 'sm' } = Astro.props;
+---
+<span class:list={['wm', `wm--${size}`, { 'wm--inverse': inverse }]} aria-label="Chicago Makeup School">
+  <span class="wm__top" aria-hidden="true">Chicago</span>
+  <span class="wm__bottom" aria-hidden="true">Makeup&nbsp;School</span>
+</span>
+
+<style>
+  .wm {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.3em 0.55em 0.35em;
+    border: 1px solid currentColor;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .wm--inverse { color: var(--paper); }
+  .wm__top {
+    font-family: var(--serif);
+    font-size: 1.32em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .wm__bottom {
+    margin-top: 0.3em;
+    padding-top: 0.28em;
+    border-top: 1px solid currentColor;
+    font-family: var(--mono);
+    font-size: 0.5em;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+  }
+  .wm--sm { font-size: 0.95rem; }
+  .wm--lg { font-size: 1.6rem; }
+</style>

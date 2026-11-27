@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Stub from '../components/Stub.astro';
+import { school } from '../data/school';
+---
+<Base title="About" stub>
+  <Stub
+    kicker="About the school"
+    lede="Chicago Makeup School is where artists come to build real skills, find their style, and start a career they’re excited about."
+    planned={['Studio photography and a short tour video', 'Founder story with portrait', 'Partner brands and supply discounts (names to be supplied)', 'Graduate stories, with permission']}
+  >
+    <Fragment slot="title">Founded by <em>working artists.</em></Fragment>
+
+    <h2>Meet the owner: Nini Jenkins</h2>
+    <p>
+      A makeup artist, entrepreneur and educator, and a proud member of IATSE Local 476. Originally from Georgia,
+      Nini came to Chicago with a dream, a passion and the determination to build a new life. As an educator and
+      working artist she saw that the city needed a school that taught not only the fundamentals but everything it
+      takes to work as a freelance makeup artist, and opened Chicago Makeup School to do it.
+    </p>
+
+    <h2>A makeup-only school</h2>
+    <p>
+      In Illinois, makeup artistry on its own does not require state licensure, so Chicago Makeup School is not
+      licensed as a cosmetology or esthetics school. It does not teach esthetics, cosmetology or any program that
+      requires state licensing, and its training does not prepare students for state licensing exams.
+    </p>
+    <p>{school.approval} Chicago Makeup School is not accredited by a US Department of Education-recognized accrediting body.</p>
+  </Stub>
+</Base>

@@ -1,0 +1,142 @@
+---
+import Wordmark from './Wordmark.astro';
+import { nav, session, program } from '../data/school';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+---
+<header class="hdr">
+  <div class="hdr__bar wrap">
+    <a href="/" class="hdr__home" aria-label="Chicago Makeup School, home"><Wordmark /></a>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul>
+        {nav.map((l) => (
+          <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn hdr__cta" href="/enroll#apply">Apply for {session.name.split(' ')[0]} <span class="arrow">→</span></a>
+
+    <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="visually-hidden">Menu</span>
+      <span class="hdr__burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="menu" id="menu" hidden>
+    <div class="wrap menu__inner">
+      <p class="label menu__meta">{session.name} · begins {session.start.short} · {program.daysShort}</p>
+      <ul class="menu__list">
+        {nav.map((l, i) => (
+          <li>
+            <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+              <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+              <span class="display">{l.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="btn menu__cta" href="/enroll#apply">Start your application <span class="arrow">→</span></a>
+    </div>
+  </div>
+</header>
+
+<script>
+  function initMenu() {
+    const btn = document.querySelector<HTMLButtonElement>('.hdr__toggle');
+    const menu = document.getElementById('menu');
+    if (!btn || !menu) return;
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+  document.addEventListener('astro:page-load', initMenu);
+  document.addEventListener('astro:before-swap', () => document.documentElement.classList.remove('menu-open'));
+</script>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ink);
+  }
+  .hdr__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.25rem;
+  }
+  .hdr__home { text-decoration: none; display: inline-flex; }
+  .hdr__nav, .hdr__cta { display: none; }
+
+  .hdr__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-right: -0.5rem;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .hdr__burger { position: relative; width: 1.6rem; height: 0.7rem; }
+  .hdr__burger i {
+    position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
+    transition: transform 0.25s ease, top 0.25s ease;
+  }
+  .hdr__burger i:first-child { top: 0; }
+  .hdr__burger i:last-child { top: calc(100% - 1.5px); }
+  [aria-expanded='true'] .hdr__burger i:first-child { top: 50%; transform: rotate(45deg); }
+  [aria-expanded='true'] .hdr__burger i:last-child { top: 50%; transform: rotate(-45deg); }
+
+  .menu {
+    position: fixed;
+    inset: 4.25rem 0 0;
+    background: var(--paper);
+    overflow-y: auto;
+    border-top: 1px solid var(--ink);
+  }
+  .menu__inner { padding-block: 1.5rem 7rem; }
+  .menu__meta { color: var(--mute); margin-bottom: 1rem; }
+  .menu__list { list-style: none; }
+  .menu__list a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .menu__list .mono { font-size: 0.75rem; color: var(--mute); }
+  .menu__list .display { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.05; }
+  .menu__list a[aria-current='page'] .display { font-style: italic; color: var(--oxblood); }
+  .menu__cta { margin-top: 2rem; width: 100%; }
+  :global(html.menu-open) { overflow: hidden; }
+
+  @media (min-width: 60rem) {
+    .hdr__toggle, .menu { display: none !important; }
+    .hdr__nav { display: block; }
+    .hdr__nav ul { display: flex; gap: clamp(1rem, 2vw, 2rem); list-style: none; }
+    .hdr__nav a {
+      font-size: 0.92rem;
+      text-decoration: none;
+      padding-block: 0.4rem;
+      border-bottom: 1px solid transparent;
+    }
+    .hdr__nav a:hover { border-bottom-color: currentColor; }
+    .hdr__nav a[aria-current='page'] { border-bottom-color: var(--oxblood); color: var(--oxblood); }
+    .hdr__cta { display: inline-flex; min-height: 2.6rem; padding-block: 0.5rem; font-size: 0.9rem; }
+  }
+</style>

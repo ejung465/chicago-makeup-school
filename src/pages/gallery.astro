@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Stub from '../components/Stub.astro';
+import { school } from '../data/school';
+const looks = ['Bridal', 'Red carpet', 'Editorial', 'Runway', 'TV & film', 'Period', 'Stage', 'Basic SFX', 'Deep skin tones', 'Gender-affirming', 'Men’s grooming', 'Beauty over 50'];
+---
+<Base title="Student Work" stub>
+  <Stub
+    kicker="Student work"
+    lede="The current site has no gallery, only Instagram. This page would show graduates’ portfolio shoots, organised by the looks taught in the program."
+    planned={['Portfolio-shoot photography from recent cohorts (with model releases)', 'Filter by look: bridal, editorial, SFX, period…', 'Credit line per artist, linking to their Instagram', 'Lightweight, lazy-loaded images for phones']}
+  >
+    <Fragment slot="title">Work by <em>our students.</em></Fragment>
+    <div class="grid">
+      {looks.map((l, i) => (
+        <figure>
+          <div class="ph"><span class="mono">Photo to be supplied</span></div>
+          <figcaption><span class="mono">{String(i + 1).padStart(2, '0')}</span> {l}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="more"><a href={school.instagram.url} rel="noopener" target="_blank">Follow {school.instagram.handle} <span class="serif"><em>→</em></span></a></p>
+  </Stub>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  figure { margin: 0; }
+  .ph { display: grid; place-items: center; aspect-ratio: 4 / 5; background: linear-gradient(135deg, transparent 49.7%, var(--rule) 49.7%, var(--rule) 50.3%, transparent 50.3%), var(--paper-2); border: 1px solid var(--rule); }
+  .ph .mono { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); background: var(--paper-2); padding: 0.3rem; }
+  figcaption { padding-top: 0.35rem; font-size: 0.85rem; }
+  figcaption .mono { font-size: 0.68rem; color: var(--umber); margin-right: 0.3rem; }
+  @media (min-width: 48rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

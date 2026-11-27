@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Stub from '../components/Stub.astro';
+import { school } from '../data/school';
+---
+<Base title="Visit" stub>
+  <Stub
+    kicker="Visit & contact"
+    lede="Interested in the program or a workshop? Get in touch; Admissions is happy to give you a tour and answer questions."
+    planned={['Map with the studio entrance and building access notes', 'Tour booking with available times', 'Contact form routed to Admissions', 'Office hours (the current site and catalog list different hours)']}
+  >
+    <Fragment slot="title">Come see <em>the studio.</em></Fragment>
+    <h2>Address</h2>
+    <p class="serif addr">{school.address.line1}<br />{school.address.city}</p>
+    <p><a href={school.address.mapsUrl} rel="noopener" target="_blank">Get directions</a> · tours by appointment</p>
+    <h2>Getting here</h2>
+    <ul class="tr">
+      {school.transit.map((t) => <li><span class="label">{t.mode}</span> {t.detail}</li>)}
+    </ul>
+    <h2>Reach us</h2>
+    <p><a href={`tel:${school.phone.tel}`}>{school.phone.display}</a> (call or text)<br /><a href={`mailto:${school.email}`}>{school.email}</a><br />Admissions: <a href={`mailto:${school.admissions.email}`}>{school.admissions.email}</a></p>
+    <p class="mute">Office hours <span class="tbc">to be confirmed</span></p>
+  </Stub>
+</Base>
+
+<style>
+  .addr { font-size: var(--step-2); line-height: 1.2; }
+  .tr { list-style: none; border-top: 1px solid var(--rule); }
+  .tr li { padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
+  .tr .label { color: var(--umber); margin-right: 0.5rem; }
+</style>

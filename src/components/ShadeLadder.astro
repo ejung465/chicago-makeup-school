@@ -1,0 +1,33 @@
+---
+// Foundation-style shade chips: a quiet nod to the "deep skin tones" and "all backgrounds" content.
+const shades = ['#f1d9c4', '#e8c6a8', '#ddb18f', '#cf9d78', '#bf8762', '#a9714d', '#93603f', '#7c4e33', '#663f2a', '#523222', '#3f271b', '#2c1c14'];
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<div class:list={['ladder', { 'ladder--compact': compact }]} aria-hidden="true">
+  {shades.map((c, i) => (
+    <span style={`--c:${c}`}><i class="mono">{String((i + 1) * 10).padStart(3, '0')}</i></span>
+  ))}
+</div>
+
+<style>
+  .ladder { display: grid; grid-template-columns: repeat(12, 1fr); }
+  .ladder span {
+    position: relative;
+    aspect-ratio: 1 / 1.6;
+    background: var(--c);
+  }
+  .ladder i {
+    position: absolute;
+    left: 0.3rem;
+    bottom: 0.3rem;
+    font-size: 0.55rem;
+    font-style: normal;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.75);
+    mix-blend-mode: difference;
+  }
+  .ladder--compact span { aspect-ratio: 1 / 0.5; }
+  .ladder--compact i { display: none; }
+  @media (max-width: 30rem) { .ladder i { display: none; } }
+</style>

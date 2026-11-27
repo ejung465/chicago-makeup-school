@@ -1,0 +1,79 @@
+---
+import Wordmark from './Wordmark.astro';
+import ShadeLadder from './ShadeLadder.astro';
+import { school, nav, footerNav, session } from '../data/school';
+---
+<footer class="ftr">
+  <ShadeLadder compact />
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <Wordmark inverse size="lg" />
+      <p class="serif ftr__line">From brush <em>to business.</em></p>
+      <p class="mute">{school.approval}</p>
+    </div>
+
+    <div>
+      <p class="label mute">Visit</p>
+      <address>
+        {school.address.line1}<br />{school.address.city}
+      </address>
+      <p><a href={school.address.mapsUrl} rel="noopener" target="_blank">Directions</a> · tours by appointment</p>
+    </div>
+
+    <div>
+      <p class="label mute">Reach us</p>
+      <p>
+        <a href={`tel:${school.phone.tel}`}>{school.phone.display}</a> (call or text)<br />
+        <a href={`mailto:${school.email}`}>{school.email}</a><br />
+        <a href={school.instagram.url} rel="noopener" target="_blank">Instagram {school.instagram.handle}</a>
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <p class="label mute">School</p>
+      <ul>
+        {[...nav, ...footerNav].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap ftr__legal">
+    <p>© 2026 {school.legalName}. {session.name} admissions open.</p>
+    <p class="ftr__jpx">
+      Design preview by <strong>JPX Software Development Co.</strong> © 2026. Not for reuse. Prepared for
+      Chicago Makeup School’s review only; no license is granted to copy, adapt or host this design.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--ink); color: var(--paper); }
+  .ftr a { color: inherit; }
+  .ftr a:hover { color: var(--bisque); }
+  .ftr .mute { color: #a89c90; }
+  .ftr__grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3.5rem 2.5rem;
+  }
+  .ftr__line { font-size: var(--step-2); line-height: 1.1; margin: 1.5rem 0 1rem; }
+  .ftr__brand .mute { font-size: var(--step--1); max-width: 34ch; }
+  .ftr address { font-style: normal; margin-bottom: 0.75rem; }
+  .ftr ul { list-style: none; columns: 2; column-gap: 1.5rem; }
+  .ftr li { padding-block: 0.25rem; break-inside: avoid; }
+  .ftr .label { margin-bottom: 0.9rem; }
+  .ftr__legal {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid #3a302b;
+    font-size: var(--step--1);
+    color: #a89c90;
+  }
+  .ftr__legal p { margin: 0; }
+  .ftr__jpx strong { color: var(--paper); font-weight: 500; }
+  @media (min-width: 60rem) {
+    .ftr__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+    .ftr ul { columns: 1; }
+  }
+</style>

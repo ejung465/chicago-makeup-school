@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Stub from '../components/Stub.astro';
+---
+<Base title="2027 Catalog" stub>
+  <Stub
+    kicker="School catalog"
+    lede="One catalog, one link, always the current year."
+    planned={['A single “Download the 2027 catalog (PDF)” link, replacing the 2026 and 2024 links on the current site', 'The catalog’s key pages also published as web pages (readable on phones and by screen readers)', 'Academic calendar as text, not an image', 'Last-updated date on every policy page']}
+  >
+    <Fragment slot="title">The 2027 <em>catalog.</em></Fragment>
+    <h2>What’s inside</h2>
+    <p>Program description and curriculum, tuition and fees, admissions requirements, cancellation, withdrawal and refund procedures, session transfers, hardship withdrawal, notices, the student grievance procedure, standards of conduct and the institutional disclosures table.</p>
+    <p><span class="btn btn--ghost" aria-disabled="true">Download the 2027 catalog (PDF)</span> <span class="tbc">link to be connected</span></p>
+  </Stub>
+</Base>

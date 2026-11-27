@@ -1,0 +1,62 @@
+---
+// Design preview by JPX Software Development Co. (c) 2026. Not for reuse.
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ActionBar from '../components/ActionBar.astro';
+import PreviewMark from '../components/PreviewMark.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  stub?: boolean;
+}
+const { title, description = 'Chicago Makeup School: a 12-week professional makeup artistry program in Chicago, taught by working artists.', stub = false } = Astro.props;
+const fullTitle = title === 'Home' ? 'Chicago Makeup School' : `${title} · Chicago Makeup School`;
+---
+<!doctype html>
+<!--
+  DESIGN PREVIEW. (c) 2026 JPX Software Development Co. All rights reserved.
+  Prepared for review by Chicago Makeup School only. No license is granted to copy,
+  adapt, host or reuse this design or code. Ownership transfers only under a signed agreement.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle} (design preview)</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    <meta name="author" content="JPX Software Development Co." />
+    <meta name="copyright" content="(c) 2026 JPX Software Development Co. Design preview, not for reuse." />
+    <meta name="theme-color" content="#16110f" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
+  </head>
+  <body class:list={[{ 'is-stub': stub }]}>
+    <a class="skip visually-hidden" href="#main">Skip to content</a>
+    <PreviewMark />
+    <Header />
+    <main id="main" transition:animate="fade">
+      <slot />
+    </main>
+    <Footer />
+    <ActionBar />
+  </body>
+</html>
+
+<style>
+  .skip:focus {
+    position: fixed !important; top: 0.5rem; left: 0.5rem; z-index: 100;
+    width: auto; height: auto; clip: auto; padding: 0.75rem 1rem;
+    background: var(--ink); color: var(--paper);
+  }
+  /* room for the mobile action bar */
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 60rem) { body { padding-bottom: 0; } }
+</style>

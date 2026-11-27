@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Stub from '../components/Stub.astro';
+import { school } from '../data/school';
+---
+<Base title="Disclosures & Complaints" stub>
+  <Stub
+    kicker="Student disclosures"
+    lede="Required information, kept current and readable."
+    planned={['Current Institutional Disclosures table (2025–26) as an accessible table, replacing the 2023–24 PDF', 'Full complaint and grievance procedure from the 2027 catalog, verbatim', 'Privacy policy, reviewed by the school', 'Date stamp on every legal page']}
+  >
+    <Fragment slot="title">Disclosures <em>&amp; complaints.</em></Fragment>
+    <h2>Raising a concern</h2>
+    <p>Talk to your instructor or a school administrator first. If that doesn’t resolve it, email a written grievance to the Director of Education; administration will respond within five business days unless further investigation is needed. If you’re still not satisfied, you can ask the School Owner for a final review.</p>
+    <p>Chicago Makeup School LLC · {school.address.line1}, {school.address.city} · {school.email} · {school.phone.display}</p>
+    <h2>Illinois Board of Higher Education</h2>
+    <p>If you can’t reach a resolution with the school, you may file a complaint with the IBHE: 1 North Old State Capitol Plaza, Suite 333, Springfield, IL 62701-1377 · 217-782-2551 · <a href="https://complaints.ibhe.org/" rel="noopener" target="_blank">complaints.ibhe.org</a></p>
+  </Stub>
+</Base>

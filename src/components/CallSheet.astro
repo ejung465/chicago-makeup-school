@@ -1,0 +1,57 @@
+---
+// Facts presented like a production call sheet.
+interface Item { k: string; v: string; sub?: string; tbc?: boolean }
+interface Props { items: Item[]; title?: string; ref?: string; inverse?: boolean }
+const { items, title = 'Call sheet', ref = 'CMS · W27', inverse = false } = Astro.props;
+---
+<section class:list={['cs', { 'cs--inverse': inverse }]} aria-label={title}>
+  <header class="cs__head label">
+    <span>{title}</span>
+    <span>{ref}</span>
+  </header>
+  <dl class="cs__grid">
+    {items.map((it) => (
+      <div class="cs__cell">
+        <dt class="label">{it.k}</dt>
+        <dd>
+          <span class="cs__v serif">{it.v}</span>
+          {it.tbc && <span class="tbc">to be confirmed</span>}
+          {it.sub && <span class="cs__sub mono">{it.sub}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .cs { border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+  .cs--inverse { background: transparent; border-color: #5b4f48; color: var(--paper); }
+  .cs__head {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.55rem 0.9rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .cs--inverse .cs__head { background: #2a221e; }
+  .cs__grid { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+  .cs__cell {
+    padding: 0.85rem 0.9rem 0.95rem;
+    border-top: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+  }
+  .cs--inverse .cs__cell { border-color: #3a302b; }
+  .cs__cell:nth-child(2n) { border-right: 0; }
+  .cs__cell dt { color: var(--mute); margin-bottom: 0.3rem; font-size: 0.66rem; }
+  .cs--inverse .cs__cell dt { color: #a89c90; }
+  .cs__cell dd { margin: 0; }
+  .cs__v { display: inline; font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); line-height: 1.1; }
+  .cs__sub { display: block; margin-top: 0.3rem; font-size: 0.72rem; color: var(--mute); }
+  .cs--inverse .cs__sub { color: #a89c90; }
+  @media (min-width: 48rem) {
+    .cs__grid { grid-template-columns: repeat(var(--cols, 4), 1fr); }
+    .cs__cell:nth-child(2n) { border-right: 1px solid var(--rule); }
+    .cs--inverse .cs__cell:nth-child(2n) { border-right-color: #3a302b; }
+    .cs__cell:nth-child(4n) { border-right: 0; }
+  }
+</style>

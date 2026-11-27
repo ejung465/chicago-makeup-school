@@ -1,0 +1,272 @@
+---
+import Base from '../layouts/Base.astro';
+import CallSheet from '../components/CallSheet.astro';
+import Palette from '../components/Palette.astro';
+import Swipe from '../components/Swipe.astro';
+import { program, session, tuition, modules, curriculum, included, money, type Module } from '../data/school';
+
+const sheet = [
+  { k: 'Program', v: '12 weeks', sub: program.name },
+  { k: 'Meets', v: program.daysShort, sub: '3 days a week' },
+  { k: 'Day cohort', v: '10a – 2p', sub: 'Tue · Wed · Thu' },
+  { k: 'Evening cohort', v: '6p – 10p', sub: 'Tue · Wed · Thu' },
+  { k: 'Clock hours', v: String(program.clockHours), sub: '36 class days × 4 h' },
+  { k: 'Credential', v: 'Certificate', sub: 'of Completion' },
+  { k: 'Next session', v: `Tue ${session.start.short}`, sub: session.name },
+  { k: 'Tuition', v: money(tuition.total), sub: 'Kit & shoot included' },
+];
+
+const order: Module[] = ['fundamentals', 'concentration', 'business', 'exit'];
+const bar = order.map((m) => ({ m, ...modules[m], pct: (modules[m].hours / program.clockHours) * 100 }));
+const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentration: '#b5485a', business: '#8b4a2b', exit: '#16110f' };
+---
+<Base title="Program" description="The 12-week Professional Artistry Program: 144 clock hours across Fundamentals, Areas of Concentration, and Business & Marketing.">
+  <header class="mast">
+    <div class="wrap mast__grid">
+      <div>
+        <p class="label kicker">{program.name} · {program.clockHours} clock hours</p>
+        <h1 class="display mast__title">From brush<br /><em>to business.</em></h1>
+      </div>
+      <div class="mast__side">
+        <p class="lede">
+          For people who want to learn makeup properly, make it a career, or take the skills they already have
+          further. No experience needed.
+        </p>
+        <div class="ctas">
+          <a class="btn" href="/enroll">Winter 2027 dates <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="#curriculum">Curriculum</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap sheet">
+    <CallSheet items={sheet} title="Program sheet" ref="PAP · 144 H" />
+  </section>
+
+  <!-- HOURS BAR -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label kicker">How the 144 hours are spent</p>
+        <h2 class="display sec-title">Three modules,<br /><em>then the shoot.</em></h2>
+      </div>
+      <div class="hours" role="img" aria-label="Fundamentals 48 hours, Areas of Concentration 60 hours, Business and Marketing 24 hours, Exit week 12 hours.">
+        {bar.map((b) => (
+          <span class="hours__seg" style={`--w:${b.pct}%;--c:${barColors[b.m]}`}>
+            <span class="mono">{b.hours} h</span>
+          </span>
+        ))}
+      </div>
+      <ol class="mods">
+        {bar.map((b, i) => (
+          <li style={`--c:${barColors[b.m]}`}>
+            <p class="mono mods__n">0{i + 1} · {b.weeks} · {b.hours} h</p>
+            <h3 class="display mods__t">{b.name}</h3>
+            <p>{b.blurb}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CLASS DAY -->
+  <section class="section section--ink">
+    <div class="wrap day">
+      <div>
+        <p class="label kicker">A class day</p>
+        <h2 class="display sec-title">Watch it.<br /><em>Then do it.</em></h2>
+        <p class="mute measure">
+          Chicago Makeup School is in person because makeup is learned with an instructor in the room: lecture and
+          demonstration, then guided hands-on practice for every student. Some business classes are held over Zoom.
+        </p>
+      </div>
+      <ol class="day__steps">
+        <li>
+          <span class="label">Part one</span>
+          <span class="serif day__t">Presentation &amp; demo</span>
+          <span class="mute">The instructor presents the technique and demonstrates it.</span>
+        </li>
+        <li>
+          <span class="label">Part two</span>
+          <span class="serif day__t">Hands-on practice</span>
+          <span class="mute">You work the look yourself while the instructor guides each student.</span>
+        </li>
+        <li>
+          <span class="label">Every day</span>
+          <span class="serif day__t">Four hours</span>
+          <span class="mute">Day 10:00 AM – 2:00 PM, or Evening 6:00 PM – 10:00 PM. Same curriculum either way.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PALETTE -->
+  <section class="section section--paper2">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label kicker">At a glance</p>
+        <h2 class="display sec-title">Pick a week.</h2>
+      </div>
+      <Palette />
+    </div>
+  </section>
+
+  <!-- FULL CURRICULUM -->
+  <section class="section" id="curriculum">
+    <div class="wrap curr">
+      <div class="curr__head">
+        <p class="label kicker">Curriculum · 2027 catalog</p>
+        <h2 class="display sec-title">Every class,<br /><em>in order.</em></h2>
+        <p class="mute">Taken from the school’s 2027 catalog. Each week is three class days of four hours.</p>
+      </div>
+      <div class="curr__body">
+        {order.map((m) => (
+          <div class="curr__mod">
+            <p class="label curr__modname" style={`--c:${barColors[m]}`}><i></i>{modules[m].name} · {modules[m].weeks}</p>
+            {curriculum.filter((w) => w.module === m).map((w) => (
+              <details class="wk" open={w.week === 1}>
+                <summary>
+                  <span class="mono wk__n">W{String(w.week).padStart(2, '0')}</span>
+                  <span class="serif wk__t">{w.title}</span>
+                  <span class="wk__chip" style={`--pig:${w.pigment}`} aria-hidden="true"></span>
+                  <span class="wk__plus" aria-hidden="true"></span>
+                </summary>
+                <ul>
+                  {w.classes.map((c) => <li>{c}</li>)}
+                </ul>
+              </details>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLETION -->
+  <section class="section section--paper2">
+    <div class="wrap done">
+      <div>
+        <p class="label kicker">Finishing</p>
+        <h2 class="display sec-title">What it takes<br /><em>to graduate.</em></h2>
+      </div>
+      <dl class="done__list">
+        <div>
+          <dt class="serif">All required coursework</dt>
+          <dd>Complete the program to earn a Certificate of Completion. It is not a state licence; Illinois doesn’t license makeup artistry on its own.</dd>
+        </div>
+        <div>
+          <dt class="serif">No more than {program.maxAbsences} absences</dt>
+          <dd>A fourth absence without a physician’s note or prior notice may mean finishing in a future term.</dd>
+        </div>
+        <div>
+          <dt class="serif">Show up to exit week</dt>
+          <dd>Portfolio shoot and the final class are on the last Thursday of the program.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- INCLUDED + CTA -->
+  <section class="section">
+    <div class="wrap incl">
+      <div>
+        <p class="label kicker">Included in {money(tuition.total)}</p>
+        <ul class="incl__list">
+          {included.map((k) => <li><span class="serif">{k.item}</span><span class="mono">{k.note}</span></li>)}
+        </ul>
+      </div>
+      <div class="incl__cta">
+        <div class="incl__swipe"><Swipe color="#6e1a28" sheen="#ffd9d0" seed={14} tilt={-5} /></div>
+        <p class="display incl__t">{session.name} begins<br /><em>{session.start.display}.</em></p>
+        <div class="ctas">
+          <a class="btn" href="/enroll#apply">Apply <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="/enroll#tuition">Tuition &amp; deposit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mast__grid { display: grid; gap: 1.5rem; }
+  .sheet { margin-block: clamp(1.5rem, 4vw, 2.5rem) 0; }
+
+  .hours { display: flex; height: 3.25rem; margin-bottom: 2rem; border: 1px solid var(--ink); }
+  .hours__seg {
+    flex: 0 0 var(--w);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.35rem 0.45rem;
+    background: var(--c);
+    color: #fff;
+    border-right: 1px solid var(--paper);
+  }
+  .hours__seg:first-child { color: var(--ink); }
+  .hours__seg:last-child { border-right: 0; }
+  .hours__seg .mono { font-size: 0.7rem; white-space: nowrap; }
+  .mods { list-style: none; display: grid; gap: 2rem; }
+  .mods li { border-top: 3px solid var(--c); padding-top: 1rem; }
+  .mods__n { font-size: 0.72rem; color: var(--mute); margin-bottom: 0.5rem; }
+  .mods__t { font-size: var(--step-2); line-height: 1.05; margin-bottom: 0.75rem; }
+
+  .day { display: grid; gap: 2.5rem; }
+  .day__steps { list-style: none; border-top: 1px solid #3a302b; }
+  .day__steps li { display: grid; gap: 0.3rem; padding: 1.25rem 0; border-bottom: 1px solid #3a302b; }
+  .day__steps .label { color: var(--bisque); }
+  .day__t { font-size: var(--step-2); line-height: 1.1; }
+
+  .curr { display: grid; gap: 2rem; }
+  .curr__mod { margin-bottom: 2.5rem; }
+  .curr__modname { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+  .curr__modname i { width: 0.8rem; height: 0.8rem; background: var(--c); }
+  .wk { border-top: 1px solid var(--ink); }
+  .curr__mod .wk:last-child { border-bottom: 1px solid var(--ink); }
+  .wk summary {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr auto 1.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    padding-block: 0.6rem;
+  }
+  .wk__n { font-size: 0.75rem; color: var(--mute); }
+  .wk__t { font-size: var(--step-1); line-height: 1.15; }
+  .wk__chip { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--pig); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
+  .wk__plus { position: relative; width: 1rem; height: 1rem; justify-self: end; }
+  .wk__plus::before, .wk__plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink); transition: transform 0.2s; }
+  .wk__plus::after { transform: rotate(90deg); }
+  .wk[open] .wk__plus::after { transform: rotate(0deg); }
+  .wk ul { list-style: none; padding: 0 0 1.1rem 3.5rem; }
+  .wk li { padding: 0.35rem 0; position: relative; }
+  .wk li::before { content: '—'; position: absolute; left: -1.5rem; color: var(--umber); }
+
+  .done { display: grid; gap: 2rem; }
+  .done__list { margin: 0; border-top: 1px solid var(--ink); }
+  .done__list > div { padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  .done__list dt { font-size: var(--step-2); line-height: 1.15; margin-bottom: 0.4rem; }
+  .done__list dd { margin: 0; max-width: 56ch; }
+
+  .incl { display: grid; gap: 3rem; }
+  .incl__list { list-style: none; border-top: 1px solid var(--ink); margin-top: 0.5rem; }
+  .incl__list li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  .incl__list .serif { font-size: var(--step-1); }
+  .incl__list .mono { font-size: 0.72rem; color: var(--mute); }
+  .incl__cta { position: relative; align-self: center; }
+  .incl__swipe { position: absolute; width: 80%; top: -12%; left: -6%; opacity: 0.18; z-index: -1; }
+  .incl__t { font-size: var(--step-3); line-height: 1.05; }
+  .incl__t em { color: var(--oxblood); }
+
+  @media (min-width: 48rem) {
+    .mods { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 60rem) {
+    .mast__grid { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 3rem; }
+    .mods { grid-template-columns: repeat(4, 1fr); }
+    .day { grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+    .curr { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+    .curr__head { position: sticky; top: 6rem; align-self: start; }
+    .done { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+    .incl { grid-template-columns: 1.2fr 1fr; gap: 5rem; }
+  }
+</style>

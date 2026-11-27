@@ -1,0 +1,474 @@
+---
+import Base from '../layouts/Base.astro';
+import Swipe from '../components/Swipe.astro';
+import { school, program, session, tuition, requirements, refundSchedule, outcomes, money } from '../data/school';
+
+// 13 calendar weeks from Tue Jan 26 to Thu Apr 22, 2027 (pure calendar math; no school data invented).
+const start = new Date(Date.UTC(2027, 0, 26));
+const weeks = Array.from({ length: 13 }, (_, i) => {
+  const tue = new Date(start.getTime() + i * 7 * 864e5);
+  const thu = new Date(tue.getTime() + 2 * 864e5);
+  const f = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  return { i: i + 1, tue: f(tue), thu: f(thu) };
+});
+
+const faq = [
+  { q: 'Do I need makeup experience?', a: 'No. There are no course prerequisites. The program starts at the fundamentals and is open to complete beginners as well as working artists who want to go further.' },
+  { q: 'Is there financial aid?', a: `No, the school doesn’t offer financial aid. Monthly payment plans are available through ${tuition.planProvider} for an added fee.` },
+  { q: 'Will I be licensed?', a: 'No. In Illinois, makeup artistry on its own does not require a state licence. You earn a Certificate of Completion. The program does not cover cosmetology or esthetics and does not prepare you for a state licensing exam.' },
+  { q: 'What if I miss a class?', a: `You can miss up to ${program.maxAbsences} days. A fourth absence without a physician’s note or prior notice may mean finishing the program in a future term.` },
+  { q: 'Can I move to a later session?', a: 'You can ask to transfer to a future session, subject to space and school approval. Approved transfers carry a $500 transfer fee, plus any difference if tuition has gone up.' },
+  { q: 'Can I see the school first?', a: `Yes. Tours are by appointment: email ${school.email} or text ${school.phone.display}.` },
+  { q: 'Where is the full catalog?', a: 'The 2027 catalog covers every policy on this page in full. A link will sit on the Catalog page.' },
+];
+---
+<Base title="Dates & Enrollment" description="Winter 2027 admissions: Day and Evening programs begin Tuesday, January 26, 2027. Tuition, deposit, requirements and how to apply.">
+  <header class="mast mast--enroll">
+    <div class="wrap">
+      <p class="label kicker">Admissions · {session.name}</p>
+      <h1 class="display mast__title">Winter enrollment<br />is <em>open.</em></h1>
+      <div class="mast__row">
+        <p class="lede">Day and Evening programs begin <strong>{session.start.display}</strong>. Apply online; Admissions will contact you about the next steps.</p>
+        <div class="ctas">
+          <a class="btn" href="#apply">Apply now <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href={`sms:${school.phone.tel}`}>Text {school.phone.display}</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TERM CALENDAR -->
+  <section class="section" id="dates">
+    <div class="wrap">
+      <div class="sec-head term__head">
+        <div>
+          <p class="label kicker">The term</p>
+          <h2 class="display sec-title term__title"><span>{session.start.short}</span> <em>to</em> <span>{session.end.short}.</span></h2>
+        </div>
+        <p class="mute measure">
+          Classes meet Tuesday, Wednesday and Thursday. The term covers 13 calendar weeks for 12 weeks of class,
+          so one week has no classes. The school’s Winter 2027 calendar will confirm which.
+          <span class="tbc">break week &amp; last day</span>
+        </p>
+      </div>
+
+      <ol class="cal">
+        {weeks.map((w) => (
+          <li class:list={['cal__wk', { 'cal__wk--first': w.i === 1, 'cal__wk--last': w.i === 13 }]}>
+            <span class="mono cal__n">{String(w.i).padStart(2, '0')}</span>
+            <span class="cal__dates">{w.tue} – {w.thu}</span>
+            {w.i === 1 && <span class="cal__tag">First class · Tue</span>}
+            {w.i === 13 && <span class="cal__tag">Last day {session.end.short} <span class="tbc">confirm</span></span>}
+          </li>
+        ))}
+        <li class="cal__legend">
+          <span class="mono">13 calendar weeks</span>
+          <span class="mono">12 class weeks</span>
+          <span class="mono">1 week off <span class="tbc">which?</span></span>
+        </li>
+      </ol>
+
+      <div class="keys">
+        <div class="key"><p class="label">Admissions</p><p class="serif key__v">Open now</p><p class="mono mute">Apply any time before the start</p></div>
+        <div class="key"><p class="label">First class</p><p class="serif key__v">{session.start.display}</p><p class="mono mute">Day 10 AM · Evening 6 PM</p></div>
+        <div class="key"><p class="label">Exit week</p><p class="serif key__v">Portfolio shoot</p><p class="mono mute">Last Thursday of the program</p></div>
+        <div class="key"><p class="label">After graduation</p><p class="serif key__v">Mentorship begins</p><p class="mono mute">Mentor assigned on completion</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHOOSE COHORT -->
+  <section class="section section--paper2" id="cohort">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label kicker">Choose your cohort</p>
+        <h2 class="display sec-title">Days, or <em>after work?</em></h2>
+      </div>
+      <fieldset class="pick" data-pick>
+        <legend class="visually-hidden">Choose Day or Evening program</legend>
+        {program.cohorts.map((c, i) => (
+          <label class="pick__opt">
+            <input type="radio" name="cohort" value={c.id} checked={i === 0} />
+            <span class="pick__card">
+              <span class="label pick__k">{c.name} program</span>
+              <span class="display pick__h">{c.short}</span>
+              <span class="pick__d">{program.days}<br />{c.hours}</span>
+              <span class="mono pick__f">{c.id === 'day' ? 'Weekday daytime, three days a week' : 'Fits around a daytime job'}</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <p class="pick__sum mono" data-pick-summary aria-live="polite">
+        Your first class: {session.start.display}, 10:00 AM.
+      </p>
+    </div>
+  </section>
+
+  <!-- TUITION -->
+  <section class="section" id="tuition">
+    <div class="wrap tui">
+      <div>
+        <p class="label kicker">Tuition, plainly</p>
+        <h2 class="display sec-title">One price.<br /><em>All of it.</em></h2>
+        <p class="measure">Tuition covers the full program, your professional kit and brushes, headshots and a portfolio shoot with professional models. There’s no financial aid, but monthly payment plans are available.</p>
+        <ul class="tui__methods">
+          {tuition.methods.map((m) => <li>{m}</li>)}
+        </ul>
+      </div>
+
+      <div class="receipt" aria-label="Tuition breakdown">
+        <p class="label receipt__h">Professional Artistry Program · {session.name}</p>
+        <dl>
+          <div><dt>Program tuition</dt><dd>{money(tuition.total)}</dd></div>
+          <div class="receipt__sub"><dt>Includes pro kit, brushes, headshots, portfolio shoot, certificate</dt><dd>incl.</dd></div>
+          <div><dt>Registration deposit <span class="tbc">confirm amount</span><small>Non-refundable · due with your enrollment forms · counts toward tuition</small></dt><dd>{money(tuition.deposit)}</dd></div>
+          <div class="receipt__bal"><dt>Balance</dt><dd>{money(tuition.balance)}</dd></div>
+          <div class="receipt__sub"><dt>Monthly plan via {tuition.planProvider}: added fee <span class="tbc">confirm</span></dt><dd>opt.</dd></div>
+          <div class="receipt__sub"><dt>Online card payments: processing fee</dt><dd>opt.</dd></div>
+        </dl>
+        <p class="mono receipt__foot">Tuition as published for 2027 · financial aid: not offered</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS + STEPS -->
+  <section class="section section--ink">
+    <div class="wrap reqs">
+      <div>
+        <p class="label kicker">Who can enroll</p>
+        <h2 class="display sec-title">All levels.<br /><em>All backgrounds.</em></h2>
+        <ul class="reqs__list">
+          {requirements.map((r) => <li>{r}</li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="label kicker">How enrollment works</p>
+        <ol class="steps">
+          <li><span class="mono">01</span><div><p class="serif">Submit the admissions form</p><p class="mute">Choose the Day or Evening course.</p></div></li>
+          <li><span class="mono">02</span><div><p class="serif">Admissions gets in touch</p><p class="mute">{school.admissions.name} from Admissions contacts you about next steps.</p></div></li>
+          <li><span class="mono">03</span><div><p class="serif">Enrollment forms &amp; deposit</p><p class="mute">The non-refundable {money(tuition.deposit)} deposit is due when you submit your enrollment forms and counts toward tuition. You can cancel in writing within five business days of admission.</p></div></li>
+          <li><span class="mono">04</span><div><p class="serif">Pay the balance or start a plan</p><p class="mute">Cashier’s check, card or {tuition.planProvider}. <span class="tbc">timing to confirm</span></p></div></li>
+          <li><span class="mono">05</span><div><p class="serif">First class</p><p class="mute">{session.start.display}.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section class="section" id="apply">
+    <div class="wrap apply">
+      <div class="apply__intro">
+        <p class="label kicker">Apply</p>
+        <h2 class="display sec-title">Start your<br /><em>application.</em></h2>
+        <p class="measure">A short form. Once it’s in, Admissions will contact you about the next steps.</p>
+        <div class="apply__contact">
+          <p class="label mute">Prefer to talk first?</p>
+          <p class="serif apply__name">{school.admissions.name}, {school.admissions.role}</p>
+          <p><a href={`sms:${school.phone.tel}`}>Text</a> or <a href={`tel:${school.phone.tel}`}>call {school.phone.display}</a><br /><a href={`mailto:${school.admissions.email}`}>{school.admissions.email}</a></p>
+        </div>
+        <div class="apply__swipe"><Swipe color="#c99a78" seed={8} tilt={-4} /></div>
+      </div>
+
+      <form class="form" data-preview-form novalidate>
+        <p class="form__note mono">Preview: this form isn’t connected and sends nothing.</p>
+        <div class="form__row">
+          <label for="f-first">First name</label>
+          <input id="f-first" name="first" autocomplete="given-name" required />
+        </div>
+        <div class="form__row">
+          <label for="f-last">Last name</label>
+          <input id="f-last" name="last" autocomplete="family-name" required />
+        </div>
+        <div class="form__row form__row--full">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+        </div>
+        <div class="form__row form__row--full">
+          <label for="f-phone">Mobile <span class="mute">(optional)</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+        </div>
+        <fieldset class="form__row form__row--full form__seg">
+          <legend>Program</legend>
+          <label><input type="radio" name="f-cohort" value="day" checked data-form-cohort /> <span>Day · 10a–2p</span></label>
+          <label><input type="radio" name="f-cohort" value="evening" data-form-cohort /> <span>Evening · 6p–10p</span></label>
+        </fieldset>
+        <div class="form__row form__row--full">
+          <label for="f-exp">Where are you with makeup?</label>
+          <select id="f-exp" name="experience">
+            <option>Brand new</option>
+            <option>Self-taught / friends &amp; family</option>
+            <option>Working, want to go pro</option>
+            <option>Changing careers</option>
+          </select>
+        </div>
+        <label class="form__check form__row--full">
+          <input type="checkbox" name="age" required />
+          <span>I’m 18 or older, or I’m 15–17 and will provide written parental consent or a letter from my high school.</span>
+        </label>
+        <button class="btn form__submit" type="submit">Send application <span class="arrow">→</span></button>
+        <p class="form__done serif" hidden data-preview-done>Preview only. On the live site this would go straight to Admissions.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- REFUNDS -->
+  <section class="section section--paper2" id="refunds">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label kicker">If plans change</p>
+        <h2 class="display sec-title">Refunds, <em>in one line.</em></h2>
+        <p class="mute measure">From the 2027 catalog. You can cancel your enrollment agreement in writing until midnight of the fifth business day after admission. A hardship withdrawal policy covers illness, caregiving, transport and cost-of-living shocks.</p>
+      </div>
+      <ol class="refund">
+        {refundSchedule.map((r, i) => (
+          <li style={`--i:${i}`}>
+            <span class="display refund__v">{r.refund}</span>
+            <span class="refund__w">{r.when}</span>
+            {r.note && <span class="mono refund__n">{r.note}</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section class="section" id="outcomes">
+    <div class="wrap out">
+      <div>
+        <p class="label kicker">Published outcomes</p>
+        <h2 class="display sec-title">The numbers,<br /><em>as reported.</em></h2>
+        <p class="mute measure">From the school’s Institutional Disclosures table for {outcomes.period}, as required by the Illinois Board of Higher Education. The school does not guarantee job placement. <span class="tbc">school to confirm</span></p>
+      </div>
+      <dl class="out__grid">
+        <div><dt class="label">Admitted</dt><dd class="display">{outcomes.admitted}</dd></div>
+        <div><dt class="label">Completed</dt><dd class="display">{outcomes.completed}</dd></div>
+        <div><dt class="label">Still enrolled</dt><dd class="display">{outcomes.stillEnrolled}</dd></div>
+        <div><dt class="label">Placed in field</dt><dd class="display">{outcomes.placedInField}</dd></div>
+        <div class="out__wide"><dt class="label">Average reported starting salary</dt><dd class="display">{money(outcomes.avgStartingSalary)}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--paper2" id="faq">
+    <div class="wrap faq">
+      <div>
+        <p class="label kicker">Questions</p>
+        <h2 class="display sec-title">Asked <em>often.</em></h2>
+      </div>
+      <div class="faq__list">
+        {faq.map((f) => (
+          <details>
+            <summary><span class="serif">{f.q}</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const fmt: Record<string, string> = { day: '10:00 AM', evening: '6:00 PM' };
+  function initEnroll() {
+    const summary = document.querySelector<HTMLElement>('[data-pick-summary]');
+    const sync = (val: string) => {
+      if (summary) summary.textContent = `Your first class: Tuesday, January 26, 2027, ${fmt[val]}.`;
+      document.querySelectorAll<HTMLInputElement>('[data-form-cohort]').forEach((r) => (r.checked = r.value === val));
+      document.querySelectorAll<HTMLInputElement>('[data-pick] input').forEach((r) => (r.checked = r.value === val));
+    };
+    document.querySelectorAll<HTMLInputElement>('[data-pick] input, [data-form-cohort]').forEach((r) =>
+      r.addEventListener('change', () => r.checked && sync(r.value)),
+    );
+    const form = document.querySelector<HTMLFormElement>('[data-preview-form]');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const done = form.querySelector<HTMLElement>('[data-preview-done]');
+      if (done) { done.hidden = false; done.focus?.(); }
+    });
+  }
+  document.addEventListener('astro:page-load', initEnroll);
+</script>
+
+<style>
+  .mast--enroll { position: relative; }
+  .mast__row { display: grid; gap: 1rem; }
+
+  .term__head { display: grid; gap: 1rem; }
+  .cal { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .term__title span { white-space: nowrap; }
+  .cal__legend { display: grid; align-content: center; gap: 0.2rem; padding: 0.7rem 0.75rem; background: var(--paper-2); font-size: 0.66rem; color: var(--mute); }
+  .cal__legend .mono { font-size: 0.66rem; }
+  .cal__wk { display: grid; align-content: start; gap: 0.15rem; min-height: 4.5rem; padding: 0.7rem 0.75rem; background: var(--paper); }
+  .cal__n { font-size: 0.7rem; color: var(--mute); }
+  .cal__dates { font-family: var(--serif); font-size: 1.15rem; line-height: 1.15; }
+  .cal__tag { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oxblood); }
+  .cal__wk--first { background: var(--ink); color: var(--paper); }
+  .cal__wk--first .cal__n, .cal__wk--first .cal__tag { color: var(--bisque); }
+  .cal__wk--last { background: var(--oxblood); color: #f6e9e4; }
+  .cal__wk--last .cal__n, .cal__wk--last .cal__tag { color: #f6e9e4; }
+  .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; margin-top: 2.5rem; }
+  .key { border-top: 1px solid var(--ink); padding-top: 0.75rem; }
+  .key .label { color: var(--umber); margin-bottom: 0.4rem; }
+  .key__v { font-size: var(--step-1); line-height: 1.15; margin-bottom: 0.3rem; }
+  .key .mono { font-size: 0.7rem; }
+
+  .pick { border: 0; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .pick__opt { position: relative; cursor: pointer; }
+  .pick__opt input { position: absolute; opacity: 0; inset: 0; }
+  .pick__card {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    transition: background 0.2s, color 0.2s;
+  }
+  .pick__h { font-size: var(--step-4); line-height: 1; }
+  .pick__f { font-size: 0.7rem; color: var(--mute); }
+  .pick__opt input:checked + .pick__card { background: var(--ink); color: var(--paper); }
+  .pick__opt input:checked + .pick__card .pick__f { color: #b5a99d; }
+  .pick__opt input:focus-visible + .pick__card { outline: 2px solid var(--umber); outline-offset: 3px; }
+  .pick__sum { margin-top: 1rem; font-size: 0.85rem; }
+
+  .tui { display: grid; gap: 2.5rem; }
+  .tui__methods { list-style: none; border-top: 1px solid var(--rule); max-width: 32rem; }
+  .tui__methods li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  .receipt {
+    position: relative;
+    padding: 1.5rem 1.25rem 1.25rem;
+    background: #fbf8f3;
+    border: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 0.86rem;
+  }
+  .receipt::after {
+    content: '';
+    position: absolute;
+    left: -1px; right: -1px; bottom: -9px;
+    height: 9px;
+    background: radial-gradient(circle at 6px 0, transparent 5px, #fbf8f3 5.5px) 0 0 / 12px 9px repeat-x;
+  }
+  .receipt__h { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--ink); }
+  .receipt dl { margin: 0; }
+  .receipt dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dotted var(--rule); }
+  .receipt dt { flex: 1; }
+  .receipt dt small { display: block; margin-top: 0.2rem; color: var(--mute); font-size: 0.72rem; }
+  .receipt dd { margin: 0; font-family: var(--serif); font-size: 1.25rem; white-space: nowrap; }
+  .receipt__sub { color: var(--mute); font-size: 0.75rem; }
+  .receipt__sub dd { font-family: var(--mono); font-size: 0.72rem; }
+  .receipt__bal { border-bottom: 1px solid var(--ink) !important; border-top: 1px solid var(--ink); }
+  .receipt__bal dt { font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+  .receipt__bal dd { font-size: 1.6rem; }
+  .receipt__foot { margin: 1rem 0 0; font-size: 0.68rem; color: var(--mute); }
+
+  .reqs { display: grid; gap: 3rem; }
+  .reqs__list { list-style: none; border-top: 1px solid #3a302b; }
+  .reqs__list li { padding: 0.85rem 0 0.85rem 1.5rem; border-bottom: 1px solid #3a302b; position: relative; }
+  .reqs__list li::before { content: '—'; position: absolute; left: 0; color: var(--bisque); }
+  .steps { list-style: none; }
+  .steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; padding: 1rem 0; border-top: 1px solid #3a302b; }
+  .steps .mono { color: var(--bisque); font-size: 0.8rem; padding-top: 0.3rem; }
+  .steps .serif { font-size: var(--step-1); margin-bottom: 0.2rem; }
+  .steps .mute { margin: 0; }
+
+  .apply { display: grid; gap: 2.5rem; }
+  .apply__intro { position: relative; }
+  .apply__contact { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--ink); }
+  .apply__name { font-size: var(--step-2); margin: 0.3rem 0 0.5rem; }
+  .apply__swipe { display: none; width: 70%; margin-top: 2rem; opacity: 0.8; }
+  @media (min-width: 60rem) { .apply__swipe { display: block; } }
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 0.9rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--ink);
+    background: #fbf8f3;
+    align-self: start;
+  }
+  .form__note { grid-column: 1 / -1; margin: 0; font-size: 0.7rem; color: var(--oxblood); }
+  .form__row { display: grid; gap: 0.35rem; min-width: 0; }
+  .form__row--full { grid-column: 1 / -1; }
+  .form label, .form legend { font-size: 0.85rem; font-weight: 600; }
+  .form input:not([type='radio']):not([type='checkbox']), .form select {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form select { background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 0.9rem center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 0.55rem center / 6px 6px no-repeat; }
+  .form input:focus, .form select:focus { outline: none; border-bottom: 2px solid var(--oxblood); }
+  .form__seg { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .form__seg legend { margin-bottom: 0.35rem; }
+  .form__seg label { position: relative; font-weight: 500; }
+  .form__seg input { position: absolute; opacity: 0; }
+  .form__seg span { display: flex; align-items: center; justify-content: center; min-height: 3rem; border: 1px solid var(--ink); font-size: 0.92rem; }
+  .form__seg input:checked + span { background: var(--ink); color: var(--paper); }
+  .form__seg input:focus-visible + span { outline: 2px solid var(--umber); outline-offset: 2px; }
+  .form__check { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.5rem; font-weight: 400 !important; font-size: 0.85rem !important; line-height: 1.4; }
+  .form__check input { width: 1.2rem; height: 1.2rem; margin-top: 0.1rem; accent-color: var(--oxblood); }
+  .form__submit { grid-column: 1 / -1; width: 100%; }
+  .form__done { grid-column: 1 / -1; margin: 0; padding: 1rem; background: var(--ink); color: var(--paper); font-size: 1.1rem; }
+
+  .refund { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--ink); }
+  .refund li {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 1rem 0 1rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    border-left: 4px solid color-mix(in srgb, var(--oxblood) calc(100% - var(--i) * 20%), var(--bisque));
+  }
+  .refund__v { font-size: var(--step-2); line-height: 1.05; }
+  .refund__n { font-size: 0.7rem; color: var(--mute); }
+
+  .out { display: grid; gap: 2rem; }
+  .out__grid { align-self: start; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ink); border: 1px solid var(--ink); }
+  .out__grid > div { background: var(--paper); padding: 1rem 1rem 1.1rem; }
+  .out__grid dt { color: var(--mute); font-size: 0.66rem; margin-bottom: 0.5rem; }
+  .out__grid dd { margin: 0; font-size: var(--step-4); line-height: 1; }
+  .out__wide { grid-column: 1 / -1; }
+  .out__wide dd { color: var(--oxblood); }
+
+  .faq { display: grid; gap: 2rem; }
+  .faq__list { border-top: 1px solid var(--ink); }
+  .faq__list details { border-bottom: 1px solid var(--ink); }
+  .faq__list summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.75rem; padding-block: 0.75rem; }
+  .faq__list summary .serif { font-size: var(--step-1); line-height: 1.2; }
+  .faq__list details p { padding-bottom: 1.1rem; margin: 0; max-width: 60ch; }
+  .faq__plus { position: relative; flex: 0 0 1rem; height: 1rem; }
+  .faq__plus::before, .faq__plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink); transition: transform 0.2s; }
+  .faq__plus::after { transform: rotate(90deg); }
+  details[open] .faq__plus::after { transform: rotate(0); }
+
+  @media (min-width: 40rem) {
+    .cal { grid-template-columns: repeat(4, 1fr); }
+    .pick { grid-template-columns: 1fr 1fr; }
+    .keys { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 60rem) {
+    .mast__row { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 3rem; }
+    .mast__row .ctas { justify-content: flex-end; }
+    .term__head { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; }
+    .cal { grid-template-columns: repeat(7, 1fr); }
+    .cal__wk--last { grid-column: span 1; }
+    .tui { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .reqs { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .apply { grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+    .form { padding: 2rem; }
+    .refund { grid-template-columns: repeat(5, 1fr); border-top: 0; }
+    .refund li { border-left: 0; border-top: 6px solid color-mix(in srgb, var(--oxblood) calc(100% - var(--i) * 20%), var(--bisque)); border-bottom: 0; padding: 1rem 1rem 0 0; }
+    .out { grid-template-columns: 1fr 1.3fr; gap: 4rem; }
+    .out__grid { grid-template-columns: repeat(4, 1fr); }
+    .faq { grid-template-columns: 1fr 1.8fr; gap: 4rem; }
+  }
+</style>

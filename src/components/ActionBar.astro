@@ -1,0 +1,46 @@
+---
+import { school } from '../data/school';
+---
+<div class="abar" transition:persist>
+  <a class="abar__text" href={`sms:${school.phone.tel}`}>
+    <span class="label">Text admissions</span>
+    <span class="mono">{school.phone.display}</span>
+  </a>
+  <a class="abar__apply" href="/enroll#apply">Apply <span class="arrow">→</span></a>
+</div>
+
+<style>
+  .abar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 1px solid var(--ink);
+  }
+  .abar a { text-decoration: none; color: inherit; }
+  .abar__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 4.25rem;
+    padding: 0.6rem var(--gutter);
+  }
+  .abar__text .label { font-size: 0.66rem; color: #b5a99d; }
+  .abar__text .mono { font-size: 1rem; letter-spacing: 0.04em; }
+  .abar__apply {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1.75rem;
+    background: var(--bisque);
+    color: var(--ink) !important;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .abar__apply .arrow { font-family: var(--serif); font-style: italic; }
+  @media (min-width: 60rem) { .abar { display: none; } }
+</style>
