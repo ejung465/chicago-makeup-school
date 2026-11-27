@@ -9,6 +9,10 @@ JPX Software Development Co.
 "Chicago Makeup School", its name, facts, and staff details belong to
 Chicago Makeup School LLC and are used here solely to illustrate the preview.
 
+Classroom photographs in src/assets/photos are the property of Chicago Makeup School
+(taken from chicagomakeupschool.com) and are used only inside this private preview;
+they must not be published without the school's permission.
+
 Third-party components remain under their own licenses:
 - Astro (MIT)
 - Bodoni Moda, Schibsted Grotesk, DM Mono fonts (SIL Open Font License 1.1)

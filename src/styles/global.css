@@ -93,10 +93,11 @@ ul, ol { margin: 0; padding: 0; }
 
 .display {
   font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-weight: 400;
+  font-variation-settings: 'opsz' 28;
+  font-weight: 500;
   line-height: 0.92;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .display em, .serif em { font-style: italic; }
 .serif { font-family: var(--serif); font-optical-sizing: auto; }
@@ -166,8 +167,7 @@ ul, ol { margin: 0; padding: 0; }
 .section--ink .mute { color: #b5a99d; }
 .section--paper2 { background: var(--paper-2); }
 
-.kicker { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
-.kicker::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
+.kicker { margin-bottom: 1.25rem; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -186,7 +186,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Page masthead for interior pages */
 .mast { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); border-bottom: 1px solid var(--ink); }
-.mast__title { font-size: var(--step-5); margin-bottom: 1.25rem; }
+.mast__title { font-size: var(--step-4); margin-bottom: 1.25rem; max-width: 18ch; }
 .mast__title em { color: var(--oxblood); }
 
 /* Native details used for curriculum / FAQ */

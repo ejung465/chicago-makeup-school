@@ -16,8 +16,9 @@ npm run build     # static site in dist/
 |---|---|
 | `src/data/school.ts` | **Every fact** on the site (dates, tuition, curriculum, faculty). Values the school must confirm are flagged `tbc`. |
 | `src/pages/` | `index`, `program`, `enroll` are complete; `about`, `faculty`, `gallery`, `workshops`, `catalog`, `disclosures`, `contact` are stubs. |
-| `src/components/` | Palette (12-week pan palette), FaceChart, Swipe, CallSheet, ShadeLadder, Header/Footer/ActionBar, PreviewMark, Stub. |
-| `docs/` | 01 content audit · 02 design brief · 03 demo-scope research · 04 protection options. Never deployed. |
+| `src/components/` | Palette (12-week pan palette), Swipe, CallSheet, ShadeLadder, Header/Footer/ActionBar, PreviewMark, Stub. |
+| `src/assets/photos/` | Two classroom photos from the school's own site (preview use only; see NOTICE). |
+| `docs/` | 01 content audit · 02 design brief · 03 demo-scope research · 04 protection options · 05 AI-tells audit. Never deployed. |
 
 ## Deploying a preview
 Deploy `dist/` only (Vercel reads `vercel.json`; Netlify reads `public/_headers`). Both send `X-Robots-Tag: noindex`. Keep the deployment on JPX's account and take it down after the pitch.

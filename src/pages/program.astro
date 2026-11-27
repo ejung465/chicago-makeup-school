@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import CallSheet from '../components/CallSheet.astro';
 import Palette from '../components/Palette.astro';
 import Swipe from '../components/Swipe.astro';
+import { Picture } from 'astro:assets';
+import classPractice from '../assets/photos/class-practice.jpeg';
 import { program, session, tuition, modules, curriculum, included, money, type Module } from '../data/school';
 
 const sheet = [
@@ -24,8 +26,8 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   <header class="mast">
     <div class="wrap mast__grid">
       <div>
-        <p class="label kicker">{program.name} · {program.clockHours} clock hours</p>
-        <h1 class="display mast__title">From brush<br /><em>to business.</em></h1>
+        <h1 class="display mast__title">From brush to business</h1>
+        <p class="mast__sub">{program.name}, {program.clockHours} clock hours</p>
       </div>
       <div class="mast__side">
         <p class="lede">
@@ -48,8 +50,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label kicker">How the 144 hours are spent</p>
-        <h2 class="display sec-title">Three modules,<br /><em>then the shoot.</em></h2>
+        <h2 class="display sec-title">How the 144 hours are spent</h2>
       </div>
       <div class="hours" role="img" aria-label="Fundamentals 48 hours, Areas of Concentration 60 hours, Business and Marketing 24 hours, Exit week 12 hours.">
         {bar.map((b) => (
@@ -74,12 +75,21 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   <section class="section section--ink">
     <div class="wrap day">
       <div>
-        <p class="label kicker">A class day</p>
-        <h2 class="display sec-title">Watch it.<br /><em>Then do it.</em></h2>
+        <h2 class="display sec-title">A class day</h2>
         <p class="mute measure">
           Chicago Makeup School is in person because makeup is learned with an instructor in the room: lecture and
           demonstration, then guided hands-on practice for every student. Some business classes are held over Zoom.
         </p>
+        <figure class="day__photo">
+          <Picture
+            src={classPractice}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 60rem) 40vw, 100vw"
+            alt="A student in gloves works on a classmate at the lit mirrors in the studio."
+          />
+          <figcaption>Hands-on practice in the studio. Photo: the school.</figcaption>
+        </figure>
       </div>
       <ol class="day__steps">
         <li>
@@ -105,8 +115,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   <section class="section section--paper2">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label kicker">At a glance</p>
-        <h2 class="display sec-title">Pick a week.</h2>
+        <h2 class="display sec-title">Pick a week</h2>
       </div>
       <Palette />
     </div>
@@ -116,8 +125,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   <section class="section" id="curriculum">
     <div class="wrap curr">
       <div class="curr__head">
-        <p class="label kicker">Curriculum · 2027 catalog</p>
-        <h2 class="display sec-title">Every class,<br /><em>in order.</em></h2>
+        <h2 class="display sec-title">The full curriculum</h2>
         <p class="mute">Taken from the school’s 2027 catalog. Each week is three class days of four hours.</p>
       </div>
       <div class="curr__body">
@@ -147,8 +155,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   <section class="section section--paper2">
     <div class="wrap done">
       <div>
-        <p class="label kicker">Finishing</p>
-        <h2 class="display sec-title">What it takes<br /><em>to graduate.</em></h2>
+        <h2 class="display sec-title">What it takes to graduate</h2>
       </div>
       <dl class="done__list">
         <div>
@@ -171,14 +178,14 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   <section class="section">
     <div class="wrap incl">
       <div>
-        <p class="label kicker">Included in {money(tuition.total)}</p>
+        <h2 class="incl__h serif">Included in {money(tuition.total)}</h2>
         <ul class="incl__list">
           {included.map((k) => <li><span class="serif">{k.item}</span><span class="mono">{k.note}</span></li>)}
         </ul>
       </div>
       <div class="incl__cta">
         <div class="incl__swipe"><Swipe color="#6e1a28" sheen="#ffd9d0" seed={14} tilt={-5} /></div>
-        <p class="display incl__t">{session.name} begins<br /><em>{session.start.display}.</em></p>
+        <p class="display incl__t">{session.name} begins {session.start.display}</p>
         <div class="ctas">
           <a class="btn" href="/enroll#apply">Apply <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href="/enroll#tuition">Tuition &amp; deposit</a>
@@ -238,8 +245,12 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   .wk__plus::after { transform: rotate(90deg); }
   .wk[open] .wk__plus::after { transform: rotate(0deg); }
   .wk ul { list-style: none; padding: 0 0 1.1rem 3.5rem; }
+  .incl__h { font-size: var(--step-1); margin-bottom: 0.5rem; }
+  .mast__sub { color: var(--mute); margin: 0; }
+  .day__photo { margin: 1.75rem 0 0; }
+  .day__photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .day__photo figcaption { margin-top: 0.5rem; font-size: 0.78rem; color: #a89c90; }
   .wk li { padding: 0.35rem 0; position: relative; }
-  .wk li::before { content: '—'; position: absolute; left: -1.5rem; color: var(--umber); }
 
   .done { display: grid; gap: 2rem; }
   .done__list { margin: 0; border-top: 1px solid var(--ink); }

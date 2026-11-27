@@ -42,8 +42,7 @@ const faq = [
     <div class="wrap">
       <div class="sec-head term__head">
         <div>
-          <p class="label kicker">The term</p>
-          <h2 class="display sec-title term__title"><span>{session.start.short}</span> <em>to</em> <span>{session.end.short}.</span></h2>
+          <h2 class="display sec-title term__title"><span>{session.start.short}</span> to <span>{session.end.short}</span></h2>
         </div>
         <p class="mute measure">
           Classes meet Tuesday, Wednesday and Thursday. The term covers 13 calendar weeks for 12 weeks of class,
@@ -81,8 +80,7 @@ const faq = [
   <section class="section section--paper2" id="cohort">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label kicker">Choose your cohort</p>
-        <h2 class="display sec-title">Days, or <em>after work?</em></h2>
+        <h2 class="display sec-title">Day or evening</h2>
       </div>
       <fieldset class="pick" data-pick>
         <legend class="visually-hidden">Choose Day or Evening program</legend>
@@ -108,8 +106,7 @@ const faq = [
   <section class="section" id="tuition">
     <div class="wrap tui">
       <div>
-        <p class="label kicker">Tuition, plainly</p>
-        <h2 class="display sec-title">One price.<br /><em>All of it.</em></h2>
+        <h2 class="display sec-title">Tuition and payment</h2>
         <p class="measure">Tuition covers the full program, your professional kit and brushes, headshots and a portfolio shoot with professional models. There’s no financial aid, but monthly payment plans are available.</p>
         <ul class="tui__methods">
           {tuition.methods.map((m) => <li>{m}</li>)}
@@ -135,14 +132,13 @@ const faq = [
   <section class="section section--ink">
     <div class="wrap reqs">
       <div>
-        <p class="label kicker">Who can enroll</p>
-        <h2 class="display sec-title">All levels.<br /><em>All backgrounds.</em></h2>
+        <h2 class="display sec-title">Who can enroll</h2>
         <ul class="reqs__list">
           {requirements.map((r) => <li>{r}</li>)}
         </ul>
       </div>
       <div>
-        <p class="label kicker">How enrollment works</p>
+        <h3 class="steps__h serif">How enrollment works</h3>
         <ol class="steps">
           <li><span class="mono">01</span><div><p class="serif">Submit the admissions form</p><p class="mute">Choose the Day or Evening course.</p></div></li>
           <li><span class="mono">02</span><div><p class="serif">Admissions gets in touch</p><p class="mute">{school.admissions.name} from Admissions contacts you about next steps.</p></div></li>
@@ -158,8 +154,7 @@ const faq = [
   <section class="section" id="apply">
     <div class="wrap apply">
       <div class="apply__intro">
-        <p class="label kicker">Apply</p>
-        <h2 class="display sec-title">Start your<br /><em>application.</em></h2>
+        <h2 class="display sec-title">Apply</h2>
         <p class="measure">A short form. Once it’s in, Admissions will contact you about the next steps.</p>
         <div class="apply__contact">
           <p class="label mute">Prefer to talk first?</p>
@@ -215,8 +210,7 @@ const faq = [
   <section class="section section--paper2" id="refunds">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label kicker">If plans change</p>
-        <h2 class="display sec-title">Refunds, <em>in one line.</em></h2>
+        <h2 class="display sec-title">Refunds</h2>
         <p class="mute measure">From the 2027 catalog. You can cancel your enrollment agreement in writing until midnight of the fifth business day after admission. A hardship withdrawal policy covers illness, caregiving, transport and cost-of-living shocks.</p>
       </div>
       <ol class="refund">
@@ -235,8 +229,7 @@ const faq = [
   <section class="section" id="outcomes">
     <div class="wrap out">
       <div>
-        <p class="label kicker">Published outcomes</p>
-        <h2 class="display sec-title">The numbers,<br /><em>as reported.</em></h2>
+        <h2 class="display sec-title">Published outcomes</h2>
         <p class="mute measure">From the school’s Institutional Disclosures table for {outcomes.period}, as required by the Illinois Board of Higher Education. The school does not guarantee job placement. <span class="tbc">school to confirm</span></p>
       </div>
       <dl class="out__grid">
@@ -253,8 +246,7 @@ const faq = [
   <section class="section section--paper2" id="faq">
     <div class="wrap faq">
       <div>
-        <p class="label kicker">Questions</p>
-        <h2 class="display sec-title">Asked <em>often.</em></h2>
+        <h2 class="display sec-title">Questions</h2>
       </div>
       <div class="faq__list">
         {faq.map((f) => (
@@ -364,8 +356,8 @@ const faq = [
 
   .reqs { display: grid; gap: 3rem; }
   .reqs__list { list-style: none; border-top: 1px solid #3a302b; }
-  .reqs__list li { padding: 0.85rem 0 0.85rem 1.5rem; border-bottom: 1px solid #3a302b; position: relative; }
-  .reqs__list li::before { content: '—'; position: absolute; left: 0; color: var(--bisque); }
+  .reqs__list li { padding: 0.85rem 0; border-bottom: 1px solid #3a302b; }
+  .steps__h { font-size: var(--step-2); line-height: 1.1; margin-bottom: 1rem; }
   .steps { list-style: none; }
   .steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; padding: 1rem 0; border-top: 1px solid #3a302b; }
   .steps .mono { color: var(--bisque); font-size: 0.8rem; padding-top: 0.3rem; }
