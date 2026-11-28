@@ -15,6 +15,20 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-standard-normal.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-standard-italic.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Schibsted Grotesk';
   src: url('/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2-variations');
   font-weight: 400 900;
@@ -45,7 +59,9 @@
   --oxblood: #6e1a28;
   --bisque: #e9d3be;
 
-  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  /* Bodoni Moda: page hero headlines only. Newsreader: every other serif. */
+  --display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -93,10 +109,22 @@ ul, ol { margin: 0; padding: 0; }
 
 .display {
   font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 60;
+  font-weight: 450;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  word-spacing: 0.08em;
+  text-wrap: balance;
+}
+/* The one big headline per page: Bodoni Moda at its display optical size, open word spacing */
+.display.hero__title,
+.display.mast__title {
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 96;
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: 0;
+  word-spacing: 0.18em;
 }
 .display em, .serif em { font-style: italic; }
 .serif { font-family: var(--serif); font-optical-sizing: auto; }
@@ -166,8 +194,7 @@ ul, ol { margin: 0; padding: 0; }
 .section--ink .mute { color: #b5a99d; }
 .section--paper2 { background: var(--paper-2); }
 
-.kicker { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
-.kicker::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
+.kicker { margin-bottom: 1.25rem; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -186,7 +213,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Page masthead for interior pages */
 .mast { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); border-bottom: 1px solid var(--ink); }
-.mast__title { font-size: var(--step-5); margin-bottom: 1.25rem; }
+.mast__title { font-size: var(--step-4); margin-bottom: 1.25rem; max-width: 18ch; }
 .mast__title em { color: var(--oxblood); }
 
 /* Native details used for curriculum / FAQ */

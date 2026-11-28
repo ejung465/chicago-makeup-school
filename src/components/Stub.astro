@@ -1,11 +1,10 @@
 ---
 // Shared frame for pages that are stubbed in this preview.
-interface Props { kicker: string; lede?: string; planned: string[] }
-const { kicker, lede, planned } = Astro.props;
+interface Props { kicker?: string; lede?: string; planned: string[] }
+const { lede, planned } = Astro.props;
 ---
 <header class="mast">
   <div class="wrap">
-    <p class="label kicker">{kicker}</p>
     <h1 class="display mast__title"><slot name="title" /></h1>
     {lede && <p class="lede">{lede}</p>}
   </div>

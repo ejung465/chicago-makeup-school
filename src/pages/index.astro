@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import FaceChart from '../components/FaceChart.astro';
+import { Picture } from 'astro:assets';
+import classDemo from '../assets/photos/class-demo.jpeg';
 import Swipe from '../components/Swipe.astro';
 import CallSheet from '../components/CallSheet.astro';
 import Palette from '../components/Palette.astro';
@@ -37,11 +38,19 @@ const featured = faculty.slice(0, 7);
         </div>
         <p class="hero__note mono">First class {session.start.display} · Day &amp; Evening</p>
       </div>
-      <div class="hero__art">
-        <div class="hero__swipe hero__swipe--a"><Swipe color="#c99a78" seed={5} tilt={-9} /></div>
-        <div class="hero__swipe hero__swipe--b"><Swipe color="#6e1a28" sheen="#ffd9d0" seed={11} tilt={-4} /></div>
-        <div class="hero__chart"><FaceChart /></div>
-      </div>
+      <figure class="hero__art">
+        <Picture
+          src={classDemo}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 60rem) 46vw, 100vw"
+          alt="An instructor applies blush to a student seated at the lit mirrors in the Chicago Makeup School studio."
+          loading="eager"
+          fetchpriority="high"
+          class="hero__img"
+        />
+        <figcaption class="hero__cap">In class at Chicago Makeup School. Photo: the school.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -53,22 +62,21 @@ const featured = faculty.slice(0, 7);
   <!-- MANIFESTO -->
   <section class="section">
     <div class="wrap mani">
-      <p class="label kicker">Why this school exists</p>
       <p class="display mani__quote">
-        “We built this school to close the gaps in Chicago’s makeup education, and give artists
-        <em>exactly what they need</em> to succeed.”
+        We built this school to close the gaps in Chicago’s makeup education and give artists exactly what
+        they need to succeed.
       </p>
       <div class="mani__cols">
         <div>
-          <p class="mono mani__n">01 — Craft</p>
+          <p class="mono mani__n">01 Craft</p>
           <p>Color science, skin, complexion and structure first, taught by lecture and demonstration, then practised hands-on with an instructor at your shoulder.</p>
         </div>
         <div>
-          <p class="mono mani__n">02 — Range</p>
+          <p class="mono mani__n">02 Range</p>
           <p>A working week in each corner of the industry: bridal, red carpet, editorial, TV and film, stage, period, special effects and gender-affirming makeup.</p>
         </div>
         <div>
-          <p class="mono mani__n">03 — Business</p>
+          <p class="mono mani__n">03 Business</p>
           <p>Contracts, taxes, branding, content and a creative bio, because talent, creativity and skill aren’t enough to run a freelance business.</p>
         </div>
       </div>
@@ -79,8 +87,7 @@ const featured = faculty.slice(0, 7);
   <section class="section section--paper2" id="weeks">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label kicker">The program, week by week</p>
-        <h2 class="display sec-title">Twelve weeks.<br /><em>One palette.</em></h2>
+        <h2 class="display sec-title">What you’ll learn, week by week</h2>
         <p class="measure mute">Each pan is a week of class: three days, twelve clock hours. Tap one to see what you’ll learn.</p>
       </div>
       <Palette />
@@ -92,8 +99,7 @@ const featured = faculty.slice(0, 7);
   <section class="section">
     <div class="wrap fac">
       <div class="sec-head">
-        <p class="label kicker">Faculty</p>
-        <h2 class="display sec-title">Taught by artists<br />who are <em>still working.</em></h2>
+        <h2 class="display sec-title">Taught by working artists</h2>
         <p class="measure mute">Union film and TV artists, the Lyric Opera’s wig and makeup crew, network broadcast, bridal and editorial, plus an attorney for contracts and a tax specialist for freelancers.</p>
       </div>
       <ol class="fac__list">
@@ -114,8 +120,7 @@ const featured = faculty.slice(0, 7);
   <section class="section section--ink">
     <div class="wrap kit">
       <div class="kit__head">
-        <p class="label kicker">In the tuition</p>
-        <h2 class="display sec-title">{money(tuition.total)}.<br /><em>Kit in hand.</em></h2>
+        <h2 class="display sec-title">{money(tuition.total)}, kit included</h2>
         <p class="mute measure">One price for the program. A {money(tuition.deposit)} deposit is due with your enrollment forms and comes off the total. Payment plans are available.</p>
         <a class="btn btn--paper" href="/enroll#tuition">Tuition, plainly <span class="arrow">→</span></a>
       </div>
@@ -135,8 +140,7 @@ const featured = faculty.slice(0, 7);
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
-        <p class="label kicker">Student work</p>
-        <h2 class="display sec-title">The portfolio <em>you leave with.</em></h2>
+        <h2 class="display sec-title">The portfolio you leave with</h2>
         <p class="measure mute">Exit week ends with a portfolio shoot with professional models, and your headshots.</p>
       </div>
       <div class="contact-sheet">
@@ -155,8 +159,7 @@ const featured = faculty.slice(0, 7);
   <section class="section section--paper2">
     <div class="wrap plain">
       <div>
-        <p class="label kicker">The plain print</p>
-        <h2 class="display sec-title">Before <em>you decide.</em></h2>
+        <h2 class="display sec-title">Before you decide</h2>
       </div>
       <dl class="plain__list">
         <div><dt class="serif">It’s makeup only.</dt><dd>Illinois doesn’t license makeup artistry on its own, so this isn’t a cosmetology or esthetics program and doesn’t prepare you for a state exam. You earn a Certificate of Completion.</dd></div>
@@ -171,8 +174,7 @@ const featured = faculty.slice(0, 7);
   <section class="section">
     <div class="wrap visit">
       <div>
-        <p class="label kicker">Come see the studio</p>
-        <h2 class="display sec-title">On the North Side,<br /><em>off the Brown Line.</em></h2>
+        <h2 class="display sec-title">Visit the studio</h2>
         <address class="serif visit__addr">{school.address.line1}<br />{school.address.city}</address>
         <p class="mute">Tours by appointment. Open House dates <span class="tbc">to be confirmed</span></p>
         <div class="ctas">
@@ -209,15 +211,17 @@ const featured = faculty.slice(0, 7);
   .hero__title { font-size: var(--step-5); margin-bottom: 1.5rem; }
   .hero__title em { color: var(--oxblood); }
   .hero__note { margin-top: 1.25rem; font-size: 0.75rem; color: var(--mute); letter-spacing: 0.04em; }
-  .hero__art { position: relative; max-width: 34rem; }
-  .hero__chart { position: relative; z-index: 2; }
-  .hero__swipe { position: absolute; z-index: 1; }
-  .hero__swipe--a { width: 58%; left: -2%; top: 50%; opacity: 0.55; }
-  .hero__swipe--b { width: 30%; left: 4%; top: 84%; opacity: 0.85; }
-  @media (max-width: 47.99rem) {
-    .hero__swipe--a { width: 92%; top: 30%; left: -4%; opacity: 0.45; }
-    .hero__swipe--b { width: 40%; top: 4%; left: 58%; opacity: 0.8; }
+  .hero__art { margin: 0; }
+  .hero__art :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 35%;
+    border: 1px solid var(--ink);
   }
+  .hero__cap { margin-top: 0.6rem; font-size: 0.78rem; color: var(--mute); }
 
   .sheet { margin-bottom: clamp(1rem, 4vw, 2rem); }
 

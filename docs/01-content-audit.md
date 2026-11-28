@@ -93,5 +93,5 @@ Nini Jenkins (owner/educator) · Lauren Taylor (Director of Education; also the 
 - Logo files, brand guidelines, photo licensing
 - Whether to run the application forms through a form service or keep Google Forms
 
-## 5. Content not to copy
-No client images, PDFs or logo files are stored in this repo. Visuals in the mock are original SVG/CSS. The wordmark is typeset text, not their logo file.
+## 5. Client content in the repo
+On branch `jpx-ca/clever-planck-uzwgyl` no client images are stored. On `jpx-ca/cms-bundle-revision` two classroom photos from their program page are in `src/assets/photos` (EXIF stripped), for the private preview only; ask the school before any public use. No PDFs or logo files are stored; the wordmark is typeset text.
