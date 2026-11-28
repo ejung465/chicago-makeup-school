@@ -1,7 +1,13 @@
 ---
-// Shared frame for pages that are stubbed in this preview.
+// Shared frame for pages that are outlined, not finished, in this design preview.
+// The notice says so plainly, on-brand, and points to the finished pages.
 interface Props { kicker?: string; lede?: string; planned: string[] }
 const { lede, planned } = Astro.props;
+const finished = [
+  { href: '/', label: 'Home' },
+  { href: '/program', label: 'Program' },
+  { href: '/enroll', label: 'Dates & Enrollment' },
+];
 ---
 <header class="mast">
   <div class="wrap">
@@ -10,39 +16,60 @@ const { lede, planned } = Astro.props;
   </div>
 </header>
 
-<section class="section">
-  <div class="wrap stub">
-    <div class="stub__body">
-      <slot />
+<section class="wrap demo" aria-labelledby="demo-h">
+  <div class="demo__card">
+    <p class="demo__tag mono">Design preview</p>
+    <h2 id="demo-h" class="serif demo__h">This page is part of the full site</h2>
+    <p class="demo__p">
+      You’re looking at a preview of the new Chicago Makeup School website. Home, Program and Dates &amp; Enrollment
+      are finished. This page is outlined with the school’s current information; the full version will include:
+    </p>
+    <ul class="demo__list">
+      {planned.map((p) => <li>{p}</li>)}
+    </ul>
+    <div class="demo__links">
+      <span class="demo__lk">See the finished pages:</span>
+      {finished.map((f) => <a href={f.href}>{f.label}</a>)}
     </div>
-    <aside class="stub__plan" aria-label="Planned for the full build">
-      <p class="label">Full build · planned</p>
-      <ul>
-        {planned.map((p) => <li>{p}</li>)}
-      </ul>
-      <p class="mono stub__note">This page is a stub in the design preview. Content above is carried over from the current site.</p>
-    </aside>
+  </div>
+</section>
+
+<section class="section stub-sec">
+  <div class="wrap stub__body">
+    <slot />
   </div>
 </section>
 
 <style>
-  .stub { display: grid; gap: 2.5rem; }
-  .stub__plan {
-    align-self: start;
-    padding: 1.25rem;
-    border: 1px dashed var(--ink);
+  .demo { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+  .demo__card {
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 1px solid var(--ink);
     background: var(--paper-2);
   }
-  .stub__plan .label { color: var(--oxblood); margin-bottom: 0.75rem; }
-  .stub__plan ul { list-style: none; }
-  .stub__plan li { padding: 0.5rem 0 0.5rem 1.25rem; border-top: 1px solid var(--rule); position: relative; font-size: 0.95rem; }
-  .stub__plan li::before { content: '+'; position: absolute; left: 0; color: var(--umber); font-family: var(--mono); }
-  .stub__note { margin: 1rem 0 0; font-size: 0.68rem; color: var(--mute); }
+  .demo__tag {
+    display: inline-block;
+    margin: 0 0 0.75rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--oxblood);
+    color: #f6e9e4;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .demo__h { font-size: var(--step-2); line-height: 1.15; margin-bottom: 0.6rem; }
+  .demo__p { max-width: 60ch; }
+  .demo__list { list-style: disc; padding-left: 1.2rem; margin: 0 0 1rem; max-width: 60ch; }
+  .demo__list li { padding: 0.15rem 0; }
+  .demo__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+  .demo__lk { font-size: 0.9rem; color: var(--mute); }
+  .demo__links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+  .stub-sec { padding-top: clamp(2rem, 5vw, 3.5rem); }
+  .stub__body { max-width: 52rem; }
   .stub__body :global(h2) { font-family: var(--serif); font-size: var(--step-2); line-height: 1.1; margin: 2rem 0 0.75rem; }
   .stub__body :global(h2:first-child) { margin-top: 0; }
   .stub__body :global(p) { max-width: 62ch; }
-  @media (min-width: 60rem) {
-    .stub { grid-template-columns: 1.6fr 1fr; gap: 4rem; }
-    .stub__plan { position: sticky; top: 6rem; }
+  @media (min-width: 48rem) {
+    .demo__card { padding: 1.75rem 2rem 1.4rem; }
   }
 </style>

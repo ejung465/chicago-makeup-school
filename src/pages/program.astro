@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import CallSheet from '../components/CallSheet.astro';
 import Palette from '../components/Palette.astro';
-import Swipe from '../components/Swipe.astro';
 import { Picture } from 'astro:assets';
 import classPractice from '../assets/photos/class-practice.jpeg';
 import { program, session, tuition, modules, curriculum, included, money, type Module } from '../data/school';
@@ -10,8 +9,8 @@ import { program, session, tuition, modules, curriculum, included, money, type M
 const sheet = [
   { k: 'Program', v: '12 weeks', sub: program.name },
   { k: 'Meets', v: program.daysShort, sub: '3 days a week' },
-  { k: 'Day cohort', v: '10a – 2p', sub: 'Tue · Wed · Thu' },
-  { k: 'Evening cohort', v: '6p – 10p', sub: 'Tue · Wed · Thu' },
+  { k: 'Day cohort', v: '10a – 2p', sub: 'Tuesday to Thursday' },
+  { k: 'Evening cohort', v: '6p – 10p', sub: 'Tuesday to Thursday' },
   { k: 'Clock hours', v: String(program.clockHours), sub: '36 class days × 4 h' },
   { k: 'Credential', v: 'Certificate', sub: 'of Completion' },
   { k: 'Next session', v: `Tue ${session.start.short}`, sub: session.name },
@@ -22,12 +21,12 @@ const order: Module[] = ['fundamentals', 'concentration', 'business', 'exit'];
 const bar = order.map((m) => ({ m, ...modules[m], pct: (modules[m].hours / program.clockHours) * 100 }));
 const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentration: '#b5485a', business: '#8b4a2b', exit: '#16110f' };
 ---
-<Base title="Program" description="The 12-week Professional Artistry Program: 144 clock hours across Fundamentals, Areas of Concentration, and Business & Marketing.">
+<Base title="Program" description="The 12-week Professional Makeup Career Program: 144 clock hours across Fundamentals, Areas of Concentration, and Business & Marketing.">
   <header class="mast">
     <div class="wrap mast__grid">
       <div>
         <h1 class="display mast__title">From brush to business</h1>
-        <p class="mast__sub">{program.name}, {program.clockHours} clock hours</p>
+        <p class="mast__sub">The 12-week {program.name}: {program.clockHours} clock hours, Tuesday to Thursday. Listed in the school catalog as the {program.catalogName}.</p>
       </div>
       <div class="mast__side">
         <p class="lede">
@@ -43,7 +42,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   </header>
 
   <section class="wrap sheet">
-    <CallSheet items={sheet} title="Program sheet" ref="PAP · 144 H" />
+    <CallSheet items={sheet} title="Program sheet" ref="144 H" />
   </section>
 
   <!-- HOURS BAR -->
@@ -62,7 +61,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
       <ol class="mods">
         {bar.map((b, i) => (
           <li style={`--c:${barColors[b.m]}`}>
-            <p class="mono mods__n">0{i + 1} · {b.weeks} · {b.hours} h</p>
+            <p class="mono mods__n">{b.weeks}, {b.hours} hours</p>
             <h3 class="display mods__t">{b.name}</h3>
             <p>{b.blurb}</p>
           </li>
@@ -131,7 +130,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
       <div class="curr__body">
         {order.map((m) => (
           <div class="curr__mod">
-            <p class="label curr__modname" style={`--c:${barColors[m]}`}><i></i>{modules[m].name} · {modules[m].weeks}</p>
+            <p class="label curr__modname" style={`--c:${barColors[m]}`}><i></i>{modules[m].name}, {modules[m].weeks}</p>
             {curriculum.filter((w) => w.module === m).map((w) => (
               <details class="wk" open={w.week === 1}>
                 <summary>
@@ -160,7 +159,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
       <dl class="done__list">
         <div>
           <dt class="serif">All required coursework</dt>
-          <dd>Complete the program to earn a Certificate of Completion. It is not a state licence; Illinois doesn’t license makeup artistry on its own.</dd>
+          <dd>Complete the program to earn a Certificate of Completion. It is not a state license; Illinois doesn’t license makeup artistry on its own.</dd>
         </div>
         <div>
           <dt class="serif">No more than {program.maxAbsences} absences</dt>
@@ -184,7 +183,6 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
         </ul>
       </div>
       <div class="incl__cta">
-        <div class="incl__swipe"><Swipe color="#6e1a28" sheen="#ffd9d0" seed={14} tilt={-5} /></div>
         <p class="display incl__t">{session.name} begins {session.start.display}</p>
         <div class="ctas">
           <a class="btn" href="/enroll#apply">Apply <span class="arrow">→</span></a>
@@ -211,10 +209,10 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   }
   .hours__seg:first-child { color: var(--ink); }
   .hours__seg:last-child { border-right: 0; }
-  .hours__seg .mono { font-size: 0.7rem; white-space: nowrap; }
+  .hours__seg .mono { font-size: 0.75rem; white-space: nowrap; }
   .mods { list-style: none; display: grid; gap: 2rem; }
   .mods li { border-top: 3px solid var(--c); padding-top: 1rem; }
-  .mods__n { font-size: 0.72rem; color: var(--mute); margin-bottom: 0.5rem; }
+  .mods__n { font-size: 0.75rem; color: var(--mute); margin-bottom: 0.5rem; }
   .mods__t { font-size: var(--step-2); line-height: 1.05; margin-bottom: 0.75rem; }
 
   .day { display: grid; gap: 2.5rem; }
@@ -262,9 +260,8 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   .incl__list { list-style: none; border-top: 1px solid var(--ink); margin-top: 0.5rem; }
   .incl__list li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
   .incl__list .serif { font-size: var(--step-1); }
-  .incl__list .mono { font-size: 0.72rem; color: var(--mute); }
+  .incl__list .mono { font-size: 0.75rem; color: var(--mute); }
   .incl__cta { position: relative; align-self: center; }
-  .incl__swipe { position: absolute; width: 80%; top: -12%; left: -6%; opacity: 0.18; z-index: -1; }
   .incl__t { font-size: var(--step-3); line-height: 1.05; }
   .incl__t em { color: var(--oxblood); }
 

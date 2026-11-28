@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { Picture } from 'astro:assets';
 import classDemo from '../assets/photos/class-demo.jpeg';
-import Swipe from '../components/Swipe.astro';
+import graduates from '../assets/photos/graduates.jpeg';
 import CallSheet from '../components/CallSheet.astro';
 import Palette from '../components/Palette.astro';
 import { school, program, session, tuition, faculty, included, money } from '../data/school';
@@ -14,7 +14,7 @@ const sheet = [
   { k: 'Days', v: program.daysShort, sub: `${program.weeks} weeks` },
   { k: 'Day cohort', v: '10a – 2p', sub: '4 hours' },
   { k: 'Evening cohort', v: '6p – 10p', sub: 'Keep your day job' },
-  { k: 'Clock hours', v: String(program.clockHours), sub: '48 · 60 · 36' },
+  { k: 'Clock hours', v: String(program.clockHours), sub: '3 days × 4 hours × 12 weeks' },
   { k: 'Tuition', v: money(tuition.total), sub: 'Pro kit included' },
 ];
 const featured = faculty.slice(0, 7);
@@ -24,19 +24,19 @@ const featured = faculty.slice(0, 7);
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="label kicker">{session.name} · admissions open</p>
+        <p class="label kicker">{session.name} admissions are open</p>
         <h1 class="display hero__title">
           Go pro<br />in <em>twelve</em><br />weeks.
         </h1>
         <p class="lede">
-          A makeup-only school, founded and taught by working Chicago artists. The fundamentals, every corner
-          of the industry, and the business it takes to get booked.
+          A makeup-only school, founded and taught by working Chicago artists. The 12-week {program.name}
+          covers the fundamentals, every corner of the industry, and the business it takes to get booked.
         </p>
         <div class="ctas">
           <a class="btn" href="/enroll">Dates &amp; enrollment <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href={`sms:${school.phone.tel}`}>Text admissions</a>
         </div>
-        <p class="hero__note mono">First class {session.start.display} · Day &amp; Evening</p>
+        <p class="hero__note mono">{session.start.display} to {session.end.display}, Day and Evening</p>
       </div>
       <figure class="hero__art">
         <Picture
@@ -56,7 +56,7 @@ const featured = faculty.slice(0, 7);
 
   <!-- CALL SHEET -->
   <section class="wrap sheet" aria-label="Winter 2027 at a glance">
-    <CallSheet items={sheet} title="Call sheet · Professional Artistry Program" ref="W27" />
+    <CallSheet items={sheet} title={`Call sheet: ${program.name}`} ref="W27" />
   </section>
 
   <!-- MANIFESTO -->
@@ -66,18 +66,25 @@ const featured = faculty.slice(0, 7);
         We built this school to close the gaps in Chicago’s makeup education and give artists exactly what
         they need to succeed.
       </p>
-      <div class="mani__cols">
-        <div>
-          <p class="mono mani__n">01 Craft</p>
-          <p>Color science, skin, complexion and structure first, taught by lecture and demonstration, then practised hands-on with an instructor at your shoulder.</p>
-        </div>
-        <div>
-          <p class="mono mani__n">02 Range</p>
-          <p>A working week in each corner of the industry: bridal, red carpet, editorial, TV and film, stage, period, special effects and gender-affirming makeup.</p>
-        </div>
-        <div>
-          <p class="mono mani__n">03 Business</p>
-          <p>Contracts, taxes, branding, content and a creative bio, because talent, creativity and skill aren’t enough to run a freelance business.</p>
+      <div class="mani__body">
+        <figure class="mani__photo">
+          <Picture
+            src={graduates}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 1080]}
+            sizes="(min-width: 60rem) 50vw, 100vw"
+            alt="A graduating class sits together in the studio lounge, each holding a framed certificate."
+          />
+          <figcaption>Graduates with their certificates. Photo: the school.</figcaption>
+        </figure>
+        <div class="mani__text">
+          <p>
+            Chicago Makeup School is more than a school, it’s a concept. Founded and taught by working artists, we
+            prepare students with creative mastery, career focus, business tools, and a community that supports
+            them long after they graduate.
+          </p>
+          <p class="mute">All levels. All backgrounds. Come learn with us.</p>
+          <a class="btn btn--ghost" href="/program">About the program <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
@@ -103,9 +110,8 @@ const featured = faculty.slice(0, 7);
         <p class="measure mute">Union film and TV artists, the Lyric Opera’s wig and makeup crew, network broadcast, bridal and editorial, plus an attorney for contracts and a tax specialist for freelancers.</p>
       </div>
       <ol class="fac__list">
-        {featured.map((f, i) => (
+        {featured.map((f) => (
           <li>
-            <span class="mono fac__i">{String(i + 1).padStart(2, '0')}</span>
             <span class="serif fac__name">{f.name}</span>
             <span class="fac__role">{f.role}</span>
             <span class="mono fac__credit">{f.credit}</span>
@@ -125,9 +131,8 @@ const featured = faculty.slice(0, 7);
         <a class="btn btn--paper" href="/enroll#tuition">Tuition, plainly <span class="arrow">→</span></a>
       </div>
       <ul class="kit__list">
-        {included.map((k, i) => (
+        {included.map((k) => (
           <li>
-            <span class="mono">{String(i + 1).padStart(2, '0')}</span>
             <span class="serif kit__item">{k.item}</span>
             <span class="mono kit__note">{k.note}</span>
           </li>
@@ -144,10 +149,10 @@ const featured = faculty.slice(0, 7);
         <p class="measure mute">Exit week ends with a portfolio shoot with professional models, and your headshots.</p>
       </div>
       <div class="contact-sheet">
-        {[1, 2, 3, 4, 5, 6].map((n) => (
+        {['Portfolio shoot', 'Headshot', 'Portfolio shoot'].map((n) => (
           <figure class="frame">
-            <div class="frame__img"><span class="mono">Student work<br />to be supplied</span></div>
-            <figcaption class="mono">{String(n).padStart(2, '0')}A · CMS portfolio shoot</figcaption>
+            <div class="frame__img"><span class="mono">To be supplied</span></div>
+            <figcaption class="mono">{n}</figcaption>
           </figure>
         ))}
       </div>
@@ -193,14 +198,13 @@ const featured = faculty.slice(0, 7);
   <!-- CLOSE -->
   <section class="close">
     <div class="wrap close__inner">
-      <p class="label">{session.name} · {program.daysShort} · Day or Evening</p>
+      <p class="label">{session.name}, Tuesday to Thursday, Day or Evening</p>
       <p class="display close__title">Your first call is<br /><em>{session.start.display.replace(', 2027', '')}.</em></p>
       <div class="ctas">
         <a class="btn btn--paper" href="/enroll#apply">Start your application <span class="arrow">→</span></a>
         <a class="btn btn--ghost close__ghost" href={`tel:${school.phone.tel}`}>Call {school.phone.display}</a>
       </div>
     </div>
-    <div class="close__swipe"><Swipe color="#8b4a2b" seed={21} tilt={-3} /></div>
   </section>
 </Base>
 
@@ -227,22 +231,23 @@ const featured = faculty.slice(0, 7);
 
   /* manifesto */
   .mani__quote { font-size: var(--step-3); line-height: 1.08; max-width: 22ch; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
-  .mani__quote em { color: var(--umber); }
-  .mani__cols { display: grid; gap: 2rem; }
-  .mani__cols > div { border-top: 1px solid var(--ink); padding-top: 1rem; }
-  .mani__n { font-size: 0.78rem; color: var(--umber); letter-spacing: 0.08em; }
+  .mani__body { display: grid; gap: 2rem; }
+  .mani__photo { margin: 0; }
+  .mani__photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .mani__photo figcaption { margin-top: 0.6rem; font-size: 0.78rem; color: var(--mute); }
+  .mani__text { align-self: center; max-width: 34rem; }
+  .mani__text p:first-child { font-size: var(--step-1); line-height: 1.5; }
 
 
   /* faculty */
   .fac__list { list-style: none; border-bottom: 1px solid var(--ink); }
   .fac__list li {
     display: grid;
-    grid-template-columns: 2.2rem 1fr;
+    grid-template-columns: 1fr;
     gap: 0.1rem 0.75rem;
     padding: 1rem 0;
     border-top: 1px solid var(--ink);
   }
-  .fac__i { grid-row: span 3; font-size: 0.75rem; color: var(--mute); padding-top: 0.45rem; }
   .fac__name { font-size: var(--step-2); line-height: 1.1; }
   .fac__role { font-weight: 600; }
   .fac__credit { font-size: 0.75rem; color: var(--mute); }
@@ -253,19 +258,19 @@ const featured = faculty.slice(0, 7);
   .kit__list { list-style: none; border-top: 1px solid #3a302b; }
   .kit__list li {
     display: grid;
-    grid-template-columns: 2.2rem 1fr;
+    grid-template-columns: 1fr;
     gap: 0 0.75rem;
     padding: 0.85rem 0;
     border-bottom: 1px solid #3a302b;
   }
-  .kit__list .mono { font-size: 0.72rem; color: #a89c90; padding-top: 0.35rem; }
+  .kit__list .mono { font-size: 0.75rem; color: #a89c90; padding-top: 0.35rem; }
   .kit__item { font-size: var(--step-1); }
-  .kit__note { grid-column: 2; }
+  .kit__note { grid-column: 1; }
 
   /* contact sheet */
   .contact-sheet {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0.75rem;
     padding: 0.75rem;
     background: var(--ink);
@@ -280,12 +285,12 @@ const featured = faculty.slice(0, 7);
       #221b18;
     color: #8f8378;
     text-align: center;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .frame__img span { background: #221b18; padding: 0.4rem 0.5rem; }
-  .frame figcaption { padding-top: 0.4rem; font-size: 0.62rem; color: #a89c90; letter-spacing: 0.06em; }
+  .frame figcaption { padding-top: 0.4rem; font-size: 0.75rem; color: #a89c90; letter-spacing: 0.06em; }
 
   /* plain print */
   .plain { display: grid; gap: 2rem; }
@@ -307,22 +312,20 @@ const featured = faculty.slice(0, 7);
   .close__title { font-size: var(--step-4); margin: 1rem 0 0.5rem; }
   .close__ghost { color: #f6e9e4; border-color: #f6e9e4; }
   .close__ghost:hover { background: #f6e9e4; color: var(--oxblood); }
-  .close__swipe { position: absolute; z-index: 1; width: 70%; right: -12%; bottom: -8%; opacity: 0.45; }
 
   @media (min-width: 48rem) {
     .contact-sheet { grid-template-columns: repeat(3, 1fr); }
-    .mani__cols { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-    .fac__list li { grid-template-columns: 3rem 1.3fr 1fr 1.2fr; align-items: baseline; }
-    .fac__i { grid-row: auto; padding-top: 0; }
+    .mani__body { grid-template-columns: 1.2fr 1fr; gap: 3.5rem; }
+    .fac__list li { grid-template-columns: 1.3fr 1fr 1.2fr; align-items: baseline; }
   }
   @media (min-width: 60rem) {
     .hero__grid { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; }
     .hero__art { max-width: none; }
     .kit { grid-template-columns: 1fr 1.2fr; gap: 4rem; }
-    .kit__list li { grid-template-columns: 3rem 1fr auto; align-items: baseline; }
+    .kit__list li { grid-template-columns: 1fr auto; align-items: baseline; }
     .kit__note { grid-column: auto; }
     .plain { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
     .visit { grid-template-columns: 1.2fr 1fr; gap: 4rem; }
-    .contact-sheet { grid-template-columns: repeat(6, 1fr); }
+    .contact-sheet { grid-template-columns: repeat(3, 1fr); }
   }
 </style>

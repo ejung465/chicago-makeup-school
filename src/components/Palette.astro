@@ -7,7 +7,7 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
   <div class="pal__case">
     <div class="pal__lid label">
       <span>Chicago Makeup School</span>
-      <span>{program.clockHours} h · No. 12</span>
+      <span>{program.clockHours} hours</span>
     </div>
     <div class="pal__pans" role="group" aria-label="Choose a week">
       {curriculum.map((w, i) => (
@@ -37,7 +37,7 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
   <div class="pal__cards" aria-live="polite">
     {curriculum.map((w, i) => (
       <article class="card" id={`wk-${w.week}`} hidden={i !== 0} style={`--pig:${w.pigment}`}>
-        <p class="label card__mod">{modules[w.module].name} · Week {w.week} of 12</p>
+        <p class="label card__mod">Week {w.week} of 12, {modules[w.module].name}</p>
         <h3 class="display card__title">{w.title}</h3>
         <ol class="card__list">
           {w.classes.map((c, j) => (
@@ -47,7 +47,7 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
             </li>
           ))}
         </ol>
-        <p class="card__foot mono">{moduleShort[w.module]} · 12 clock hours · demo, then hands-on</p>
+        <p class="card__foot mono">Three days, 12 clock hours. Demo first, then hands-on.</p>
       </article>
     ))}
   </div>
@@ -98,7 +98,7 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
     justify-content: space-between;
     gap: 1rem;
     padding: 0.2rem 0.25rem 0.9rem;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     color: #b8aca0;
   }
   .pal__pans {
@@ -152,7 +152,7 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
     background: rgba(0, 0, 0, 0.16);
     filter: blur(2px);
   }
-  .pan__no { font-size: 0.68rem; letter-spacing: 0.08em; color: #b8aca0; }
+  .pan__no { font-size: 0.75rem; letter-spacing: 0.08em; color: #b8aca0; }
   .pan__shade { font-family: var(--serif); font-style: italic; font-size: 0.95rem; line-height: 1; }
   .pan[aria-pressed='true'] .pan__no { color: var(--paper); }
 
@@ -161,7 +161,7 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
     flex-wrap: wrap;
     gap: 0.4rem 1rem;
     margin-top: 1rem;
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     color: #b8aca0;
   }
   .pal__legend i { display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; background: var(--c); vertical-align: -1px; }
@@ -183,7 +183,7 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
     border-top: 1px solid var(--rule);
   }
   .card__list .mono { font-size: 0.75rem; color: var(--umber); padding-top: 0.2em; text-transform: uppercase; }
-  .card__foot { margin: 1rem 0 0; font-size: 0.72rem; color: var(--mute); }
+  .card__foot { margin: 1rem 0 0; font-size: 0.75rem; color: var(--mute); }
 
   @media (min-width: 60rem) {
     .pal { grid-template-columns: 1.15fr 1fr; align-items: start; gap: 2.5rem; }

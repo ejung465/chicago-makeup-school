@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Swipe from '../components/Swipe.astro';
 import { school, program, session, tuition, requirements, refundSchedule, outcomes, money } from '../data/school';
 
 // 13 calendar weeks from Tue Jan 26 to Thu Apr 22, 2027 (pure calendar math; no school data invented).
@@ -15,7 +14,7 @@ const weeks = Array.from({ length: 13 }, (_, i) => {
 const faq = [
   { q: 'Do I need makeup experience?', a: 'No. There are no course prerequisites. The program starts at the fundamentals and is open to complete beginners as well as working artists who want to go further.' },
   { q: 'Is there financial aid?', a: `No, the school doesn’t offer financial aid. Monthly payment plans are available through ${tuition.planProvider} for an added fee.` },
-  { q: 'Will I be licensed?', a: 'No. In Illinois, makeup artistry on its own does not require a state licence. You earn a Certificate of Completion. The program does not cover cosmetology or esthetics and does not prepare you for a state licensing exam.' },
+  { q: 'Will I be licensed?', a: 'No. In Illinois, makeup artistry on its own does not require a state license. You earn a Certificate of Completion. The program does not cover cosmetology or esthetics and does not prepare you for a state licensing exam.' },
   { q: 'What if I miss a class?', a: `You can miss up to ${program.maxAbsences} days. A fourth absence without a physician’s note or prior notice may mean finishing the program in a future term.` },
   { q: 'Can I move to a later session?', a: 'You can ask to transfer to a future session, subject to space and school approval. Approved transfers carry a $500 transfer fee, plus any difference if tuition has gone up.' },
   { q: 'Can I see the school first?', a: `Yes. Tours are by appointment: email ${school.email} or text ${school.phone.display}.` },
@@ -25,10 +24,10 @@ const faq = [
 <Base title="Dates & Enrollment" description="Winter 2027 admissions: Day and Evening programs begin Tuesday, January 26, 2027. Tuition, deposit, requirements and how to apply.">
   <header class="mast mast--enroll">
     <div class="wrap">
-      <p class="label kicker">Admissions · {session.name}</p>
+      <p class="label kicker">{session.name} admissions</p>
       <h1 class="display mast__title">Winter enrollment<br />is <em>open.</em></h1>
       <div class="mast__row">
-        <p class="lede">Day and Evening programs begin <strong>{session.start.display}</strong>. Apply online; Admissions will contact you about the next steps.</p>
+        <p class="lede">The {program.name} runs <strong>{session.start.display}</strong> to <strong>{session.end.display}</strong>, Day and Evening. Apply online; Admissions will contact you about the next steps.</p>
         <div class="ctas">
           <a class="btn" href="#apply">Apply now <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href={`sms:${school.phone.tel}`}>Text {school.phone.display}</a>
@@ -47,7 +46,7 @@ const faq = [
         <p class="mute measure">
           Classes meet Tuesday, Wednesday and Thursday. The term covers 13 calendar weeks for 12 weeks of class,
           so one week has no classes. The school’s Winter 2027 calendar will confirm which.
-          <span class="tbc">break week &amp; last day</span>
+          <span class="tbc">break week</span>
         </p>
       </div>
 
@@ -56,8 +55,8 @@ const faq = [
           <li class:list={['cal__wk', { 'cal__wk--first': w.i === 1, 'cal__wk--last': w.i === 13 }]}>
             <span class="mono cal__n">{String(w.i).padStart(2, '0')}</span>
             <span class="cal__dates">{w.tue} – {w.thu}</span>
-            {w.i === 1 && <span class="cal__tag">First class · Tue</span>}
-            {w.i === 13 && <span class="cal__tag">Last day {session.end.short} <span class="tbc">confirm</span></span>}
+            {w.i === 1 && <span class="cal__tag">First class Tue</span>}
+            {w.i === 13 && <span class="cal__tag">Last day, Thu {session.end.short}</span>}
           </li>
         ))}
         <li class="cal__legend">
@@ -114,16 +113,16 @@ const faq = [
       </div>
 
       <div class="receipt" aria-label="Tuition breakdown">
-        <p class="label receipt__h">Professional Artistry Program · {session.name}</p>
+        <p class="label receipt__h">{program.name}, {session.name}</p>
         <dl>
           <div><dt>Program tuition</dt><dd>{money(tuition.total)}</dd></div>
           <div class="receipt__sub"><dt>Includes pro kit, brushes, headshots, portfolio shoot, certificate</dt><dd>incl.</dd></div>
-          <div><dt>Registration deposit <span class="tbc">confirm amount</span><small>Non-refundable · due with your enrollment forms · counts toward tuition</small></dt><dd>{money(tuition.deposit)}</dd></div>
+          <div><dt>Registration deposit <span class="tbc">confirm amount</span><small>Non-refundable, due with your enrollment forms, counts toward tuition</small></dt><dd>{money(tuition.deposit)}</dd></div>
           <div class="receipt__bal"><dt>Balance</dt><dd>{money(tuition.balance)}</dd></div>
           <div class="receipt__sub"><dt>Monthly plan via {tuition.planProvider}: added fee <span class="tbc">confirm</span></dt><dd>opt.</dd></div>
           <div class="receipt__sub"><dt>Online card payments: processing fee</dt><dd>opt.</dd></div>
         </dl>
-        <p class="mono receipt__foot">Tuition as published for 2027 · financial aid: not offered</p>
+        <p class="mono receipt__foot">Tuition as published for 2027. Financial aid is not offered.</p>
       </div>
     </div>
   </section>
@@ -161,7 +160,6 @@ const faq = [
           <p class="serif apply__name">{school.admissions.name}, {school.admissions.role}</p>
           <p><a href={`sms:${school.phone.tel}`}>Text</a> or <a href={`tel:${school.phone.tel}`}>call {school.phone.display}</a><br /><a href={`mailto:${school.admissions.email}`}>{school.admissions.email}</a></p>
         </div>
-        <div class="apply__swipe"><Swipe color="#c99a78" seed={8} tilt={-4} /></div>
       </div>
 
       <form class="form" data-preview-form novalidate>
@@ -184,8 +182,8 @@ const faq = [
         </div>
         <fieldset class="form__row form__row--full form__seg">
           <legend>Program</legend>
-          <label><input type="radio" name="f-cohort" value="day" checked data-form-cohort /> <span>Day · 10a–2p</span></label>
-          <label><input type="radio" name="f-cohort" value="evening" data-form-cohort /> <span>Evening · 6p–10p</span></label>
+          <label><input type="radio" name="f-cohort" value="day" checked data-form-cohort /> <span>Day, 10a–2p</span></label>
+          <label><input type="radio" name="f-cohort" value="evening" data-form-cohort /> <span>Evening, 6p–10p</span></label>
         </fieldset>
         <div class="form__row form__row--full">
           <label for="f-exp">Where are you with makeup?</label>
@@ -289,12 +287,12 @@ const faq = [
   .term__head { display: grid; gap: 1rem; }
   .cal { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
   .term__title span { white-space: nowrap; }
-  .cal__legend { display: grid; align-content: center; gap: 0.2rem; padding: 0.7rem 0.75rem; background: var(--paper-2); font-size: 0.66rem; color: var(--mute); }
-  .cal__legend .mono { font-size: 0.66rem; }
+  .cal__legend { display: grid; align-content: center; gap: 0.2rem; padding: 0.7rem 0.75rem; background: var(--paper-2); font-size: 0.75rem; color: var(--mute); }
+  .cal__legend .mono { font-size: 0.75rem; }
   .cal__wk { display: grid; align-content: start; gap: 0.15rem; min-height: 4.5rem; padding: 0.7rem 0.75rem; background: var(--paper); }
-  .cal__n { font-size: 0.7rem; color: var(--mute); }
+  .cal__n { font-size: 0.75rem; color: var(--mute); }
   .cal__dates { font-family: var(--serif); font-size: 1.15rem; line-height: 1.15; }
-  .cal__tag { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oxblood); }
+  .cal__tag { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oxblood); }
   .cal__wk--first { background: var(--ink); color: var(--paper); }
   .cal__wk--first .cal__n, .cal__wk--first .cal__tag { color: var(--bisque); }
   .cal__wk--last { background: var(--oxblood); color: #f6e9e4; }
@@ -303,7 +301,7 @@ const faq = [
   .key { border-top: 1px solid var(--ink); padding-top: 0.75rem; }
   .key .label { color: var(--umber); margin-bottom: 0.4rem; }
   .key__v { font-size: var(--step-1); line-height: 1.15; margin-bottom: 0.3rem; }
-  .key .mono { font-size: 0.7rem; }
+  .key .mono { font-size: 0.75rem; }
 
   .pick { border: 0; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
   .pick__opt { position: relative; cursor: pointer; }
@@ -317,7 +315,7 @@ const faq = [
     transition: background 0.2s, color 0.2s;
   }
   .pick__h { font-size: var(--step-4); line-height: 1; }
-  .pick__f { font-size: 0.7rem; color: var(--mute); }
+  .pick__f { font-size: 0.75rem; color: var(--mute); }
   .pick__opt input:checked + .pick__card { background: var(--ink); color: var(--paper); }
   .pick__opt input:checked + .pick__card .pick__f { color: #b5a99d; }
   .pick__opt input:focus-visible + .pick__card { outline: 2px solid var(--umber); outline-offset: 3px; }
@@ -345,14 +343,14 @@ const faq = [
   .receipt dl { margin: 0; }
   .receipt dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dotted var(--rule); }
   .receipt dt { flex: 1; }
-  .receipt dt small { display: block; margin-top: 0.2rem; color: var(--mute); font-size: 0.72rem; }
+  .receipt dt small { display: block; margin-top: 0.2rem; color: var(--mute); font-size: 0.75rem; }
   .receipt dd { margin: 0; font-family: var(--serif); font-size: 1.25rem; white-space: nowrap; }
   .receipt__sub { color: var(--mute); font-size: 0.75rem; }
-  .receipt__sub dd { font-family: var(--mono); font-size: 0.72rem; }
+  .receipt__sub dd { font-family: var(--mono); font-size: 0.75rem; }
   .receipt__bal { border-bottom: 1px solid var(--ink) !important; border-top: 1px solid var(--ink); }
   .receipt__bal dt { font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
   .receipt__bal dd { font-size: 1.6rem; }
-  .receipt__foot { margin: 1rem 0 0; font-size: 0.68rem; color: var(--mute); }
+  .receipt__foot { margin: 1rem 0 0; font-size: 0.75rem; color: var(--mute); }
 
   .reqs { display: grid; gap: 3rem; }
   .reqs__list { list-style: none; border-top: 1px solid #3a302b; }
@@ -368,8 +366,6 @@ const faq = [
   .apply__intro { position: relative; }
   .apply__contact { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--ink); }
   .apply__name { font-size: var(--step-2); margin: 0.3rem 0 0.5rem; }
-  .apply__swipe { display: none; width: 70%; margin-top: 2rem; opacity: 0.8; }
-  @media (min-width: 60rem) { .apply__swipe { display: block; } }
   .form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -379,7 +375,7 @@ const faq = [
     background: #fbf8f3;
     align-self: start;
   }
-  .form__note { grid-column: 1 / -1; margin: 0; font-size: 0.7rem; color: var(--oxblood); }
+  .form__note { grid-column: 1 / -1; margin: 0; font-size: 0.75rem; color: var(--oxblood); }
   .form__row { display: grid; gap: 0.35rem; min-width: 0; }
   .form__row--full { grid-column: 1 / -1; }
   .form label, .form legend { font-size: 0.85rem; font-weight: 600; }
@@ -421,12 +417,12 @@ const faq = [
     border-left: 4px solid color-mix(in srgb, var(--oxblood) calc(100% - var(--i) * 20%), var(--bisque));
   }
   .refund__v { font-size: var(--step-2); line-height: 1.05; }
-  .refund__n { font-size: 0.7rem; color: var(--mute); }
+  .refund__n { font-size: 0.75rem; color: var(--mute); }
 
   .out { display: grid; gap: 2rem; }
   .out__grid { align-self: start; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ink); border: 1px solid var(--ink); }
   .out__grid > div { background: var(--paper); padding: 1rem 1rem 1.1rem; }
-  .out__grid dt { color: var(--mute); font-size: 0.66rem; margin-bottom: 0.5rem; }
+  .out__grid dt { color: var(--mute); font-size: 0.75rem; margin-bottom: 0.5rem; }
   .out__grid dd { margin: 0; font-size: var(--step-4); line-height: 1; }
   .out__wide { grid-column: 1 / -1; }
   .out__wide dd { color: var(--oxblood); }

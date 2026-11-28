@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "audit": "node scripts/audit-site.cjs",
+    "audit:phone": "node scripts/audit-site.cjs --widths 360,375,390,414,430"
   },
   "dependencies": {
     "astro": "^5.18.2",
