@@ -1,17 +1,10 @@
 /* Design preview by JPX Software Development Co. (c) 2026. Not for reuse. */
 
 @font-face {
-  font-family: 'Bodoni Moda';
-  src: url('/fonts/bodoni-moda-latin-opsz-normal.woff2') format('woff2-variations');
-  font-weight: 400 900;
+  font-family: 'Prata';
+  src: url('/fonts/prata-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Bodoni Moda';
-  src: url('/fonts/bodoni-moda-latin-opsz-italic.woff2') format('woff2-variations');
-  font-weight: 400 900;
-  font-style: italic;
   font-display: swap;
 }
 @font-face {
@@ -59,8 +52,8 @@
   --oxblood: #6e1a28;
   --bisque: #e9d3be;
 
-  /* Bodoni Moda: page hero headlines only. Newsreader: every other serif. */
-  --display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  /* Prata: page hero headlines and the wordmark only. Newsreader: every other serif (and the hero italic). */
+  --display: 'Prata', 'Didot', Georgia, serif;
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -116,15 +109,23 @@ ul, ol { margin: 0; padding: 0; }
   word-spacing: 0.08em;
   text-wrap: balance;
 }
-/* The one big headline per page: Bodoni Moda at its display optical size, open word spacing */
+/* The one big headline per page: Prata. It has no italic, so the emphasised word uses Newsreader's true italic. */
 .display.hero__title,
 .display.mast__title {
   font-family: var(--display);
-  font-variation-settings: 'opsz' 96;
+  font-variation-settings: normal;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  word-spacing: 0.02em;
+}
+.display.hero__title em,
+.display.mast__title em {
+  font-family: var(--serif);
+  font-variation-settings: 'opsz' 72;
   font-weight: 500;
-  line-height: 0.94;
-  letter-spacing: 0;
-  word-spacing: 0.18em;
+  font-style: italic;
+  letter-spacing: -0.015em;
 }
 .display em, .serif em { font-style: italic; }
 .serif { font-family: var(--serif); font-optical-sizing: auto; }

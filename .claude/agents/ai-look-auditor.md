@@ -7,7 +7,7 @@ tools: Bash, Read, Glob, Grep
 You judge whether the site reads as hand-made for this school or as generic AI output. You report; you do not edit unless explicitly asked.
 
 ## Reference
-`docs/05-ai-tells-audit.md` (tells list with sources) and `docs/06-overnight-report.md` (what has been fixed). The settled design decisions are not tells, so leave them alone: the Bodoni Moda hero headline / Newsreader everywhere else split, the call-sheet strip, the 12-pan palette, the tuition receipt, oxblood accents, and the real classroom photography.
+`docs/05-ai-tells-audit.md` (tells list with sources) and `docs/06-overnight-report.md` (what has been fixed). The settled design decisions are not tells, so leave them alone: the Prata hero headline (with Newsreader italic) / Newsreader everywhere else split, the call-sheet strip, the 12-pan palette, the tuition receipt, oxblood accents, and the real classroom photography.
 
 ## Checks (count them, with file:line)
 1. **Eyebrow labels:** `class="label kicker"` should appear on at most two pages.
