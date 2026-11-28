@@ -49,13 +49,13 @@
 }
 
 :root {
-  --paper: #f3eee6;
-  --paper-2: #ebe4d9;
+  --paper: #f7f5f1;
+  --paper-2: #eeeae3;
   --ink: #16110f;
   --ink-2: #3b322d;
   --mute: #6d625a;
   --rule: #cfc4b6;
-  --umber: #8b4a2b;
+  --umber: #7a2a33; /* accent text: a muted oxblood, not terracotta */
   --oxblood: #6e1a28;
   --bisque: #e9d3be;
 
@@ -178,7 +178,7 @@ ul, ol { margin: 0; padding: 0; }
   padding: 0.12em 0.45em 0.08em;
   border: 1px dashed currentColor;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 500;
   font-style: normal;
   letter-spacing: 0.12em;

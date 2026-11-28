@@ -3,8 +3,9 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   output: 'static',
-  trailingSlash: 'never',
-  build: { format: 'file' },
+  // Directory output (program/index.html) so /program works on any static host, Vercel included.
+  trailingSlash: 'ignore',
+  build: { format: 'directory' },
   prefetch: { prefetchAll: true },
   vite: { build: { sourcemap: false } },
 });

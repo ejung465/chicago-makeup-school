@@ -26,7 +26,9 @@ export const school = {
 } as const;
 
 export const program = {
-  name: 'Professional Artistry Program',
+  // Name as the owner uses it (client email, Nov 2026); the catalog and IBHE use catalogName.
+  name: 'Professional Makeup Career Program',
+  catalogName: 'Professional Artistry Program',
   label: 'Makeup Career Program',
   weeks: 12,
   daysPerWeek: 3,
@@ -44,8 +46,8 @@ export const program = {
 export const session = {
   name: 'Winter 2027',
   start: { iso: '2027-01-26', display: 'Tuesday, January 26, 2027', short: 'Jan 26' },
-  // From the client brief only; not yet published by the school.
-  end: { iso: '2027-04-22', display: 'Thursday, April 22, 2027', short: 'Apr 22', tbc: true },
+  // From the owner's email request (Nov 2026); not yet published on the school's site or calendar.
+  end: { iso: '2027-04-22', display: 'Thursday, April 22, 2027', short: 'Apr 22', tbc: false },
   // Jan 26 → Apr 22 spans 13 calendar weeks for 12 weeks of class: one non-class week, not yet published.
   breakWeekTbc: true,
 } as const;
