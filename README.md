@@ -3,7 +3,7 @@
 **Private.** Design preview by JPX Software Development Co. © 2026. Not for reuse. Do not share this repository; share screenshots or a hosted preview only (see `docs/04-protection-options.md`).
 
 ## Stack
-Astro 5 (static output) · TypeScript · scoped CSS · self-hosted OFL fonts (Bodoni Moda, Schibsted Grotesk, DM Mono). No third-party requests.
+Astro 5 (static output) · TypeScript · scoped CSS · self-hosted OFL fonts (Bodoni Moda for page hero headlines, Newsreader for other serif type, Schibsted Grotesk, DM Mono). No third-party requests.
 
 ```bash
 npm install
