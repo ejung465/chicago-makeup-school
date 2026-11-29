@@ -2,78 +2,159 @@
 import Wordmark from './Wordmark.astro';
 import ShadeLadder from './ShadeLadder.astro';
 import { school, nav, footerNav, session } from '../data/school';
+
+// "1770 W Berteau Ave, Suite 502" → two tidy lines
+const [street, suite] = school.address.line1.split(', ');
+const links = [...nav, ...footerNav].map((l) => (l.href === '/disclosures' ? { ...l, label: 'Disclosures' } : l));
 ---
 <footer class="ftr">
   <ShadeLadder compact />
-  <div class="wrap ftr__grid">
+
+  <div class="wrap ftr__top">
     <div class="ftr__brand">
       <Wordmark inverse size="lg" />
-      <p class="serif ftr__line">From brush <em>to business.</em></p>
-      <p class="mute">{school.approval}</p>
+      <p class="serif ftr__line">From brush to business.</p>
+      <p class="ftr__small">{school.approval}</p>
     </div>
 
-    <div>
-      <p class="label mute">Visit</p>
-      <address>
-        {school.address.line1}<br />{school.address.city}
+    <div class="ftr__col">
+      <h2 class="ftr__h">Visit</h2>
+      <address class="ftr__text">
+        {street}<br />{suite}<br />{school.address.city}
       </address>
-      <p><a href={school.address.mapsUrl} rel="noopener" target="_blank">Directions</a>. Tours by appointment.</p>
+      <p class="ftr__text ftr__muted">Tours by appointment</p>
+      <a class="ftr__link" href={school.address.mapsUrl} rel="noopener" target="_blank">Get directions <span aria-hidden="true">→</span></a>
     </div>
 
-    <div>
-      <p class="label mute">Reach us</p>
-      <p>
-        <a href={`tel:${school.phone.tel}`}>{school.phone.display}</a> (call or text)<br />
-        <a href={`mailto:${school.email}`}>{school.email}</a><br />
-        <a href={school.instagram.url} rel="noopener" target="_blank">Instagram {school.instagram.handle}</a>
-      </p>
+    <div class="ftr__col">
+      <h2 class="ftr__h">Contact</h2>
+      <p class="ftr__row"><a class="ftr__link" href={`tel:${school.phone.tel}`}>{school.phone.display}</a><span class="ftr__muted">call or text</span></p>
+      <a class="ftr__link ftr__email" href={`mailto:${school.email}`}>{school.email}</a>
+      <a class="ftr__ig" href={school.instagram.url} rel="noopener" target="_blank" aria-label={`Instagram: ${school.instagram.handle}`}>
+        <span class="ftr__igbadge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="ftr__ighandle">{school.instagram.handle}</span>
+      </a>
     </div>
 
-    <nav aria-label="Footer">
-      <p class="label mute">School</p>
+    <nav class="ftr__col ftr__nav" aria-label="Footer">
+      <h2 class="ftr__h">Explore</h2>
       <ul>
-        {[...nav, ...footerNav].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {links.map((l) => <li><a class="ftr__link" href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
   </div>
 
-  <div class="wrap ftr__legal">
-    <p>© 2026 {school.legalName}. {session.name} admissions open.</p>
-    <p class="ftr__jpx">
-      Design preview by <strong>JPX Software Development Co.</strong> © 2026. Not for reuse. Prepared for
-      Chicago Makeup School’s review only; no license is granted to copy, adapt or host this design.
-    </p>
+  <div class="ftr__bottom">
+    <div class="wrap ftr__legal">
+      <p>© 2026 {school.legalName}</p>
+      <p class="ftr__jpx">
+        Design preview by <strong>JPX Software Development Co.</strong> © 2026. Not for reuse. Prepared for
+        Chicago Makeup School’s review only; no license is granted to copy, adapt or host this design.
+      </p>
+    </div>
   </div>
 </footer>
 
 <style>
   .ftr { background: var(--ink); color: var(--paper); }
-  .ftr a { color: inherit; }
-  .ftr a:hover { color: var(--bisque); }
-  .ftr .mute { color: #a89c90; }
-  .ftr__grid {
+  .ftr__top {
     display: grid;
-    gap: 2.5rem;
-    padding-block: 3.5rem 2.5rem;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block: 3rem 2.75rem;
   }
-  .ftr__line { font-size: var(--step-2); line-height: 1.1; margin: 1.5rem 0 1rem; }
-  .ftr__brand .mute { font-size: var(--step--1); max-width: 34ch; }
-  .ftr address { font-style: normal; margin-bottom: 0.75rem; }
-  .ftr ul { list-style: none; columns: 2; column-gap: 1.5rem; }
-  .ftr li { padding-block: 0.25rem; break-inside: avoid; }
-  .ftr .label { margin-bottom: 0.9rem; }
+
+  /* brand */
+  .ftr__line { font-size: var(--step-1); line-height: 1.2; margin: 1.25rem 0 0.6rem; }
+  .ftr__small { margin: 0; max-width: 34ch; font-size: 0.82rem; line-height: 1.5; color: #a89c90; }
+
+  /* columns: one type size, one rhythm */
+  .ftr__col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-width: 0; }
+  .ftr__h {
+    margin: 0 0 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a89c90;
+  }
+  .ftr__text { margin: 0; font-style: normal; font-size: 0.95rem; line-height: 1.6; }
+  .ftr__muted { color: #a89c90; margin-bottom: 0.35rem; }
+  .ftr__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .ftr__link:hover, .ftr__link:focus-visible { color: var(--bisque); text-decoration: underline; text-underline-offset: 0.25em; }
+  .ftr__email { overflow-wrap: anywhere; }
+  .ftr__row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.6rem; margin: 0; font-size: 0.95rem; }
+  .ftr__row .ftr__muted { margin: 0; }
+
+  /* Instagram badge */
+  .ftr__ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .ftr__igbadge {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #5b4f48;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .ftr__ig:hover .ftr__igbadge, .ftr__ig:focus-visible .ftr__igbadge { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .ftr__ig:hover .ftr__ighandle { color: var(--bisque); }
+
+  /* explore: two even columns of links */
+  .ftr__nav ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; width: 100%; }
+
+  /* bottom bar */
+  .ftr__bottom { border-top: 1px solid #3a302b; }
   .ftr__legal {
     display: grid;
-    gap: 0.5rem;
-    padding-block: 1.5rem 2rem;
-    border-top: 1px solid #3a302b;
-    font-size: var(--step--1);
+    gap: 0.4rem;
+    padding-block: 1.25rem 1.5rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
     color: #a89c90;
   }
   .ftr__legal p { margin: 0; }
   .ftr__jpx strong { color: var(--paper); font-weight: 500; }
+
+  @media (min-width: 34rem) {
+    .ftr__top { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+    .ftr__brand, .ftr__nav { grid-column: 1 / -1; }
+    .ftr__nav ul { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (min-width: 60rem) {
-    .ftr__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
-    .ftr ul { columns: 1; }
+    .ftr__top { grid-template-columns: 1.1fr 0.85fr 1.15fr 1.45fr; column-gap: clamp(2rem, 3vw, 3rem); padding-block: 3.75rem 3.25rem; }
+    .ftr__email { overflow-wrap: normal; white-space: nowrap; }
+    .ftr__brand, .ftr__nav { grid-column: auto; }
+    .ftr__nav ul { grid-template-columns: repeat(2, max-content); column-gap: clamp(1.25rem, 2vw, 1.75rem); }
+    .ftr__nav .ftr__link { white-space: nowrap; }
+    .ftr__link { min-height: 2.25rem; }
+    .ftr__ig { min-height: 2.5rem; }
+    .ftr__legal { grid-template-columns: auto 1fr; column-gap: 3rem; align-items: baseline; }
+    .ftr__jpx { text-align: right; }
   }
 </style>
