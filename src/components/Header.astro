@@ -1,6 +1,7 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { nav, session, program } from '../data/school';
+import InstagramIcon from './InstagramIcon.astro';
+import { nav, session, program, school } from '../data/school';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 ---
 <header class="hdr">
@@ -15,7 +16,12 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
       </ul>
     </nav>
 
-    <a class="btn hdr__cta" href="/enroll#apply">Apply for {session.name.split(' ')[0]} <span class="arrow">→</span></a>
+    <div class="hdr__actions">
+      <a class="hdr__ig" href={school.instagram.url} rel="noopener" target="_blank" aria-label={`Instagram: ${school.instagram.handle}`}>
+        <InstagramIcon size={18} />
+      </a>
+      <a class="btn hdr__cta" href="/enroll#apply">Apply<span class="hdr__cta-long"> for {session.name.split(' ')[0]}</span> <span class="arrow">→</span></a>
+    </div>
 
     <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu">
       <span class="visually-hidden">Menu</span>
@@ -36,6 +42,10 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
         ))}
       </ul>
       <a class="btn menu__cta" href="/enroll#apply">Start your application <span class="arrow">→</span></a>
+      <a class="menu__ig" href={school.instagram.url} rel="noopener" target="_blank">
+        <span class="menu__igbadge"><InstagramIcon size={20} /></span>
+        <span>Follow {school.instagram.handle}</span>
+      </a>
     </div>
   </div>
 </header>
@@ -46,6 +56,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
     const menu = document.getElementById('menu');
     if (!btn || !menu) return;
     const set = (open: boolean) => {
+      if (open) menu.style.top = `${btn.closest('header')!.getBoundingClientRect().bottom}px`;
       btn.setAttribute('aria-expanded', String(open));
       menu.hidden = !open;
       document.documentElement.classList.toggle('menu-open', open);
@@ -63,9 +74,8 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    /* Solid background: a backdrop-filter here would trap the fixed mobile menu inside the header box. */
+    background: var(--paper);
     border-bottom: 1px solid var(--ink);
   }
   .hdr__bar {
@@ -76,7 +86,21 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
     min-height: 4.25rem;
   }
   .hdr__home { text-decoration: none; display: inline-flex; }
-  .hdr__nav, .hdr__cta { display: none; }
+  .hdr__nav, .hdr__actions { display: none; }
+  .hdr__actions { align-items: center; gap: 0.75rem; }
+  .hdr__ig {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .hdr__ig:hover, .hdr__ig:focus-visible { background: var(--ink); color: var(--paper); }
+  .menu__ig { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3rem; margin-top: 1.25rem; text-decoration: none; font-weight: 600; }
+  .menu__igbadge { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--ink); border-radius: 50%; }
 
   .hdr__toggle {
     display: inline-flex;
@@ -136,6 +160,12 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
     }
     .hdr__nav a:hover { border-bottom-color: currentColor; }
     .hdr__nav a[aria-current='page'] { border-bottom-color: var(--oxblood); color: var(--oxblood); }
+    .hdr__actions { display: flex; }
+    .hdr__nav a, .hdr__cta { white-space: nowrap; }
+    .hdr__cta-long { display: none; }
     .hdr__cta { display: inline-flex; min-height: 2.6rem; padding-block: 0.5rem; font-size: 0.9rem; }
+  }
+  @media (min-width: 76rem) {
+    .hdr__cta-long { display: inline; }
   }
 </style>

@@ -123,7 +123,26 @@ const norm = (href) => {
     await c.close();
   }
 
-  // 3. Deliberate 404 probe
+  // 3. Mobile menu must actually be visible when opened (catches containing-block bugs)
+  for (const w of WIDTHS.filter((x) => x < 960)) {
+    const mp = await browser.newPage({ viewport: { width: w, height: 844 } });
+    await mp.goto(BASE + '/', { waitUntil: 'networkidle' });
+    for (const y of [0, 1200]) {
+      await mp.evaluate((yy) => window.scrollTo(0, yy), y);
+      await mp.click('.hdr__toggle');
+      await mp.waitForTimeout(250);
+      const box = await mp.evaluate(() => {
+        const m = document.getElementById('menu'); const h = document.querySelector('header.hdr');
+        const r = m.getBoundingClientRect();
+        return { h: r.height, top: r.top, hdrBottom: h.getBoundingClientRect().bottom, links: m.querySelectorAll('a').length };
+      });
+      if (box.h < 300 || box.top < box.hdrBottom - 1) report.failures.push(`mobile menu not usable @${w}px scroll ${y}: ${JSON.stringify(box)}`);
+      await mp.click('.hdr__toggle');
+    }
+    await mp.close();
+  }
+
+  // 4. Deliberate 404 probe
   const probe = await browser.newPage();
   const pr = await probe.goto(BASE + '/__not-a-page', { waitUntil: 'networkidle' });
   report.notFoundProbe = { status: pr.status(), title: await probe.title() };

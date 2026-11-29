@@ -35,7 +35,7 @@ There is no commitment to a full site yet: this is a free design preview. The cl
 - Deposit: $1,000 or $800
 - Payment-plan fee: $300 (catalog) or $220 (program page)
 - Winter 2027 instructor roster
-- Open House date
+- Open House: is one coming up, and is the Google Form linked on the current site still current? (Ask in the preview email; add the button once confirmed.)
 - Permission to use classroom photos publicly; whether photos show the current Berteau studio
 - Office hours
 - Student portfolio images and model releases
