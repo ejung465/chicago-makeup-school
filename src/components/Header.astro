@@ -20,7 +20,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
       <a class="hdr__ig" href={school.instagram.url} rel="noopener" target="_blank" aria-label={`Instagram: ${school.instagram.handle}`}>
         <InstagramIcon size={18} />
       </a>
-      <a class="btn hdr__cta" href="/enroll#apply">Apply<span class="hdr__cta-long"> for {session.name.split(' ')[0]}</span> <span class="arrow">→</span></a>
+      <a class="btn hdr__cta" href="/enroll#apply"><span>Apply<span class="hdr__cta-long">&nbsp;for {session.name.split(' ')[0]}</span></span><span class="arrow">→</span></a>
     </div>
 
     <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu">

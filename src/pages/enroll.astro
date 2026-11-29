@@ -56,7 +56,7 @@ const faq = [
             <span class="mono cal__n">{String(w.i).padStart(2, '0')}</span>
             <span class="cal__dates">{w.tue} – {w.thu}</span>
             {w.i === 1 && <span class="cal__tag">First class Tue</span>}
-            {w.i === 13 && <span class="cal__tag">Last day, Thu {session.end.short}</span>}
+            {w.i === 13 && <span class="cal__tag">Last day {session.end.short}</span>}
           </li>
         ))}
         <li class="cal__legend">
@@ -68,7 +68,7 @@ const faq = [
 
       <div class="keys">
         <div class="key"><p class="label">Admissions</p><p class="serif key__v">Open now</p><p class="mono mute">Apply any time before the start</p></div>
-        <div class="key"><p class="label">First class</p><p class="serif key__v">{session.start.display}</p><p class="mono mute">Day 10 AM · Evening 6 PM</p></div>
+        <div class="key"><p class="label">First class</p><p class="serif key__v">{session.start.display}</p><p class="mono mute">Day 10 AM<br />Evening 6 PM</p></div>
         <div class="key"><p class="label">Exit week</p><p class="serif key__v">Portfolio shoot</p><p class="mono mute">Last Thursday of the program</p></div>
         <div class="key"><p class="label">After graduation</p><p class="serif key__v">Mentorship begins</p><p class="mono mute">Mentor assigned on completion</p></div>
       </div>

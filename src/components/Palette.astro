@@ -157,13 +157,15 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
   .pan[aria-pressed='true'] .pan__no { color: var(--paper); }
 
   .pal__legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.45rem 1.5rem;
     margin-top: 1rem;
     font-size: 0.75rem;
     color: #b8aca0;
   }
+  .pal__legend span { white-space: nowrap; }
+  @media (min-width: 26rem) { .pal__legend { grid-template-columns: repeat(2, max-content); } }
   .pal__legend i { display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; background: var(--c); vertical-align: -1px; }
 
   .card {

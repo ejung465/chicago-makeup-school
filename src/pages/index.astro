@@ -14,7 +14,7 @@ const sheet = [
   { k: 'Days', v: program.daysShort, sub: `${program.weeks} weeks` },
   { k: 'Day cohort', v: '10a – 2p', sub: '4 hours' },
   { k: 'Evening cohort', v: '6p – 10p', sub: 'Keep your day job' },
-  { k: 'Clock hours', v: String(program.clockHours), sub: '3 days × 4 hours × 12 weeks' },
+  { k: 'Clock hours', v: String(program.clockHours), sub: '36 days × 4 hours' },
   { k: 'Tuition', v: money(tuition.total), sub: 'Pro kit included' },
 ];
 const featured = faculty.slice(0, 7);
@@ -24,7 +24,11 @@ const featured = faculty.slice(0, 7);
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="label kicker">{session.name} admissions are open</p>
+        <a class="status" href="/enroll">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__text"><strong>{session.name} admissions are open.</strong> Classes start {session.start.short}.</span>
+          <span class="status__arrow" aria-hidden="true">→</span>
+        </a>
         <h1 class="display hero__title">
           Go pro<br />in <em>twelve</em><br />weeks.
         </h1>
@@ -36,7 +40,7 @@ const featured = faculty.slice(0, 7);
           <a class="btn" href="/enroll">Dates &amp; enrollment <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href={`sms:${school.phone.tel}`}>Text admissions</a>
         </div>
-        <p class="hero__note mono">{session.start.display} to {session.end.display}, Day and Evening</p>
+        <p class="hero__note mono">Jan 26 to Apr 22, 2027. Day and Evening.</p>
       </div>
       <figure class="hero__art">
         <Picture
@@ -230,7 +234,49 @@ const featured = faculty.slice(0, 7);
   .sheet { margin-bottom: clamp(1rem, 4vw, 2rem); }
 
   /* manifesto */
-  .mani__quote { font-size: var(--step-3); line-height: 1.08; max-width: 22ch; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .mani__quote {
+    font-size: var(--step-3);
+    line-height: 1.12;
+    max-width: 34ch;
+    margin: 0 auto clamp(2.5rem, 6vw, 4rem);
+    text-align: center;
+  }
+
+  /* Admissions status: a clear, clickable tag */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    max-width: 100%;
+    min-height: 2.75rem;
+    margin-bottom: 1.5rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .status strong { font-weight: 600; }
+  .status__dot {
+    flex: 0 0 auto;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--oxblood);
+    box-shadow: 0 0 0 0 rgba(110, 26, 40, 0.45);
+    animation: status-pulse 2.4s ease-out infinite;
+  }
+  .status__arrow { flex: 0 0 auto; font-family: var(--serif); font-size: 1.1rem; transition: transform 0.2s; }
+  .status:hover, .status:focus-visible { background: var(--ink); color: var(--paper); }
+  .status:hover .status__dot, .status:focus-visible .status__dot { background: var(--bisque); }
+  .status:hover .status__arrow, .status:focus-visible .status__arrow { transform: translateX(3px); }
+  @keyframes status-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(110, 26, 40, 0.45); }
+    70%, 100% { box-shadow: 0 0 0 0.45rem rgba(110, 26, 40, 0); }
+  }
   .mani__body { display: grid; gap: 2rem; }
   .mani__photo { margin: 0; }
   .mani__photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -327,5 +373,6 @@ const featured = faculty.slice(0, 7);
     .plain { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
     .visit { grid-template-columns: 1.2fr 1fr; gap: 4rem; }
     .contact-sheet { grid-template-columns: repeat(3, 1fr); }
+    .frame__img { aspect-ratio: 4 / 3; }
   }
 </style>
