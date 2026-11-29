@@ -198,6 +198,7 @@ export const footerNav = [
   { href: '/workshops', label: 'Workshops' },
   { href: '/catalog', label: '2027 Catalog' },
   { href: '/disclosures', label: 'Disclosures & Complaints' },
+  { href: '/privacy', label: 'Privacy' },
 ] as const;
 
 export const money = (n: number) => `$${n.toLocaleString('en-US')}`;

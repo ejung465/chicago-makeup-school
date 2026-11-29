@@ -1,6 +1,7 @@
 ---
 import Wordmark from './Wordmark.astro';
 import ShadeLadder from './ShadeLadder.astro';
+import InstagramIcon from './InstagramIcon.astro';
 import { school, nav, footerNav, session } from '../data/school';
 
 // "1770 W Berteau Ave, Suite 502" → two tidy lines
@@ -32,11 +33,7 @@ const links = [...nav, ...footerNav].map((l) => (l.href === '/disclosures' ? { .
       <a class="ftr__link ftr__email" href={`mailto:${school.email}`}>{school.email}</a>
       <a class="ftr__ig" href={school.instagram.url} rel="noopener" target="_blank" aria-label={`Instagram: ${school.instagram.handle}`}>
         <span class="ftr__igbadge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="5" />
-            <circle cx="12" cy="12" r="4.2" />
-            <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
-          </svg>
+          <InstagramIcon size={20} />
         </span>
         <span class="ftr__ighandle">{school.instagram.handle}</span>
       </a>
