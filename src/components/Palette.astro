@@ -193,4 +193,22 @@ const moduleShort = { fundamentals: 'Fundamentals', concentration: 'Concentratio
     .pal__pans { grid-template-columns: repeat(6, 1fr); gap: 0.75rem; }
     .card { padding: 2rem 2rem 1.5rem; }
   }
+  /* Phones only: let the palette and its columns shrink so Safari's wider text can't push it past the screen. */
+  @media (max-width: 59.99rem) {
+    .pal > * { min-width: 0; }
+    .pal__pans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pan { min-width: 0; }
+    .pan__shade { font-size: clamp(0.75rem, 0.42rem + 1.3vw, 0.95rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  @media (max-width: 23.99rem) {
+    .pal__case { padding-inline: 0.75rem; }
+    .pal__pans { gap: 0.4rem; }
+    .pan { padding: 0.3rem 0.25rem 0.4rem; }
+  }
+  @media (max-width: 21.99rem) {
+    .pal__case { padding-inline: 0.55rem; }
+    .pal__pans { gap: 0.3rem; }
+    .pan { padding: 0.25rem 0.2rem 0.35rem; }
+    .pal__lid { letter-spacing: 0.04em; white-space: nowrap; gap: 0.5rem; }
+  }
 </style>
