@@ -123,6 +123,25 @@ const norm = (href) => {
     await c.close();
   }
 
+  // 2b. Safari-metrics stress test: remove the overflow-x safety net and widen all text,
+  // so content that only just fits in Chromium (and overflows in iOS Safari) is caught.
+  for (const w of [320, 360, 390, 430, 768]) {
+    const sp = await browser.newPage({ viewport: { width: w, height: 844 } });
+    for (const p of Object.keys(report.pages)) {
+      if (report.pages[p].status !== 200) continue;
+      await sp.goto(BASE + p, { waitUntil: 'networkidle' });
+      await sp.addStyleTag({ content: 'html,body{overflow-x:visible!important} body *{letter-spacing:0.05em!important;word-spacing:0.08em!important}' });
+      await sp.waitForTimeout(100);
+      const off = await sp.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const over = [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.right > vw + 0.5 && getComputedStyle(e).position !== 'fixed'; });
+        return over.filter((e) => !over.some((o) => o !== e && o.contains(e))).slice(0, 4).map((e) => e.tagName.toLowerCase() + '.' + (typeof e.className === 'string' ? e.className.split(' ').filter((c) => !c.startsWith('astro'))[0] || '' : ''));
+      });
+      if (off.length) report.failures.push(`${p} @${w}px: overflows with Safari-width text (${off.join(', ')})`);
+    }
+    await sp.close();
+  }
+
   // 3. Mobile menu must actually be visible when opened (catches containing-block bugs)
   for (const w of WIDTHS.filter((x) => x < 960)) {
     const mp = await browser.newPage({ viewport: { width: w, height: 844 } });

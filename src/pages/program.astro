@@ -277,4 +277,9 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
     .done { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
     .incl { grid-template-columns: 1.2fr 1fr; gap: 5rem; }
   }
+  /* Phones only: segments may shrink; in-bar labels hide (the hours are listed right below the bar). */
+  @media (max-width: 29.99rem) {
+    .hours__seg { min-width: 0; overflow: hidden; }
+    .hours__seg .mono { display: none; }
+  }
 </style>
