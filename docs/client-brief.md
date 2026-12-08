@@ -44,3 +44,15 @@ There is no commitment to a full site yet: this is a free design preview. The cl
 - Never invent facts, quotes, testimonials, numbers or scarcity. Unknowns render with the "to be confirmed" tag (`tbc` in `src/data/school.ts`).
 - Facts live in `src/data/school.ts`; pages read from it.
 - Keep the JPX preview mark, the watermark and noindex on every page.
+
+## Dec 7, 2026 call feedback (mockup v2, branch `mockup-v2-nini-feedback`)
+From Nini's call with JPX. Done in this branch:
+- Hero: old makeup-application photo removed; labeled placeholder until the school sends a new photo.
+- Color-pan palette removed (it confused people); week-by-week breakdown removed from the home page because classes shift between cycles. Home links to the full curriculum instead.
+- Instructors: tap a name to open a headshot and short bio (placeholders until the school sends them).
+- Brushes and course handouts removed from the "included" lists.
+- No licensing language anywhere. Say "approved under IBHE" and "Certificate of Completion".
+- "No one can promise you a job" replaced with post-school mentorship, alumni support and industry access.
+- Kept as she asked: "Go pro" headline, call sheet, full curriculum, $6,500 kit included, no financial aid + payment plans, studio address.
+
+Still needed from the school: brand kit, updated logo, new hero photo, school and student-work photos (no stock, no AI images), instructor headshots and bios, and which IBHE wording can be adjusted.

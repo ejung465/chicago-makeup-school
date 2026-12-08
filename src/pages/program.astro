@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import CallSheet from '../components/CallSheet.astro';
-import Palette from '../components/Palette.astro';
 import { Picture } from 'astro:assets';
 import classPractice from '../assets/photos/class-practice.jpeg';
 import { program, session, tuition, modules, curriculum, included, money, type Module } from '../data/school';
@@ -110,16 +109,6 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
     </div>
   </section>
 
-  <!-- PALETTE -->
-  <section class="section section--paper2">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="display sec-title">Pick a week</h2>
-      </div>
-      <Palette />
-    </div>
-  </section>
-
   <!-- FULL CURRICULUM -->
   <section class="section" id="curriculum">
     <div class="wrap curr">
@@ -159,7 +148,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
       <dl class="done__list">
         <div>
           <dt class="serif">All required coursework</dt>
-          <dd>Complete the program to earn a Certificate of Completion. It is not a state license; Illinois doesn’t license makeup artistry on its own.</dd>
+          <dd>Complete the program to earn a Certificate of Completion from a school approved under the Illinois Board of Higher Education (IBHE).</dd>
         </div>
         <div>
           <dt class="serif">No more than {program.maxAbsences} absences</dt>

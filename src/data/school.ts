@@ -65,8 +65,6 @@ export const tuition = {
 
 export const included = [
   { item: 'Professional makeup kit', note: 'Curated pro kit' },
-  { item: 'Brushes', note: 'Included with enrollment' },
-  { item: 'Course handouts', note: 'Digital' },
   { item: 'Student headshots', note: 'Exit week' },
   { item: 'Portfolio photoshoot', note: 'With professional models' },
   { item: 'Mentorship', note: 'Mentor assigned on completion' },
