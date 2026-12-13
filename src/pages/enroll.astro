@@ -106,7 +106,7 @@ const faq = [
     <div class="wrap tui">
       <div>
         <h2 class="display sec-title">Tuition and payment</h2>
-        <p class="measure">Tuition covers the full program, your professional kit and brushes, headshots and a portfolio shoot with professional models. There’s no financial aid, but monthly payment plans are available.</p>
+        <p class="measure">Tuition covers the full program, your professional makeup kit, headshots and a portfolio shoot with professional models. There’s no financial aid, but monthly payment plans are available.</p>
         <ul class="tui__methods">
           {tuition.methods.map((m) => <li>{m}</li>)}
         </ul>
@@ -116,7 +116,7 @@ const faq = [
         <p class="label receipt__h">{program.name}, {session.name}</p>
         <dl>
           <div><dt>Program tuition</dt><dd>{money(tuition.total)}</dd></div>
-          <div class="receipt__sub"><dt>Includes pro kit, brushes, headshots, portfolio shoot, certificate</dt><dd>incl.</dd></div>
+          <div class="receipt__sub"><dt>Includes pro kit, headshots, portfolio shoot, certificate</dt><dd>incl.</dd></div>
           <div><dt>Registration deposit <span class="tbc">confirm amount</span><small>Non-refundable, due with your enrollment forms, counts toward tuition</small></dt><dd>{money(tuition.deposit)}</dd></div>
           <div class="receipt__bal"><dt>Balance</dt><dd>{money(tuition.balance)}</dd></div>
           <div class="receipt__sub"><dt>Monthly plan via {tuition.planProvider}: added fee <span class="tbc">confirm</span></dt><dd>opt.</dd></div>
