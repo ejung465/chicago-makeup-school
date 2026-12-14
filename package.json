@@ -5,13 +5,22 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm run build:studio",
     "preview": "astro preview",
     "audit": "node scripts/audit-site.cjs",
-    "audit:phone": "node scripts/audit-site.cjs --widths 360,375,390,414,430"
+    "audit:phone": "node scripts/audit-site.cjs --widths 360,375,390,414,430",
+    "build:studio": "sanity build dist/studio --yes",
+    "studio": "sanity dev --port 3333"
   },
   "dependencies": {
     "astro": "^5.18.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
     "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

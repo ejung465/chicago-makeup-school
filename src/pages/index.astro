@@ -8,14 +8,14 @@ import Palette from '../components/Palette.astro';
 import { school, program, session, tuition, faculty, included, money } from '../data/school';
 
 const sheet = [
-  { k: 'Session', v: session.name, sub: 'Admissions open' },
-  { k: 'First call', v: `Tue ${session.start.short}`, sub: '2027' },
-  { k: 'Wrap', v: `Thu ${session.end.short}`, tbc: session.end.tbc },
+  { k: 'Session', v: session.name, sub: 'Admissions open', cms: 'sessionName' },
+  { k: 'First call', v: `Tue ${session.start.short}`, sub: '2027', cms: 'startDay', cmsSub: 'startYear' },
+  { k: 'Wrap', v: `Thu ${session.end.short}`, tbc: session.end.tbc, cms: 'endDay' },
   { k: 'Days', v: program.daysShort, sub: `${program.weeks} weeks` },
   { k: 'Day cohort', v: '10a – 2p', sub: '4 hours' },
   { k: 'Evening cohort', v: '6p – 10p', sub: 'Keep your day job' },
   { k: 'Clock hours', v: String(program.clockHours), sub: '36 days × 4 hours' },
-  { k: 'Tuition', v: money(tuition.total), sub: 'Pro kit included' },
+  { k: 'Tuition', v: money(tuition.total), sub: 'Pro kit included', cms: 'tuition' },
 ];
 const featured = faculty.slice(0, 7);
 ---
@@ -26,7 +26,7 @@ const featured = faculty.slice(0, 7);
       <div class="hero__copy">
         <a class="status" href="/enroll">
           <span class="status__dot" aria-hidden="true"></span>
-          <span class="status__text"><strong>{session.name} admissions are open.</strong> Classes start {session.start.short}.</span>
+          <span class="status__text"><strong><span data-cms="sessionName">{session.name}</span> admissions are open.</strong> Classes start <span data-cms="startShort">{session.start.short}</span>.</span>
           <span class="status__arrow" aria-hidden="true">→</span>
         </a>
         <h1 class="display hero__title">
@@ -40,9 +40,9 @@ const featured = faculty.slice(0, 7);
           <a class="btn" href="/enroll">Dates &amp; enrollment <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href={`sms:${school.phone.tel}`}>Text admissions</a>
         </div>
-        <p class="hero__note mono">Jan 26 to Apr 22, 2027. Day and Evening.</p>
+        <p class="hero__note mono"><span data-cms="range">Jan 26 to Apr 22, 2027</span>. Day and Evening.</p>
       </div>
-      <figure class="hero__art">
+      <figure class="hero__art" data-cms-img="hero" data-cms-sizes="(min-width: 60rem) 46vw, 100vw">
         <Picture
           src={classDemo}
           formats={['avif', 'webp']}
@@ -71,7 +71,7 @@ const featured = faculty.slice(0, 7);
         they need to succeed.
       </p>
       <div class="mani__body">
-        <figure class="mani__photo">
+        <figure class="mani__photo" data-cms-img="graduates" data-cms-sizes="(min-width: 60rem) 50vw, 100vw">
           <Picture
             src={graduates}
             formats={['avif', 'webp']}
@@ -122,7 +122,7 @@ const featured = faculty.slice(0, 7);
           </li>
         ))}
       </ol>
-      <p class="more"><a href="/faculty">All {faculty.length} instructors <span class="serif"><em>→</em></span></a> <span class="tbc">Winter 2027 roster</span></p>
+      <p class="more"><a href="/faculty">All {faculty.length} instructors <span class="serif"><em>→</em></span></a> <span class="tbc"><span data-cms="sessionName">Winter 2027</span> roster</span></p>
     </div>
   </section>
 
@@ -130,8 +130,8 @@ const featured = faculty.slice(0, 7);
   <section class="section section--ink">
     <div class="wrap kit">
       <div class="kit__head">
-        <h2 class="display sec-title">{money(tuition.total)}, kit included</h2>
-        <p class="mute measure">One price for the program. A {money(tuition.deposit)} deposit is due with your enrollment forms and comes off the total. Payment plans are available.</p>
+        <h2 class="display sec-title"><span data-cms="tuition">{money(tuition.total)}</span>, kit included</h2>
+        <p class="mute measure">One price for the program. A <span data-cms="deposit">{money(tuition.deposit)}</span> deposit is due with your enrollment forms and comes off the total. Payment plans are available.</p>
         <a class="btn btn--paper" href="/enroll#tuition">Tuition, plainly <span class="arrow">→</span></a>
       </div>
       <ul class="kit__list">
@@ -202,8 +202,8 @@ const featured = faculty.slice(0, 7);
   <!-- CLOSE -->
   <section class="close">
     <div class="wrap close__inner">
-      <p class="label">{session.name}, Tuesday to Thursday, Day or Evening</p>
-      <p class="display close__title">Your first call is<br /><em>{session.start.display.replace(', 2027', '')}.</em></p>
+      <p class="label"><span data-cms="sessionName">{session.name}</span>, Tuesday to Thursday, Day or Evening</p>
+      <p class="display close__title">Your first call is<br /><em><span data-cms="startMonthDay">{session.start.display.replace(', 2027', '')}</span>.</em></p>
       <div class="ctas">
         <a class="btn btn--paper" href="/enroll#apply">Start your application <span class="arrow">→</span></a>
         <a class="btn btn--ghost close__ghost" href={`tel:${school.phone.tel}`}>Call {school.phone.display}</a>

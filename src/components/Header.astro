@@ -20,7 +20,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
       <a class="hdr__ig" href={school.instagram.url} rel="noopener" target="_blank" aria-label={`Instagram: ${school.instagram.handle}`}>
         <InstagramIcon size={18} />
       </a>
-      <a class="btn hdr__cta" href="/enroll#apply"><span>Apply<span class="hdr__cta-long">&nbsp;for {session.name.split(' ')[0]}</span></span><span class="arrow">→</span></a>
+      <a class="btn hdr__cta" href="/enroll#apply"><span>Apply<span class="hdr__cta-long">&nbsp;for <span data-cms="season">{session.name.split(' ')[0]}</span></span></span><span class="arrow">→</span></a>
     </div>
 
     <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu">
@@ -31,7 +31,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 
   <div class="menu" id="menu" hidden>
     <div class="wrap menu__inner">
-      <p class="label menu__meta">{session.name} begins {session.start.display}</p>
+      <p class="label menu__meta"><span data-cms="sessionName">{session.name}</span> begins <span data-cms="startLong">{session.start.display}</span></p>
       <ul class="menu__list">
         {nav.map((l) => (
           <li>

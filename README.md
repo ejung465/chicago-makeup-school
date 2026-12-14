@@ -22,6 +22,7 @@ npm run audit     # crawl + check every page at 360–1280 px (needs `npx astro 
 | `scripts/audit-site.cjs` | Site audit: overflow, tap targets, text size, links, images, noindex, preview mark. |
 | `.claude/agents/` | Re-runnable auditors: mobile-layout, content-accuracy, ai-look, link. |
 | `docs/client-brief.md` | What the client asked for, confirmed facts, open questions: the auditors' source of truth. |
+| `sanity.config.ts`, `studio/`, `sanity.env.ts` | Editing demo (branch `jpx-ca/cms-demo`): Sanity Studio served at `/studio`; `src/scripts/cms-live.ts` fills dates, prices and photos from Sanity in the browser. See `docs/07-cms-demo.md`. |
 | `docs/` | 01 content audit · 02 design brief · 03 demo-scope research · 04 protection options · 05 AI-tells audit · 06 overnight report. Never deployed. |
 
 ## Deploying a preview

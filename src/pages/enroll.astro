@@ -24,10 +24,10 @@ const faq = [
 <Base title="Dates & Enrollment" description="Winter 2027 admissions: Day and Evening programs begin Tuesday, January 26, 2027. Tuition, deposit, requirements and how to apply.">
   <header class="mast mast--enroll">
     <div class="wrap">
-      <p class="label kicker">{session.name} admissions</p>
-      <h1 class="display mast__title">Winter enrollment<br />is <em>open.</em></h1>
+      <p class="label kicker"><span data-cms="sessionName">{session.name}</span> admissions</p>
+      <h1 class="display mast__title"><span data-cms="season">Winter</span> enrollment<br />is <em>open.</em></h1>
       <div class="mast__row">
-        <p class="lede">The {program.name} runs <strong>{session.start.display}</strong> to <strong>{session.end.display}</strong>, Day and Evening. Apply online; Admissions will contact you about the next steps.</p>
+        <p class="lede">The {program.name} runs <strong data-cms="startLong">{session.start.display}</strong> to <strong data-cms="endLong">{session.end.display}</strong>, Day and Evening. Apply online; Admissions will contact you about the next steps.</p>
         <div class="ctas">
           <a class="btn" href="#apply">Apply now <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href={`sms:${school.phone.tel}`}>Text {school.phone.display}</a>
@@ -41,34 +41,34 @@ const faq = [
     <div class="wrap">
       <div class="sec-head term__head">
         <div>
-          <h2 class="display sec-title term__title"><span>{session.start.short}</span> to <span>{session.end.short}</span></h2>
+          <h2 class="display sec-title term__title"><span data-cms="startShort">{session.start.short}</span> to <span data-cms="endShort">{session.end.short}</span></h2>
         </div>
         <p class="mute measure">
-          Classes meet Tuesday, Wednesday and Thursday. The term covers 13 calendar weeks for 12 weeks of class,
-          so one week has no classes. The school’s Winter 2027 calendar will confirm which.
+          Classes meet Tuesday, Wednesday and Thursday. <span data-cms="offSentence">The term covers 13 calendar weeks for 12 weeks of class,
+          so one week has no classes. The school’s Winter 2027 calendar will confirm which.</span>
           <span class="tbc">break week</span>
         </p>
       </div>
 
-      <ol class="cal">
+      <ol class="cal" data-cms-calendar>
         {weeks.map((w) => (
           <li class:list={['cal__wk', { 'cal__wk--first': w.i === 1, 'cal__wk--last': w.i === 13 }]}>
             <span class="mono cal__n">{String(w.i).padStart(2, '0')}</span>
             <span class="cal__dates">{w.tue} – {w.thu}</span>
             {w.i === 1 && <span class="cal__tag">First class Tue</span>}
-            {w.i === 13 && <span class="cal__tag">Last day {session.end.short}</span>}
+            {w.i === 13 && <span class="cal__tag">Last day <span data-cms="endShort">{session.end.short}</span></span>}
           </li>
         ))}
         <li class="cal__legend">
-          <span class="mono">13 calendar weeks</span>
+          <span class="mono"><span data-cms="calWeeks">13</span> calendar weeks</span>
           <span class="mono">12 class weeks</span>
-          <span class="mono">1 week off <span class="tbc">which?</span></span>
+          <span class="mono"><span data-cms="weeksOff">1 week off</span> <span class="tbc">which?</span></span>
         </li>
       </ol>
 
       <div class="keys">
         <div class="key"><p class="label">Admissions</p><p class="serif key__v">Open now</p><p class="mono mute">Apply any time before the start</p></div>
-        <div class="key"><p class="label">First class</p><p class="serif key__v">{session.start.display}</p><p class="mono mute">Day 10 AM<br />Evening 6 PM</p></div>
+        <div class="key"><p class="label">First class</p><p class="serif key__v" data-cms="startLong">{session.start.display}</p><p class="mono mute">Day 10 AM<br />Evening 6 PM</p></div>
         <div class="key"><p class="label">Exit week</p><p class="serif key__v">Portfolio shoot</p><p class="mono mute">Last Thursday of the program</p></div>
         <div class="key"><p class="label">After graduation</p><p class="serif key__v">Mentorship begins</p><p class="mono mute">Mentor assigned on completion</p></div>
       </div>
@@ -96,7 +96,7 @@ const faq = [
         ))}
       </fieldset>
       <p class="pick__sum mono" data-pick-summary aria-live="polite">
-        Your first class: {session.start.display}, 10:00 AM.
+        Your first class: <span data-cms="startLong">{session.start.display}</span>, 10:00 AM.
       </p>
     </div>
   </section>
@@ -113,12 +113,12 @@ const faq = [
       </div>
 
       <div class="receipt" aria-label="Tuition breakdown">
-        <p class="label receipt__h">{program.name}, {session.name}</p>
+        <p class="label receipt__h">{program.name}, <span data-cms="sessionName">{session.name}</span></p>
         <dl>
-          <div><dt>Program tuition</dt><dd>{money(tuition.total)}</dd></div>
+          <div><dt>Program tuition</dt><dd data-cms="tuition">{money(tuition.total)}</dd></div>
           <div class="receipt__sub"><dt>Includes pro kit, brushes, headshots, portfolio shoot, certificate</dt><dd>incl.</dd></div>
-          <div><dt>Registration deposit <span class="tbc">confirm amount</span><small>Non-refundable, due with your enrollment forms, counts toward tuition</small></dt><dd>{money(tuition.deposit)}</dd></div>
-          <div class="receipt__bal"><dt>Balance</dt><dd>{money(tuition.balance)}</dd></div>
+          <div><dt>Registration deposit <span class="tbc">confirm amount</span><small>Non-refundable, due with your enrollment forms, counts toward tuition</small></dt><dd data-cms="deposit">{money(tuition.deposit)}</dd></div>
+          <div class="receipt__bal"><dt>Balance</dt><dd data-cms="balance">{money(tuition.balance)}</dd></div>
           <div class="receipt__sub"><dt>Monthly plan via {tuition.planProvider}: added fee <span class="tbc">confirm</span></dt><dd>opt.</dd></div>
           <div class="receipt__sub"><dt>Online card payments: processing fee</dt><dd>opt.</dd></div>
         </dl>
@@ -141,9 +141,9 @@ const faq = [
         <ol class="steps">
           <li><span class="mono">01</span><div><p class="serif">Submit the admissions form</p><p class="mute">Choose the Day or Evening course.</p></div></li>
           <li><span class="mono">02</span><div><p class="serif">Admissions gets in touch</p><p class="mute">{school.admissions.name} from Admissions contacts you about next steps.</p></div></li>
-          <li><span class="mono">03</span><div><p class="serif">Enrollment forms &amp; deposit</p><p class="mute">The non-refundable {money(tuition.deposit)} deposit is due when you submit your enrollment forms and counts toward tuition. You can cancel in writing within five business days of admission.</p></div></li>
+          <li><span class="mono">03</span><div><p class="serif">Enrollment forms &amp; deposit</p><p class="mute">The non-refundable <span data-cms="deposit">{money(tuition.deposit)}</span> deposit is due when you submit your enrollment forms and counts toward tuition. You can cancel in writing within five business days of admission.</p></div></li>
           <li><span class="mono">04</span><div><p class="serif">Pay the balance or start a plan</p><p class="mute">Cashier’s check, card or {tuition.planProvider}. <span class="tbc">timing to confirm</span></p></div></li>
-          <li><span class="mono">05</span><div><p class="serif">First class</p><p class="mute">{session.start.display}.</p></div></li>
+          <li><span class="mono">05</span><div><p class="serif">First class</p><p class="mute"><span data-cms="startLong">{session.start.display}</span>.</p></div></li>
         </ol>
       </div>
     </div>
@@ -263,7 +263,13 @@ const faq = [
   function initEnroll() {
     const summary = document.querySelector<HTMLElement>('[data-pick-summary]');
     const sync = (val: string) => {
-      if (summary) summary.textContent = `Your first class: Tuesday, January 26, 2027, ${fmt[val]}.`;
+      const start = document.querySelector('[data-cms="startLong"]')?.textContent || 'Tuesday, January 26, 2027';
+      if (summary) {
+        const span = document.createElement('span');
+        span.dataset.cms = 'startLong';
+        span.textContent = start;
+        summary.replaceChildren('Your first class: ', span, `, ${fmt[val]}.`);
+      }
       document.querySelectorAll<HTMLInputElement>('[data-form-cohort]').forEach((r) => (r.checked = r.value === val));
       document.querySelectorAll<HTMLInputElement>('[data-pick] input').forEach((r) => (r.checked = r.value === val));
     };

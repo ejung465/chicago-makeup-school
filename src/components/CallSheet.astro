@@ -1,6 +1,6 @@
 ---
 // Facts presented like a production call sheet.
-interface Item { k: string; v: string; sub?: string; tbc?: boolean }
+interface Item { k: string; v: string; sub?: string; tbc?: boolean; cms?: string; cmsSub?: string }
 interface Props { items: Item[]; title?: string; ref?: string; inverse?: boolean }
 const { items, title = 'Call sheet', ref = 'CMS · W27', inverse = false } = Astro.props;
 ---
@@ -14,9 +14,9 @@ const { items, title = 'Call sheet', ref = 'CMS · W27', inverse = false } = Ast
       <div class="cs__cell">
         <dt class="label">{it.k}</dt>
         <dd>
-          <span class="cs__v serif">{it.v}</span>
+          <span class="cs__v serif" data-cms={it.cms}>{it.v}</span>
           {it.tbc && <span class="tbc">to be confirmed</span>}
-          {it.sub && <span class="cs__sub mono">{it.sub}</span>}
+          {it.sub && <span class="cs__sub mono" data-cms={it.cmsSub}>{it.sub}</span>}
         </dd>
       </div>
     ))}

@@ -10,7 +10,7 @@ import { faculty } from '../data/school';
     planned={['Portrait for each instructor', 'Full bios and selected credits', 'Which instructors teach each week of the Winter 2027 term', 'Instagram links per artist']}
   >
     <Fragment slot="title">Faculty</Fragment>
-    <p class="mute">Names and specialties as listed on the current site. <span class="tbc">Winter 2027 roster</span></p>
+    <p class="mute">Names and specialties as listed on the current site. <span class="tbc"><span data-cms="sessionName">Winter 2027</span> roster</span></p>
     <ol class="roster">
       {faculty.map((f) => (
         <li>

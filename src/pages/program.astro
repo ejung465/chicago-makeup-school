@@ -13,8 +13,8 @@ const sheet = [
   { k: 'Evening cohort', v: '6p – 10p', sub: 'Tuesday to Thursday' },
   { k: 'Clock hours', v: String(program.clockHours), sub: '36 class days × 4 h' },
   { k: 'Credential', v: 'Certificate', sub: 'of Completion' },
-  { k: 'Next session', v: `Tue ${session.start.short}`, sub: session.name },
-  { k: 'Tuition', v: money(tuition.total), sub: 'Kit & shoot included' },
+  { k: 'Next session', v: `Tue ${session.start.short}`, sub: session.name, cms: 'startDay', cmsSub: 'sessionName' },
+  { k: 'Tuition', v: money(tuition.total), sub: 'Kit & shoot included', cms: 'tuition' },
 ];
 
 const order: Module[] = ['fundamentals', 'concentration', 'business', 'exit'];
@@ -34,7 +34,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
           further. No experience needed.
         </p>
         <div class="ctas">
-          <a class="btn" href="/enroll">Winter 2027 dates <span class="arrow">→</span></a>
+          <a class="btn" href="/enroll"><span><span data-cms="sessionName">Winter 2027</span> dates</span><span class="arrow">→</span></a>
           <a class="btn btn--ghost" href="#curriculum">Curriculum</a>
         </div>
       </div>
@@ -79,7 +79,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
           Chicago Makeup School is in person because makeup is learned with an instructor in the room: lecture and
           demonstration, then guided hands-on practice for every student. Some business classes are held over Zoom.
         </p>
-        <figure class="day__photo">
+        <figure class="day__photo" data-cms-img="class" data-cms-sizes="(min-width: 60rem) 40vw, 100vw">
           <Picture
             src={classPractice}
             formats={['avif', 'webp']}
@@ -177,13 +177,13 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   <section class="section">
     <div class="wrap incl">
       <div>
-        <h2 class="incl__h serif">Included in {money(tuition.total)}</h2>
+        <h2 class="incl__h serif">Included in <span data-cms="tuition">{money(tuition.total)}</span></h2>
         <ul class="incl__list">
           {included.map((k) => <li><span class="serif">{k.item}</span><span class="mono">{k.note}</span></li>)}
         </ul>
       </div>
       <div class="incl__cta">
-        <p class="display incl__t">{session.name} begins {session.start.display}</p>
+        <p class="display incl__t"><span data-cms="sessionName">{session.name}</span> begins <span data-cms="startLong">{session.start.display}</span></p>
         <div class="ctas">
           <a class="btn" href="/enroll#apply">Apply <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href="/enroll#tuition">Tuition &amp; deposit</a>
