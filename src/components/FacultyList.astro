@@ -1,0 +1,101 @@
+---
+// Design preview by JPX Software Development Co. (c) 2026. Not for reuse.
+// Instructors as tappable rows: tap a name to open their headshot and short bio.
+// Headshots and bios come from the school; until then each row shows a labeled placeholder.
+interface Person { name: string; role: string; credit: string; bio?: string }
+interface Props { people: readonly Person[] }
+const { people } = Astro.props;
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 3);
+---
+<ol class="fl">
+  {people.map((p) => (
+    <li>
+      <details class="fl__item">
+        <summary>
+          <span class="fl__ph" aria-hidden="true">{initials(p.name)}</span>
+          <span class="fl__id">
+            <span class="serif fl__name">{p.name}</span>
+            <span class="fl__role">{p.role}</span>
+            <span class="mono fl__credit">{p.credit}</span>
+          </span>
+          <span class="fl__plus" aria-hidden="true"></span>
+        </summary>
+        <div class="fl__bio">
+          <div class="fl__shot" role="img" aria-label={`Space for ${p.name}'s headshot`}>
+            <span class="mono">Headshot</span>
+          </div>
+          <div>
+            {p.bio
+              ? <p>{p.bio}</p>
+              : <p class="mute"><span class="tbc">school to supply</span> A short bio for {p.name.split(' ')[0]}: background, credits and what they teach.</p>}
+          </div>
+        </div>
+      </details>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .fl { list-style: none; border-bottom: 1px solid var(--ink); }
+  .fl > li { border-top: 1px solid var(--ink); }
+  .fl__item summary {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr 1.5rem;
+    gap: 0.9rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 1rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .fl__item summary::-webkit-details-marker { display: none; }
+  .fl__item summary:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+  .fl__ph {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--paper-2);
+    border: 1px dashed var(--mute);
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--mute);
+  }
+  .fl__id { display: grid; gap: 0.1rem; min-width: 0; }
+  .fl__name { font-size: var(--step-2); line-height: 1.1; }
+  .fl__role { font-weight: 600; }
+  .fl__credit { font-size: 0.75rem; color: var(--mute); }
+  .fl__plus { position: relative; width: 1rem; height: 1rem; justify-self: end; }
+  .fl__plus::before, .fl__plus::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: var(--ink);
+    transition: transform 0.2s;
+  }
+  .fl__plus::after { transform: rotate(90deg); }
+  .fl__item[open] .fl__plus::after { transform: rotate(0deg); }
+  .fl__bio {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 0 0 1.25rem;
+  }
+  .fl__bio p { max-width: 58ch; margin: 0; }
+  .fl__shot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    background: var(--paper-2);
+    border: 1px dashed var(--mute);
+    color: var(--mute);
+  }
+  .fl__shot .mono { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  @media (min-width: 48rem) {
+    .fl__id { grid-template-columns: 1.3fr 1fr 1.2fr; align-items: baseline; gap: 0.75rem; }
+    .fl__bio { grid-template-columns: 8rem 1fr; padding-left: 4.15rem; }
+  }
+</style>

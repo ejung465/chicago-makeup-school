@@ -14,7 +14,7 @@ const weeks = Array.from({ length: 13 }, (_, i) => {
 const faq = [
   { q: 'Do I need makeup experience?', a: 'No. There are no course prerequisites. The program starts at the fundamentals and is open to complete beginners as well as working artists who want to go further.' },
   { q: 'Is there financial aid?', a: `No, the school doesn’t offer financial aid. Monthly payment plans are available through ${tuition.planProvider} for an added fee.` },
-  { q: 'Will I be licensed?', a: 'No. In Illinois, makeup artistry on its own does not require a state license. You earn a Certificate of Completion. The program does not cover cosmetology or esthetics and does not prepare you for a state licensing exam.' },
+  { q: 'What do I earn?', a: 'A Certificate of Completion. Chicago Makeup School is approved under the Illinois Board of Higher Education (IBHE).' },
   { q: 'What if I miss a class?', a: `You can miss up to ${program.maxAbsences} days. A fourth absence without a physician’s note or prior notice may mean finishing the program in a future term.` },
   { q: 'Can I move to a later session?', a: 'You can ask to transfer to a future session, subject to space and school approval. Approved transfers carry a $500 transfer fee, plus any difference if tuition has gone up.' },
   { q: 'Can I see the school first?', a: `Yes. Tours are by appointment: email ${school.email} or text ${school.phone.display}.` },
@@ -106,7 +106,7 @@ const faq = [
     <div class="wrap tui">
       <div>
         <h2 class="display sec-title">Tuition and payment</h2>
-        <p class="measure">Tuition covers the full program, your professional kit and brushes, headshots and a portfolio shoot with professional models. There’s no financial aid, but monthly payment plans are available.</p>
+        <p class="measure">Tuition covers the full program, your professional makeup kit, headshots and a portfolio shoot with professional models. There’s no financial aid, but monthly payment plans are available.</p>
         <ul class="tui__methods">
           {tuition.methods.map((m) => <li>{m}</li>)}
         </ul>
@@ -116,7 +116,7 @@ const faq = [
         <p class="label receipt__h">{program.name}, <span data-cms="sessionName">{session.name}</span></p>
         <dl>
           <div><dt>Program tuition</dt><dd data-cms="tuition">{money(tuition.total)}</dd></div>
-          <div class="receipt__sub"><dt>Includes pro kit, brushes, headshots, portfolio shoot, certificate</dt><dd>incl.</dd></div>
+          <div class="receipt__sub"><dt>Includes pro kit, headshots, portfolio shoot, certificate</dt><dd>incl.</dd></div>
           <div><dt>Registration deposit <span class="tbc">confirm amount</span><small>Non-refundable, due with your enrollment forms, counts toward tuition</small></dt><dd data-cms="deposit">{money(tuition.deposit)}</dd></div>
           <div class="receipt__bal"><dt>Balance</dt><dd data-cms="balance">{money(tuition.balance)}</dd></div>
           <div class="receipt__sub"><dt>Monthly plan via {tuition.planProvider}: added fee <span class="tbc">confirm</span></dt><dd>opt.</dd></div>

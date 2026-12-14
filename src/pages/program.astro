@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import CallSheet from '../components/CallSheet.astro';
-import Palette from '../components/Palette.astro';
 import { Picture } from 'astro:assets';
 import classPractice from '../assets/photos/class-practice.jpeg';
 import { program, session, tuition, modules, curriculum, included, money, type Module } from '../data/school';
@@ -61,7 +60,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
       <ol class="mods">
         {bar.map((b, i) => (
           <li style={`--c:${barColors[b.m]}`}>
-            <p class="mono mods__n">{b.weeks}, {b.hours} hours</p>
+            <p class="mono mods__n">{b.hours} hours</p>
             <h3 class="display mods__t">{b.name}</h3>
             <p>{b.blurb}</p>
           </li>
@@ -110,41 +109,26 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
     </div>
   </section>
 
-  <!-- PALETTE -->
-  <section class="section section--paper2">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="display sec-title">Pick a week</h2>
-      </div>
-      <Palette />
-    </div>
-  </section>
-
   <!-- FULL CURRICULUM -->
   <section class="section" id="curriculum">
     <div class="wrap curr">
       <div class="curr__head">
         <h2 class="display sec-title">The full curriculum</h2>
-        <p class="mute">Taken from the school’s 2027 catalog. Each week is three class days of four hours.</p>
+        <p class="mute">Taken from the school’s 2027 catalog, grouped by module. Classes meet three days a week, four hours a day, and the order can change from one session to the next.</p>
       </div>
       <div class="curr__body">
-        {order.map((m) => (
-          <div class="curr__mod">
-            <p class="label curr__modname" style={`--c:${barColors[m]}`}><i></i>{modules[m].name}, {modules[m].weeks}</p>
-            {curriculum.filter((w) => w.module === m).map((w) => (
-              <details class="wk" open={w.week === 1}>
-                <summary>
-                  <span class="mono wk__n">W{String(w.week).padStart(2, '0')}</span>
-                  <span class="serif wk__t">{w.title}</span>
-                  <span class="wk__chip" style={`--pig:${w.pigment}`} aria-hidden="true"></span>
-                  <span class="wk__plus" aria-hidden="true"></span>
-                </summary>
-                <ul>
-                  {w.classes.map((c) => <li>{c}</li>)}
-                </ul>
-              </details>
-            ))}
-          </div>
+        {order.map((m, i) => (
+          <details class="wk" open={i === 0} style={`--c:${barColors[m]}`}>
+            <summary>
+              <span class="wk__sw" aria-hidden="true"></span>
+              <span class="serif wk__t">{modules[m].name}</span>
+              <span class="mono wk__n">{modules[m].hours} h</span>
+              <span class="wk__plus" aria-hidden="true"></span>
+            </summary>
+            <ul>
+              {curriculum.filter((w) => w.module === m).flatMap((w) => w.classes).map((c) => <li>{c}</li>)}
+            </ul>
+          </details>
         ))}
       </div>
     </div>
@@ -159,7 +143,7 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
       <dl class="done__list">
         <div>
           <dt class="serif">All required coursework</dt>
-          <dd>Complete the program to earn a Certificate of Completion. It is not a state license; Illinois doesn’t license makeup artistry on its own.</dd>
+          <dd>Complete the program to earn a Certificate of Completion from a school approved under the Illinois Board of Higher Education (IBHE).</dd>
         </div>
         <div>
           <dt class="serif">No more than {program.maxAbsences} absences</dt>
@@ -222,14 +206,11 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   .day__t { font-size: var(--step-2); line-height: 1.1; }
 
   .curr { display: grid; gap: 2rem; }
-  .curr__mod { margin-bottom: 2.5rem; }
-  .curr__modname { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
-  .curr__modname i { width: 0.8rem; height: 0.8rem; background: var(--c); }
   .wk { border-top: 1px solid var(--ink); }
-  .curr__mod .wk:last-child { border-bottom: 1px solid var(--ink); }
+  .curr__body .wk:last-child { border-bottom: 1px solid var(--ink); }
   .wk summary {
     display: grid;
-    grid-template-columns: 2.75rem 1fr auto 1.5rem;
+    grid-template-columns: 0.8rem 1fr auto 1.5rem;
     align-items: center;
     gap: 0.75rem;
     min-height: 3.75rem;
@@ -237,12 +218,12 @@ const barColors: Record<Module, string> = { fundamentals: '#c99a78', concentrati
   }
   .wk__n { font-size: 0.75rem; color: var(--mute); }
   .wk__t { font-size: var(--step-1); line-height: 1.15; }
-  .wk__chip { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--pig); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
+  .wk__sw { width: 0.8rem; height: 0.8rem; background: var(--c); }
   .wk__plus { position: relative; width: 1rem; height: 1rem; justify-self: end; }
   .wk__plus::before, .wk__plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink); transition: transform 0.2s; }
   .wk__plus::after { transform: rotate(90deg); }
   .wk[open] .wk__plus::after { transform: rotate(0deg); }
-  .wk ul { list-style: none; padding: 0 0 1.1rem 3.5rem; }
+  .wk ul { list-style: none; padding: 0 0 1.1rem 1.55rem; }
   .incl__h { font-size: var(--step-1); margin-bottom: 0.5rem; }
   .mast__sub { color: var(--mute); margin: 0; }
   .day__photo { margin: 1.75rem 0 0; }

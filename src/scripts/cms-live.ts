@@ -116,8 +116,18 @@ function photoUrl(url: string, w: number) {
 function applyPhoto(key: string, p: Img | undefined) {
   if (!p?.url) return; // empty field: keep the built-in photo
   document.querySelectorAll<HTMLElement>(`[data-cms-img="${key}"]`).forEach((fig) => {
-    const im = fig.querySelector('img');
-    if (!im) return;
+    let im = fig.querySelector('img');
+    if (!im) {
+      // Placeholder figure (e.g. the hero waiting for the school's photo): create the image.
+      im = document.createElement('img');
+      im.alt = fig.dataset.cmsAlt || '';
+      im.decoding = 'async';
+      for (const a of Array.from(fig.attributes)) if (a.name.startsWith('data-astro-cid')) im.setAttribute(a.name, '');
+      fig.querySelectorAll<HTMLElement>('.hero__ph').forEach((ph) => (ph.style.display = 'none'));
+      fig.insertBefore(im, fig.querySelector('figcaption'));
+      const cap = fig.querySelector<HTMLElement>('figcaption[data-cms-caption]');
+      if (cap) cap.textContent = cap.dataset.cmsCaption!;
+    }
     fig.querySelectorAll('picture source').forEach((s) => s.remove());
     im.removeAttribute('sizes');
     im.srcset = [480, 720, 960, 1280, 1600].map((w) => `${photoUrl(p.url!, w)} ${w}w`).join(', ');

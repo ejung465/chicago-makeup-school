@@ -44,7 +44,8 @@ const doc = {
   endDate: '2027-04-22',
   tuition: 6500,
   deposit: 1000,
-  heroPhoto: await upload('class-demo.jpeg', 'An instructor applies blush to a student seated at the lit mirrors in the Chicago Makeup School studio.'),
+  // heroPhoto left empty on purpose: Nini asked for the school's own new hero photo (Dec 7 feedback).
+  // Uploading it in the Studio is the live moment of the demo.
   graduatesPhoto: await upload('graduates.jpeg', 'A graduating class sits together in the studio lounge, each holding a framed certificate.'),
   classPhoto: await upload('class-practice.jpeg', 'A student in gloves works on a classmate at the lit mirrors in the studio.'),
 };

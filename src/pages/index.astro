@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Picture } from 'astro:assets';
-import classDemo from '../assets/photos/class-demo.jpeg';
 import graduates from '../assets/photos/graduates.jpeg';
 import CallSheet from '../components/CallSheet.astro';
-import Palette from '../components/Palette.astro';
+import FacultyList from '../components/FacultyList.astro';
 import { school, program, session, tuition, faculty, included, money } from '../data/school';
 
 const sheet = [
@@ -42,18 +41,12 @@ const featured = faculty.slice(0, 7);
         </div>
         <p class="hero__note mono"><span data-cms="range">Jan 26 to Apr 22, 2027</span>. Day and Evening.</p>
       </div>
-      <figure class="hero__art" data-cms-img="hero" data-cms-sizes="(min-width: 60rem) 46vw, 100vw">
-        <Picture
-          src={classDemo}
-          formats={['avif', 'webp']}
-          widths={[480, 720, 960, 1280]}
-          sizes="(min-width: 60rem) 46vw, 100vw"
-          alt="An instructor applies blush to a student seated at the lit mirrors in the Chicago Makeup School studio."
-          loading="eager"
-          fetchpriority="high"
-          class="hero__img"
-        />
-        <figcaption class="hero__cap">In class at Chicago Makeup School. Photo: the school.</figcaption>
+      <figure class="hero__art" data-cms-img="hero" data-cms-sizes="(min-width: 60rem) 46vw, 100vw" data-cms-alt="A photo from Chicago Makeup School.">
+        <div class="hero__ph" role="img" aria-label="Space for the school's new hero photo">
+          <span class="mono">New hero photo</span>
+          <span class="hero__ph-sub">From the school’s own photos</span>
+        </div>
+        <figcaption class="hero__cap" data-cms-caption="Photo: Chicago Makeup School."><span class="tbc">school to supply</span> Current studio or student-work photo, matched to the Instagram look.</figcaption>
       </figure>
     </div>
   </section>
@@ -94,15 +87,14 @@ const featured = faculty.slice(0, 7);
     </div>
   </section>
 
-  <!-- PALETTE -->
-  <section class="section section--paper2" id="weeks">
-    <div class="wrap">
+  <!-- CURRICULUM -->
+  <section class="section section--paper2" id="curriculum">
+    <div class="wrap curr">
       <div class="sec-head">
-        <h2 class="display sec-title">What you’ll learn, week by week</h2>
-        <p class="measure mute">Each pan is a week of class: three days, twelve clock hours. Tap one to see what you’ll learn.</p>
+        <h2 class="display sec-title">The full curriculum</h2>
+        <p class="measure mute">{program.weeks} weeks and {program.clockHours} clock hours, from the fundamentals through every corner of the industry to the business of getting booked.</p>
       </div>
-      <Palette />
-      <p class="more"><a href="/program">The full curriculum, module by module <span class="serif"><em>→</em></span></a></p>
+      <p class="more"><a href="/program#curriculum">See the full curriculum <span class="serif"><em>→</em></span></a></p>
     </div>
   </section>
 
@@ -113,15 +105,8 @@ const featured = faculty.slice(0, 7);
         <h2 class="display sec-title">Taught by working artists</h2>
         <p class="measure mute">Union film and TV artists, the Lyric Opera’s wig and makeup crew, network broadcast, bridal and editorial, plus an attorney for contracts and a tax specialist for freelancers.</p>
       </div>
-      <ol class="fac__list">
-        {featured.map((f) => (
-          <li>
-            <span class="serif fac__name">{f.name}</span>
-            <span class="fac__role">{f.role}</span>
-            <span class="mono fac__credit">{f.credit}</span>
-          </li>
-        ))}
-      </ol>
+      <FacultyList people={featured} />
+      <p class="mute fac__hint">Tap a name to read their bio.</p>
       <p class="more"><a href="/faculty">All {faculty.length} instructors <span class="serif"><em>→</em></span></a> <span class="tbc"><span data-cms="sessionName">Winter 2027</span> roster</span></p>
     </div>
   </section>
@@ -151,11 +136,12 @@ const featured = faculty.slice(0, 7);
       <div class="sec-head">
         <h2 class="display sec-title">The portfolio you leave with</h2>
         <p class="measure mute">Exit week ends with a portfolio shoot with professional models, and your headshots.</p>
+        <p class="measure"><span class="tbc">school to supply</span> Student portfolio photos from the school.</p>
       </div>
       <div class="contact-sheet">
         {['Portfolio shoot', 'Headshot', 'Portfolio shoot'].map((n) => (
           <figure class="frame">
-            <div class="frame__img"><span class="mono">To be supplied</span></div>
+            <div class="frame__img"><span class="mono">Student work</span></div>
             <figcaption class="mono">{n}</figcaption>
           </figure>
         ))}
@@ -171,10 +157,10 @@ const featured = faculty.slice(0, 7);
         <h2 class="display sec-title">Before you decide</h2>
       </div>
       <dl class="plain__list">
-        <div><dt class="serif">It’s makeup only.</dt><dd>Illinois doesn’t license makeup artistry on its own, so this isn’t a cosmetology or esthetics program and doesn’t prepare you for a state exam. You earn a Certificate of Completion.</dd></div>
-        <div><dt class="serif">It’s state-approved.</dt><dd>{school.approval} It is not accredited by a US Department of Education-recognized accreditor.</dd></div>
+        <div><dt class="serif">Approved under the IBHE.</dt><dd>{school.approval} It is not accredited by a US Department of Education-recognized accreditor.</dd></div>
+        <div><dt class="serif">You earn a Certificate of Completion.</dt><dd>Complete the program and you graduate with the school’s {program.credential}.</dd></div>
         <div><dt class="serif">There’s no financial aid.</dt><dd>Payment plans are available through {tuition.planProvider}.</dd></div>
-        <div><dt class="serif">No one can promise you a job.</dt><dd>You get a mentor, alumni support and industry access. The school publishes its outcomes every year; <a href="/enroll#outcomes">see the latest figures</a>.</dd></div>
+        <div><dt class="serif">Support after you graduate.</dt><dd>Post-school mentorship, alumni support and industry access. The school publishes its outcomes every year; <a href="/enroll#outcomes">see the latest figures</a>.</dd></div>
       </dl>
     </div>
   </section>
@@ -230,6 +216,21 @@ const featured = faculty.slice(0, 7);
     border: 1px solid var(--ink);
   }
   .hero__cap { margin-top: 0.6rem; font-size: 0.78rem; color: var(--mute); }
+  .hero__ph {
+    display: grid;
+    place-content: center;
+    gap: 0.4rem;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--ink);
+    background:
+      linear-gradient(135deg, transparent 49.7%, var(--rule) 49.7%, var(--rule) 50.3%, transparent 50.3%),
+      var(--paper-2);
+    text-align: center;
+    color: var(--mute);
+  }
+  .hero__ph .mono { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--paper-2); padding: 0.3rem 0.6rem; }
+  .hero__ph-sub { font-size: 0.85rem; background: var(--paper-2); padding: 0 0.6rem; }
+  .fac__hint { margin-top: 0.75rem; font-size: 0.85rem; }
 
   .sheet { margin-bottom: clamp(1rem, 4vw, 2rem); }
 
@@ -285,18 +286,6 @@ const featured = faculty.slice(0, 7);
   .mani__text p:first-child { font-size: var(--step-1); line-height: 1.5; }
 
 
-  /* faculty */
-  .fac__list { list-style: none; border-bottom: 1px solid var(--ink); }
-  .fac__list li {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.1rem 0.75rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--ink);
-  }
-  .fac__name { font-size: var(--step-2); line-height: 1.1; }
-  .fac__role { font-weight: 600; }
-  .fac__credit { font-size: 0.75rem; color: var(--mute); }
 
   /* kit */
   .kit { display: grid; gap: 2.5rem; }
@@ -362,7 +351,6 @@ const featured = faculty.slice(0, 7);
   @media (min-width: 48rem) {
     .contact-sheet { grid-template-columns: repeat(3, 1fr); }
     .mani__body { grid-template-columns: 1.2fr 1fr; gap: 3.5rem; }
-    .fac__list li { grid-template-columns: 1.3fr 1fr 1.2fr; align-items: baseline; }
   }
   @media (min-width: 60rem) {
     .hero__grid { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; }
