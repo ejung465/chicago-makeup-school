@@ -1,0 +1,20 @@
+/* Extracted from ShadeLadder.astro (Design preview by JPX Software Development Co. (c) 2026. Not for reuse.) */
+.ladder { display: grid; grid-template-columns: repeat(12, 1fr); }
+  .ladder span {
+    position: relative;
+    aspect-ratio: 1 / 1.6;
+    background: var(--c);
+  }
+  .ladder i {
+    position: absolute;
+    left: 0.3rem;
+    bottom: 0.3rem;
+    font-size: 0.55rem;
+    font-style: normal;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.75);
+    mix-blend-mode: difference;
+  }
+  .ladder--compact span { aspect-ratio: 1 / 0.5; }
+  .ladder--compact i { display: none; }
+  @media (max-width: 30rem) { .ladder i { display: none; } }

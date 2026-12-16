@@ -1,17 +1,41 @@
 {
-  "name": "cms-preview",
+  "name": "chicago-makeup-school-preview",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "build": "node scripts/build.mjs",
+    "start": "next start",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "audit": "node scripts/audit-site.cjs",
     "audit:phone": "node scripts/audit-site.cjs --widths 360,375,390,414,430"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
-    "astro": "^5.18.2",
+    "@payloadcms/db-postgres": "3.96.0",
+    "@payloadcms/live-preview-react": "3.96.0",
+    "@payloadcms/next": "3.96.0",
+    "@payloadcms/richtext-lexical": "3.96.0",
+    "@payloadcms/storage-s3": "3.96.0",
+    "cross-env": "^7.0.3",
+    "graphql": "^16.11.0",
+    "next": "16.5.2",
+    "payload": "3.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
     "typescript": "^5.9.3"
   }
 }

@@ -1,0 +1,26 @@
+/* Editor styling: a light touch of the school's look. Fonts are the site's own. */
+@font-face { font-family: 'Prata'; src: url('/fonts/prata-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'DM Mono'; src: url('/fonts/dm-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+.cms-logo { display: inline-flex; flex-direction: column; align-items: center; padding: 0.55em 0.9em 0.6em; border: 1px solid currentColor; line-height: 1; font-size: 1.6rem; }
+.cms-logo__top { font-family: 'Prata', Georgia, serif; font-size: 1.32em; letter-spacing: 0.08em; text-transform: uppercase; }
+.cms-logo__bottom { margin-top: 0.3em; padding-top: 0.28em; border-top: 1px solid currentColor; font-family: 'DM Mono', monospace; font-size: 0.5em; letter-spacing: 0.34em; text-transform: uppercase; }
+.cms-logo__sub { margin-top: 0.9em; font-family: 'DM Mono', monospace; font-size: 0.42em; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+.cms-icon { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid currentColor; font-family: 'Prata', Georgia, serif; font-size: 0.62rem; letter-spacing: 0.06em; }
+
+.cms-welcome { margin: 0 0 2.5rem; }
+.cms-welcome__lead { max-width: 60ch; font-size: 1rem; line-height: 1.5; margin: 0 0 1.25rem; }
+.cms-welcome__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
+.cms-welcome__card { display: grid; gap: 0.35rem; padding: 1.1rem 1.2rem; border: 1px solid var(--theme-elevation-150); border-radius: 4px; background: var(--theme-elevation-0); color: inherit; text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+.cms-welcome__card:hover, .cms-welcome__card:focus-visible { border-color: #6e1a28; background: var(--theme-elevation-50); }
+.cms-welcome__title { font-family: 'Prata', Georgia, serif; font-size: 1.25rem; color: #6e1a28; }
+html[data-theme='dark'] .cms-welcome__title { color: #e9d3be; }
+.cms-welcome__body { font-size: 0.9rem; line-height: 1.45; opacity: 0.8; }
+.cms-welcome__foot { margin: 1rem 0 0; }
+.cms-welcome__foot a, .cms-viewsite { color: inherit; font-weight: 600; }
+.cms-viewsite { display: block; margin-top: 1rem; text-decoration: none; }
+.cms-viewsite:hover { text-decoration: underline; }
+.cms-icon { width: auto; min-width: 2.1rem; padding: 0 0.35rem; font-size: 0.7rem; }
+/* No email service in the preview: hide the reset-by-email link; AfterLogin explains what to do instead. */
+.login a[href*='forgot'], .template-minimal a[href*='forgot'] { display: none; }
+.cms-afterlogin { margin-top: 1.25rem; font-size: 0.85rem; opacity: 0.75; text-align: center; }

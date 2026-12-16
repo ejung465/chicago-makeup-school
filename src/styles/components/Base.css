@@ -1,0 +1,9 @@
+/* Extracted from Base.astro (Design preview by JPX Software Development Co. (c) 2026. Not for reuse.) */
+.skip:focus {
+    position: fixed !important; top: 0.5rem; left: 0.5rem; z-index: 100;
+    width: auto; height: auto; clip: auto; padding: 0.75rem 1rem;
+    background: var(--ink); color: var(--paper);
+  }
+  /* room for the mobile action bar */
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 60rem) { body { padding-bottom: 0; } }

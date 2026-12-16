@@ -4,8 +4,8 @@
 // Site audit used by the .claude/agents auditors (and by hand).
 // Crawls every internal page from the home page and checks each one at several widths.
 //
-//   npm run build && npx astro preview --port 4321 &
-//   node scripts/audit-site.cjs [--base http://localhost:4321] [--widths 360,375,390,414,430,768,1280] [--json out.json]
+//   npm run build && npm start &   (Next.js on port 3000)
+//   node scripts/audit-site.cjs [--base http://localhost:3000] [--widths 360,375,390,414,430,768,1280] [--json out.json]
 //
 // Exits 1 if any hard failure is found (overflow, broken link/image, missing noindex or preview mark,
 // console error other than the deliberate 404 probe).
@@ -22,7 +22,7 @@ const arg = (k, d) => {
   const i = process.argv.indexOf(`--${k}`);
   return i > -1 ? process.argv[i + 1] : d;
 };
-const BASE = arg('base', 'http://localhost:4321').replace(/\/$/, '');
+const BASE = arg('base', 'http://localhost:3000').replace(/\/$/, '');
 const WIDTHS = arg('widths', '360,375,390,414,430,768,1280').split(',').map(Number);
 const JSON_OUT = arg('json', null);
 

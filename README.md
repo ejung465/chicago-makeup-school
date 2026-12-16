@@ -2,27 +2,36 @@
 
 **Private.** Design preview by JPX Software Development Co. © 2026. Not for reuse. Do not share this repository; share screenshots or a hosted preview only (see `docs/04-protection-options.md`).
 
-## Stack
-Astro 5 (static output) · TypeScript · scoped CSS · self-hosted OFL fonts (Prata for page hero headlines and the wordmark, Newsreader for other serif type and the hero italic, Schibsted Grotesk, DM Mono). No third-party requests.
+## Stack (branch `jpx-ca/payload-demo`)
+Next.js 16 (App Router) · Payload CMS 3 (editor at **`/studio-admin`**) · Neon Postgres (content) · Cloudflare R2 (photos) · TypeScript · self-hosted OFL fonts (Prata, Newsreader, Schibsted Grotesk, DM Mono).
+The public pages are a like-for-like port of the Astro mockup (same markup, same CSS, pixel-compared). Setup for Neon/R2/Vercel: **`docs/08-payload-cms.md`**.
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321
-npm run build     # static site in dist/
-npm run audit     # crawl + check every page at 360–1280 px (needs `npx astro preview --port 4321` running)
+cp .env.example .env     # fill in; for local dev a local Postgres URL is fine
+npm run migrate          # create/upgrade the database tables
+npm run seed             # editor logins from env + first-run content (never overwrites edits)
+npm run dev              # http://localhost:3000  ·  editor: http://localhost:3000/studio-admin
+npm run build            # what Vercel runs: migrate + seed (if DATABASE_URL set) + next build
+npm run audit            # crawl + check every page at 360–1280 px (needs `npm start` running)
 ```
 
 ## Layout
 | Path | What |
 |---|---|
-| `src/data/school.ts` | **Every fact** on the site (dates, tuition, curriculum, faculty). Values the school must confirm are flagged `tbc`. |
-| `src/pages/` | `index`, `program`, `enroll` are complete; `about`, `faculty`, `gallery`, `workshops`, `catalog`, `disclosures`, `contact` are stubs. |
-| `src/components/` | Palette (12-week pan palette), Swipe, CallSheet, ShadeLadder, Header/Footer/ActionBar, PreviewMark, Stub. |
-| `src/assets/photos/` | Two classroom photos from the school's own site (preview use only; see NOTICE). |
-| `scripts/audit-site.cjs` | Site audit: overflow, tap targets, text size, links, images, noindex, preview mark. |
+| `src/payload.config.ts` | Payload: admin route, Neon adapter, R2 storage, live preview. |
+| `src/globals/` | Editable singletons: **Dates & prices** (`Session`), **Home page**, **Program page**. |
+| `src/collections/` | **Faculty** (drag to reorder), **Photos** (focal point + crops), **Editors** (logins). |
+| `src/lib/content.ts` | Loads content and derives every date/price string; falls back to `src/lib/defaults.ts` when no database is configured. |
+| `src/data/school.ts` | Fixed facts (address, curriculum, policies). Values the school must confirm are flagged `tbc`. |
+| `src/app/(site)/` | Public pages. `/`, `/program`, `/enroll` complete; the rest are outlined stubs. |
+| `src/app/(payload)/` | Payload admin + REST API routes (generated-style; don't hand-edit `importMap.js`, run `npm run generate:importmap`). |
+| `src/styles/` | `global.css` + per-component and per-page CSS carried over from the Astro build (page CSS is scoped with `.pg-*`). |
+| `src/migrations/` | Database migrations, applied on every deploy. After changing fields: `npx payload migrate:create <name>`. |
+| `src/seed/` | Seed script (logins from env vars; first-run content). |
+| `scripts/` | `build.mjs` (Vercel build), `audit-site.cjs` (site audit). |
 | `.claude/agents/` | Re-runnable auditors: mobile-layout, content-accuracy, ai-look, link. |
-| `docs/client-brief.md` | What the client asked for, confirmed facts, open questions: the auditors' source of truth. |
-| `docs/` | 01 content audit · 02 design brief · 03 demo-scope research · 04 protection options · 05 AI-tells audit · 06 overnight report. Never deployed. |
+| `docs/` | Briefs, audits and setup notes. Never deployed. |
 
-## Deploying a preview
-Deploy `dist/` only (Vercel reads `vercel.json`; Netlify reads `public/_headers`). Both send `X-Robots-Tag: noindex`. Keep the deployment on JPX's account and take it down after the pitch.
+## Protection
+Preview strip + watermark on every page; `noindex` meta, `X-Robots-Tag` header (next.config.ts) and `robots.txt` disallow. The editor is login-only; nobody can sign up.

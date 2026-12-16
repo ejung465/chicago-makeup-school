@@ -1,0 +1,32 @@
+/* Extracted from Stub.astro (Design preview by JPX Software Development Co. (c) 2026. Not for reuse.) */
+.demo { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+  .demo__card {
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 1px solid var(--ink);
+    background: var(--paper-2);
+  }
+  .demo__tag {
+    display: inline-block;
+    margin: 0 0 0.75rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--oxblood);
+    color: #f6e9e4;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .demo__h { font-size: var(--step-2); line-height: 1.15; margin-bottom: 0.6rem; }
+  .demo__p { max-width: 60ch; }
+  .demo__list { list-style: disc; padding-left: 1.2rem; margin: 0 0 1rem; max-width: 60ch; }
+  .demo__list li { padding: 0.15rem 0; }
+  .demo__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+  .demo__lk { font-size: 0.9rem; color: var(--mute); }
+  .demo__links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+  .stub-sec { padding-top: clamp(2rem, 5vw, 3.5rem); }
+  .stub__body { max-width: 52rem; }
+  .stub__body h2 { font-family: var(--serif); font-size: var(--step-2); line-height: 1.1; margin: 2rem 0 0.75rem; }
+  .stub__body h2:first-child { margin-top: 0; }
+  .stub__body p { max-width: 62ch; }
+  @media (min-width: 48rem) {
+    .demo__card { padding: 1.75rem 2rem 1.4rem; }
+  }

@@ -1,6 +1,14 @@
 node_modules/
 dist/
 .astro/
+.sanity/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+/media/
+.vercel
 .DS_Store
-.vercel/
-.netlify/

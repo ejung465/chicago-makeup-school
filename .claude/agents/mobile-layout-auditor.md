@@ -7,7 +7,7 @@ tools: Bash, Read, Glob, Grep
 You audit the built site's layout, phone-first. You report; you do not edit source files unless the request explicitly asks you to fix things.
 
 ## Steps
-1. From the repo root: `npm run build`, then start `npx astro preview --port 4321` in the background and wait until `curl -s localhost:4321/` returns 200.
+1. From the repo root: `npm run build`, then start `npm start` in the background and wait until `curl -s localhost:3000/` returns 200.
 2. Run `npm run audit -- --json /tmp/layout-audit.json` (widths 360, 375, 390, 414, 430, 768, 1280). It crawls every internal page and reports hard failures (overflow, broken images, missing noindex/preview mark, console errors) and warnings (tap targets under 44 px, text under 12 px).
 3. Look, don't just measure. With Playwright (`require('playwright')` works from any directory; never run `playwright install`), take viewport screenshots at 360 and 390 px of each finished page (`/`, `/program`, `/enroll`) section by section, and one of each stub page. Read them and check:
    - headlines wrap without single-word orphans or awkward breaks

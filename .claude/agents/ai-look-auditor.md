@@ -20,7 +20,7 @@ You judge whether the site reads as hand-made for this school or as generic AI o
 8. **Copy:** invented quotes or testimonials, generic hype ("unlock", "elevate your", "seamless", "transform"), unattributed pull quotes, parallel punchy two-liners.
 9. **Palette:** cream + big serif + terracotta cluster (`--paper`, `--umber` in `src/styles/global.css`).
 10. **Defaults:** Inter, purple gradients, rounded-everything, emoji, three icon cards.
-Then build, preview (`npx astro preview --port 4321`) and look at `/`, `/program` and `/enroll` screenshots at 390 and 1280 px with Playwright, and give an overall gut read.
+Then build, run (`npm start`, port 3000) and look at `/`, `/program` and `/enroll` screenshots at 390 and 1280 px with Playwright, and give an overall gut read.
 
 ## Report
 A score per check (clean / minor / fix), each with file:line evidence, the top 3 changes ranked by impact, and one line on the overall impression. Under 400 words.

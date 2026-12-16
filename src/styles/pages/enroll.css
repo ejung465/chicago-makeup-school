@@ -1,0 +1,182 @@
+/* Extracted from enroll.astro (Design preview by JPX Software Development Co. (c) 2026. Not for reuse.) */
+.pg-enroll .mast--enroll { position: relative; }
+  .pg-enroll .mast__row { display: grid; gap: 1rem; }
+
+  .pg-enroll .term__head { display: grid; gap: 1rem; }
+  .pg-enroll .cal { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .pg-enroll .term__title span { white-space: nowrap; }
+  .pg-enroll .cal__legend { display: grid; align-content: center; gap: 0.2rem; padding: 0.7rem 0.75rem; background: var(--paper-2); font-size: 0.75rem; color: var(--mute); }
+  .pg-enroll .cal__legend .mono { font-size: 0.75rem; }
+  .pg-enroll .cal__wk { display: grid; align-content: start; gap: 0.15rem; min-height: 4.5rem; padding: 0.7rem 0.75rem; background: var(--paper); }
+  .pg-enroll .cal__n { font-size: 0.75rem; color: var(--mute); }
+  .pg-enroll .cal__dates { font-family: var(--serif); font-size: 1.15rem; line-height: 1.15; }
+  .pg-enroll .cal__tag { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oxblood); }
+  .pg-enroll .cal__wk--first { background: var(--ink); color: var(--paper); }
+  .pg-enroll .cal__wk--first .cal__n, .pg-enroll .cal__wk--first .cal__tag { color: var(--bisque); }
+  .pg-enroll .cal__wk--last { background: var(--oxblood); color: #f6e9e4; }
+  .pg-enroll .cal__wk--last .cal__n, .pg-enroll .cal__wk--last .cal__tag { color: #f6e9e4; }
+  .pg-enroll .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; margin-top: 2.5rem; }
+  .pg-enroll .key { border-top: 1px solid var(--ink); padding-top: 0.75rem; }
+  .pg-enroll .key .label { color: var(--umber); margin-bottom: 0.4rem; }
+  .pg-enroll .key__v { font-size: var(--step-1); line-height: 1.15; margin-bottom: 0.3rem; }
+  .pg-enroll .key .mono { font-size: 0.75rem; }
+
+  .pg-enroll .pick { border: 0; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .pg-enroll .pick__opt { position: relative; cursor: pointer; }
+  .pg-enroll .pick__opt input { position: absolute; opacity: 0; inset: 0; }
+  .pg-enroll .pick__card {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    transition: background 0.2s, color 0.2s;
+  }
+  .pg-enroll .pick__h { font-size: var(--step-4); line-height: 1; }
+  .pg-enroll .pick__f { font-size: 0.75rem; color: var(--mute); }
+  .pg-enroll .pick__opt input:checked + .pick__card { background: var(--ink); color: var(--paper); }
+  .pg-enroll .pick__opt input:checked + .pick__card .pick__f { color: #b5a99d; }
+  .pg-enroll .pick__opt input:focus-visible + .pick__card { outline: 2px solid var(--umber); outline-offset: 3px; }
+  .pg-enroll .pick__sum { margin-top: 1rem; font-size: 0.85rem; }
+
+  .pg-enroll .tui { display: grid; gap: 2.5rem; }
+  .pg-enroll .tui__methods { list-style: none; border-top: 1px solid var(--rule); max-width: 32rem; }
+  .pg-enroll .tui__methods li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  .pg-enroll .receipt {
+    position: relative;
+    padding: 1.5rem 1.25rem 1.25rem;
+    background: #fbf8f3;
+    border: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 0.86rem;
+  }
+  .pg-enroll .receipt::after {
+    content: '';
+    position: absolute;
+    left: -1px; right: -1px; bottom: -9px;
+    height: 9px;
+    background: radial-gradient(circle at 6px 0, transparent 5px, #fbf8f3 5.5px) 0 0 / 12px 9px repeat-x;
+  }
+  .pg-enroll .receipt__h { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--ink); }
+  .pg-enroll .receipt dl { margin: 0; }
+  .pg-enroll .receipt dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dotted var(--rule); }
+  .pg-enroll .receipt dt { flex: 1; }
+  .pg-enroll .receipt dt small { display: block; margin-top: 0.2rem; color: var(--mute); font-size: 0.75rem; }
+  .pg-enroll .receipt dd { margin: 0; font-family: var(--serif); font-size: 1.25rem; white-space: nowrap; }
+  .pg-enroll .receipt__sub { color: var(--mute); font-size: 0.75rem; }
+  .pg-enroll .receipt__sub dd { font-family: var(--mono); font-size: 0.75rem; }
+  .pg-enroll .receipt__bal { border-bottom: 1px solid var(--ink) !important; border-top: 1px solid var(--ink); }
+  .pg-enroll .receipt__bal dt { font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+  .pg-enroll .receipt__bal dd { font-size: 1.6rem; }
+  .pg-enroll .receipt__foot { margin: 1rem 0 0; font-size: 0.75rem; color: var(--mute); }
+
+  .pg-enroll .reqs { display: grid; gap: 3rem; }
+  .pg-enroll .reqs__list { list-style: none; border-top: 1px solid #3a302b; }
+  .pg-enroll .reqs__list li { padding: 0.85rem 0; border-bottom: 1px solid #3a302b; }
+  .pg-enroll .steps__h { font-size: var(--step-2); line-height: 1.1; margin-bottom: 1rem; }
+  .pg-enroll .steps { list-style: none; }
+  .pg-enroll .steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; padding: 1rem 0; border-top: 1px solid #3a302b; }
+  .pg-enroll .steps .mono { color: var(--bisque); font-size: 0.8rem; padding-top: 0.3rem; }
+  .pg-enroll .steps .serif { font-size: var(--step-1); margin-bottom: 0.2rem; }
+  .pg-enroll .steps .mute { margin: 0; }
+
+  .pg-enroll .apply { display: grid; gap: 2.5rem; }
+  .pg-enroll .apply__intro { position: relative; }
+  .pg-enroll .apply__contact { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--ink); }
+  .pg-enroll .apply__name { font-size: var(--step-2); margin: 0.3rem 0 0.5rem; }
+  .pg-enroll .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 0.9rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--ink);
+    background: #fbf8f3;
+    align-self: start;
+  }
+  .pg-enroll .form__note { grid-column: 1 / -1; margin: 0; font-size: 0.75rem; color: var(--oxblood); }
+  .pg-enroll .form__row { display: grid; gap: 0.35rem; min-width: 0; }
+  .pg-enroll .form__row--full { grid-column: 1 / -1; }
+  .pg-enroll .form label, .pg-enroll .form legend { font-size: 0.85rem; font-weight: 600; }
+  .pg-enroll .form input:not([type='radio']):not([type='checkbox']), .pg-enroll .form select {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .pg-enroll .form select { background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 0.9rem center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 0.55rem center / 6px 6px no-repeat; }
+  .pg-enroll .form input:focus, .pg-enroll .form select:focus { outline: none; border-bottom: 2px solid var(--oxblood); }
+  .pg-enroll .form__seg { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pg-enroll .form__seg legend { margin-bottom: 0.35rem; }
+  .pg-enroll .form__seg label { position: relative; font-weight: 500; }
+  .pg-enroll .form__seg input { position: absolute; opacity: 0; }
+  .pg-enroll .form__seg span { display: flex; align-items: center; justify-content: center; min-height: 3rem; border: 1px solid var(--ink); font-size: 0.92rem; }
+  .pg-enroll .form__seg input:checked + span { background: var(--ink); color: var(--paper); }
+  .pg-enroll .form__seg input:focus-visible + span { outline: 2px solid var(--umber); outline-offset: 2px; }
+  .pg-enroll .form__check { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.5rem; font-weight: 400 !important; font-size: 0.85rem !important; line-height: 1.4; }
+  .pg-enroll .form__check input { width: 1.2rem; height: 1.2rem; margin-top: 0.1rem; accent-color: var(--oxblood); }
+  .pg-enroll .form__submit { grid-column: 1 / -1; width: 100%; }
+  .pg-enroll .form__done { grid-column: 1 / -1; margin: 0; padding: 1rem; background: var(--ink); color: var(--paper); font-size: 1.1rem; }
+
+  .pg-enroll .refund { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--ink); }
+  .pg-enroll .refund li {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 1rem 0 1rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    border-left: 4px solid color-mix(in srgb, var(--oxblood) calc(100% - var(--i) * 20%), var(--bisque));
+  }
+  .pg-enroll .refund__v { font-size: var(--step-2); line-height: 1.05; }
+  .pg-enroll .refund__n { font-size: 0.75rem; color: var(--mute); }
+
+  .pg-enroll .out { display: grid; gap: 2rem; }
+  .pg-enroll .out__grid { align-self: start; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ink); border: 1px solid var(--ink); }
+  .pg-enroll .out__grid > div { background: var(--paper); padding: 1rem 1rem 1.1rem; }
+  .pg-enroll .out__grid dt { color: var(--mute); font-size: 0.75rem; margin-bottom: 0.5rem; }
+  .pg-enroll .out__grid dd { margin: 0; font-size: var(--step-4); line-height: 1; }
+  .pg-enroll .out__wide { grid-column: 1 / -1; }
+  .pg-enroll .out__wide dd { color: var(--oxblood); }
+
+  .pg-enroll .faq { display: grid; gap: 2rem; }
+  .pg-enroll .faq__list { border-top: 1px solid var(--ink); }
+  .pg-enroll .faq__list details { border-bottom: 1px solid var(--ink); }
+  .pg-enroll .faq__list summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.75rem; padding-block: 0.75rem; }
+  .pg-enroll .faq__list summary .serif { font-size: var(--step-1); line-height: 1.2; }
+  .pg-enroll .faq__list details p { padding-bottom: 1.1rem; margin: 0; max-width: 60ch; }
+  .pg-enroll .faq__plus { position: relative; flex: 0 0 1rem; height: 1rem; }
+  .pg-enroll .faq__plus::before, .pg-enroll .faq__plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink); transition: transform 0.2s; }
+  .pg-enroll .faq__plus::after { transform: rotate(90deg); }
+  .pg-enroll details[open] .faq__plus::after { transform: rotate(0); }
+
+  @media (min-width: 40rem) {
+    .pg-enroll .cal { grid-template-columns: repeat(4, 1fr); }
+    .pg-enroll .pick { grid-template-columns: 1fr 1fr; }
+    .pg-enroll .keys { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 60rem) {
+    .pg-enroll .mast__row { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 3rem; }
+    .pg-enroll .mast__row .ctas { justify-content: flex-end; }
+    .pg-enroll .term__head { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; }
+    .pg-enroll .cal { grid-template-columns: repeat(7, 1fr); }
+    .pg-enroll .cal__wk--last { grid-column: span 1; }
+    .pg-enroll .tui { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .pg-enroll .reqs { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .pg-enroll .apply { grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+    .pg-enroll .form { padding: 2rem; }
+    .pg-enroll .refund { grid-template-columns: repeat(5, 1fr); border-top: 0; }
+    .pg-enroll .refund li { border-left: 0; border-top: 6px solid color-mix(in srgb, var(--oxblood) calc(100% - var(--i) * 20%), var(--bisque)); border-bottom: 0; padding: 1rem 1rem 0 0; }
+    .pg-enroll .out { grid-template-columns: 1fr 1.3fr; gap: 4rem; }
+    .pg-enroll .out__grid { grid-template-columns: repeat(4, 1fr); }
+    .pg-enroll .faq { grid-template-columns: 1fr 1.8fr; gap: 4rem; }
+  }
+/* A week marked "no classes" in the editor */
+.pg-enroll .cal__wk--off { background: var(--paper-2); color: var(--mute); }
+.pg-enroll .cal__wk--off .cal__dates { text-decoration: line-through; text-decoration-thickness: 1px; }
