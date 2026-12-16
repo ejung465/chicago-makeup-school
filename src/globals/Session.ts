@@ -32,7 +32,7 @@ export const Session: GlobalConfig = {
           type: 'date',
           required: true,
           defaultValue: defaults.session.startDate,
-          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'EEEE, MMMM d, yyyy' }, width: '50%' },
+          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'EEE, MMM d, yyyy' }, width: '50%' },
           validate: (v: unknown) =>
             !v || chicagoDay(v) === 'Tuesday' ? true : 'Classes run Tuesday to Thursday, so the first class should be a Tuesday.',
         },
@@ -42,7 +42,7 @@ export const Session: GlobalConfig = {
           type: 'date',
           required: true,
           defaultValue: defaults.session.endDate,
-          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'EEEE, MMMM d, yyyy' }, width: '50%' },
+          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'EEE, MMM d, yyyy' }, width: '50%' },
           validate: (v: unknown, { siblingData }: { siblingData: Record<string, unknown> }) => {
             if (!v) return true;
             if (siblingData?.startDate && new Date(String(v)) <= new Date(String(siblingData.startDate)))

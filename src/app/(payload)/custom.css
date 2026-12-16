@@ -20,7 +20,7 @@ html[data-theme='dark'] .cms-welcome__title { color: #e9d3be; }
 .cms-welcome__foot a, .cms-viewsite { color: inherit; font-weight: 600; }
 .cms-viewsite { display: block; margin-top: 1rem; text-decoration: none; }
 .cms-viewsite:hover { text-decoration: underline; }
-.cms-icon { width: auto; min-width: 2.1rem; padding: 0 0.35rem; font-size: 0.7rem; }
+.cms-icon { width: 1.6rem; height: 1.6rem; padding: 0; font-size: 0.95rem; letter-spacing: 0; line-height: 1; }
 /* No email service in the preview: hide the reset-by-email link; AfterLogin explains what to do instead. */
 .login a[href*='forgot'], .template-minimal a[href*='forgot'] { display: none; }
 .cms-afterlogin { margin-top: 1.25rem; font-size: 0.85rem; opacity: 0.75; text-align: center; }
