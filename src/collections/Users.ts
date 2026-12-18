@@ -31,7 +31,9 @@ export const Users: CollectionConfig = {
     hidden: ({ user }) => !isAdmin(user),
   },
   auth: {
-    tokenExpiration: 60 * 60 * 24 * 14, // stay signed in for two weeks
+    // Signed out after 10 minutes without activity (mouse, keys, page changes). A "Stay logged in?"
+    // prompt appears a minute before; any activity before then quietly extends the session.
+    tokenExpiration: 10 * 60,
     maxLoginAttempts: 10,
     lockTime: 10 * 60 * 1000,
   },

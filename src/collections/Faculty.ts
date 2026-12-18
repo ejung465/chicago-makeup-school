@@ -4,6 +4,8 @@ import { revalidateSite } from '../lib/revalidate';
 // Instructors. Drag rows in the list to change the order they appear on the site.
 export const Faculty: CollectionConfig = {
   slug: 'faculty',
+  // Every save is kept (last 50): open an instructor, then the Versions tab, to compare or restore.
+  versions: { maxPerDoc: 50 },
   labels: { singular: 'Instructor', plural: 'Faculty' },
   orderable: true,
   defaultSort: '_order',

@@ -8,6 +8,8 @@ const chicagoDay = (v: unknown) =>
 // Dates and prices: every date, calendar and price on the site is worked out from these fields.
 export const Session: GlobalConfig = {
   slug: 'session',
+  // Every save is kept (last 50): the Versions tab compares and restores earlier ones.
+  versions: { max: 50 },
   label: 'Dates & prices',
   admin: {
     group: 'Content',

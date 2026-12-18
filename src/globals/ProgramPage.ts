@@ -6,6 +6,8 @@ const d = defaults.program;
 
 export const ProgramPage: GlobalConfig = {
   slug: 'program-page',
+  // Every save is kept (last 50): the Versions tab compares and restores earlier ones.
+  versions: { max: 50 },
   label: 'Program page',
   admin: { group: 'Content', description: 'Text and the class photo on the Program page.' },
   access: { read: () => true },

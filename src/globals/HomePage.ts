@@ -6,6 +6,8 @@ const d = defaults.home;
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
+  // Every save is kept (last 50): the Versions tab compares and restores earlier ones.
+  versions: { max: 50 },
   label: 'Home page',
   admin: { group: 'Content', description: 'Text and photos on the home page. Dates and prices come from “Dates & prices”.' },
   access: { read: () => true },
