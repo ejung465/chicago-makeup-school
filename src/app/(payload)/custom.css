@@ -24,3 +24,14 @@ html[data-theme='dark'] .cms-welcome__title { color: #e9d3be; }
 /* No email service in the preview: hide the reset-by-email link; AfterLogin explains what to do instead. */
 .login a[href*='forgot'], .template-minimal a[href*='forgot'] { display: none; }
 .cms-afterlogin { margin-top: 1.25rem; font-size: 0.85rem; opacity: 0.75; text-align: center; }
+
+/* Breadcrumb: Payload sizes the home link for a 16px icon and clips anything bigger, which cut off the monogram. */
+.step-nav .step-nav__home { width: auto; height: auto; }
+.step-nav .step-nav__home span { max-width: none; overflow: visible; }
+.step-nav .cms-icon { width: 1.35rem; height: 1.35rem; font-size: 0.8rem; }
+
+/* Phones: let "Last Modified" and "Created" wrap instead of running off the edge. */
+@media (max-width: 768px) {
+  .doc-controls__meta { flex-wrap: wrap; row-gap: 0.25rem; }
+  .doc-controls__meta::after { display: none; }
+}

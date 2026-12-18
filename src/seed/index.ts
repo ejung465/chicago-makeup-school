@@ -14,12 +14,14 @@ const photos = path.resolve(dirname, '../assets/photos');
 const payload = await getPayload({ config });
 const log = (m: string) => payload.logger.info(`[seed] ${m}`);
 
-// 1. Editor logins. Created once; after that, passwords are changed in the editor (Account) and never reset here.
+// 1. Logins. Created once; after that, passwords are changed in the editor (Account) and never reset here.
+//    JPX is the admin (manages accounts); Nini and Lauren are editors. The JPX login is kept an admin on every
+//    deploy so there is always someone who can manage accounts; other roles are left as set in the editor.
 const editors = [
-  { name: 'Nini Jenkins', email: process.env.NINI_EMAIL, password: process.env.NINI_PASSWORD },
-  { name: 'Lauren Taylor', email: process.env.LAUREN_EMAIL, password: process.env.LAUREN_PASSWORD },
-  { name: 'JPX Software Development Co.', email: process.env.JPX_EMAIL, password: process.env.JPX_PASSWORD },
-];
+  { name: 'Nini Jenkins', email: process.env.NINI_EMAIL, password: process.env.NINI_PASSWORD, role: 'editor' },
+  { name: 'Lauren Taylor', email: process.env.LAUREN_EMAIL, password: process.env.LAUREN_PASSWORD, role: 'editor' },
+  { name: 'JPX Software Development Co.', email: process.env.JPX_EMAIL, password: process.env.JPX_PASSWORD, role: 'admin' },
+] as const;
 for (const e of editors) {
   if (!e.email || !e.password) {
     log(`skipping ${e.name}: email/password env vars not set`);
@@ -27,13 +29,19 @@ for (const e of editors) {
   }
   const email = e.email.trim().toLowerCase();
   const found = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1 });
-  if (found.totalDocs) {
-    log(`${e.name}: login already exists`);
-    continue;
+  const user = found.docs[0];
+  if (!user) {
+    await payload.create({ collection: 'users', data: { name: e.name, email, password: e.password, role: e.role } });
+    log(`${e.name}: login created (${e.role})`);
+  } else if (e.role === 'admin' && user.role !== 'admin') {
+    await payload.update({ collection: 'users', id: user.id, data: { role: 'admin' } });
+    log(`${e.name}: login already exists; made admin`);
+  } else {
+    log(`${e.name}: login already exists (${user.role})`);
   }
-  await payload.create({ collection: 'users', data: { name: e.name, email, password: e.password } });
-  log(`${e.name}: login created`);
 }
+const admins = await payload.count({ collection: 'users', where: { role: { equals: 'admin' } } });
+if (!admins.totalDocs) log('WARNING: no admin login. Set JPX_EMAIL and JPX_PASSWORD so someone can manage accounts.');
 
 // 2. Content, first run only (never overwrites edits).
 const home = await payload.findGlobal({ slug: 'home-page' });
