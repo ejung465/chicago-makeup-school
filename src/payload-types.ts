@@ -163,6 +163,7 @@ export interface Media {
    * One sentence for people using screen readers, e.g. “A student blends eyeshadow on a classmate.”
    */
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -335,6 +336,7 @@ export interface FacultySelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

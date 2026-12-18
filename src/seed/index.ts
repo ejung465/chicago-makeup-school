@@ -44,9 +44,15 @@ if (home?.createdAt) {
   const canStore = r2 || !process.env.VERCEL; // without R2, a Vercel build can't keep uploaded files
   const upload = async (file: string, alt: string) => {
     if (!canStore) return undefined;
-    const doc = await payload.create({ collection: 'media', data: { alt }, filePath: path.join(photos, file) });
-    log(`photo uploaded: ${file}`);
-    return doc.id;
+    try {
+      const doc = await payload.create({ collection: 'media', data: { alt }, filePath: path.join(photos, file) });
+      log(`photo uploaded: ${file}`);
+      return doc.id;
+    } catch (err) {
+      // A failed photo must not fail the deploy: the site falls back to the built-in photo, and it can be uploaded in the editor.
+      payload.logger.error({ err }, `[seed] photo upload failed (${file}); continuing without it`);
+      return undefined;
+    }
   };
   const storyPhoto = await upload('graduates.jpeg', defaults.home.storyAlt);
   const classPhoto = await upload('class-practice.jpeg', defaults.program.classAlt);
