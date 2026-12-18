@@ -21,6 +21,10 @@ const r2Ready = Boolean(
   process.env.R2_BUCKET && process.env.R2_ACCOUNT_ID && process.env.R2_ACCESS_KEY_ID && process.env.R2_SECRET_ACCESS_KEY,
 );
 
+function hideApiTab<T extends { admin?: object }>(c: T): T {
+  return { ...c, admin: { ...c.admin, hideAPIURL: true } };
+}
+
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   routes: { admin: '/studio-admin' },
@@ -56,8 +60,10 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Faculty, Media, Users],
-  globals: [Session, HomePage, ProgramPage],
+  // The API tab (raw data view) is hidden everywhere: it's for developers and only confuses editors.
+  // Payload can't hide it per role; the data is still at /api for JPX.
+  collections: [Faculty, Media, Users].map(hideApiTab),
+  globals: [Session, HomePage, ProgramPage].map(hideApiTab),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'dev-only-secret-change-me',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
